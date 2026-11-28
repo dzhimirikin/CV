@@ -643,6 +643,18 @@ section {
   padding: 50px 20px;
 }
 
+/* CONTACTS — пространство перед FOOTER (DESKTOP) */
+#contacts {
+  margin-bottom: 100px;
+}
+
+/* CONTACTS — MOBILE */
+@media (max-width: 768px) {
+  #contacts {
+    margin-bottom: 0;
+  }
+}
+
 section h2 {
   margin-bottom: 20px;
 }
@@ -5611,3 +5623,38 @@ small,
 
 }
 
+/* ============================================================
+   CONTACTS — MOTORCYCLE POSTAGE STAMP
+============================================================ */
+#contacts > .card {
+  position: relative;
+  overflow: visible;
+  isolation: isolate;
+}
+
+#contacts .contacts-sticker {
+  position: absolute;
+  right: -30px;
+  bottom: -55px;
+  z-index: 5;
+  display: block;
+  width: clamp(185px, 21vw, 225px);
+  max-width: 34%;
+  height: auto;
+  transform: rotate(7deg);
+  transform-origin: center center;
+  filter: drop-shadow(2px 5px 5px rgba(0, 0, 0, 0.28));
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@media (max-width: 600px) {
+  #contacts .contacts-sticker {
+    right: -12px;
+    bottom: -47px;
+    width: clamp(140px, 42vw, 165px);
+    max-width: 48%;
+    transform: rotate(7deg);
+  }
+}
