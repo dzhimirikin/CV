@@ -6,7 +6,7 @@
 
     const sticker = document.createElement('img');
     sticker.className = 'contacts-sticker';
-    sticker.src = 'moto_transalp.webp';
+    sticker.src = 'moto_bmv_01.webp';
     sticker.alt = 'DmitryCL Saint-Petersburg - Tallinn';
     sticker.loading = 'lazy';
     sticker.decoding = 'async';
