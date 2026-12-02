@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T11:42:24.708271",
+  "updated": "2026-12-02T18:09:42.831422",
   "source": {
     "emtaOpenDataPage": "https://www.emta.ee/en/private-client/board-news-and-contacts/news-press-information-statistics/statistics-and-open-data",
     "files": [
@@ -556,7 +556,7 @@
         "projectedTurnover": 692263.0,
         "projectedLabourProductivity": 692263.0,
         "labourProductivity": 1026521.0,
-        "profitPerEmployee": 8358.0,
+        "profitPerEmployee": 13476.0,
         "averageGrossWage": 9340.0,
         "sourceName": "MALMERK FASSAADID, AS"
       },
@@ -573,7 +573,7 @@
           "projectedTurnover": 692263.0,
           "projectedLabourProductivity": 692263.0,
           "labourProductivity": 1026521.0,
-          "profitPerEmployee": 8358.0,
+          "profitPerEmployee": 13476.0,
           "averageGrossWage": 9340.0,
           "sourceName": "MALMERK FASSAADID, AS"
         },
@@ -589,7 +589,7 @@
           "projectedTurnover": 822862.0,
           "projectedLabourProductivity": 822862.0,
           "labourProductivity": 1220180.0,
-          "profitPerEmployee": 9935.0,
+          "profitPerEmployee": 16018.0,
           "averageGrossWage": 12674.0,
           "sourceName": "MALMERK FASSAADID, AS"
         },
@@ -605,7 +605,7 @@
           "projectedTurnover": 530116.0,
           "projectedLabourProductivity": 530116.0,
           "labourProductivity": 786082.0,
-          "profitPerEmployee": 6401.0,
+          "profitPerEmployee": 10319.0,
           "averageGrossWage": 9460.0,
           "sourceName": "MALMERK FASSAADID, AS"
         },
@@ -15443,7 +15443,7 @@
         "projectedTurnover": 46826.0,
         "projectedLabourProductivity": 15609.0,
         "labourProductivity": 14799.0,
-        "profitPerEmployee": 393.0,
+        "profitPerEmployee": 233.0,
         "averageGrossWage": 1100.0,
         "sourceName": "KLAASIMEISTRID OÜ"
       },
@@ -15460,7 +15460,7 @@
           "projectedTurnover": 46826.0,
           "projectedLabourProductivity": 15609.0,
           "labourProductivity": 14799.0,
-          "profitPerEmployee": 393.0,
+          "profitPerEmployee": 233.0,
           "averageGrossWage": 1100.0,
           "sourceName": "KLAASIMEISTRID OÜ"
         },
@@ -15476,7 +15476,7 @@
           "projectedTurnover": 35863.0,
           "projectedLabourProductivity": 7173.0,
           "labourProductivity": 6800.0,
-          "profitPerEmployee": 181.0,
+          "profitPerEmployee": 107.0,
           "averageGrossWage": 780.0,
           "sourceName": "KLAASIMEISTRID OÜ"
         },
@@ -15492,7 +15492,7 @@
           "projectedTurnover": 59743.0,
           "projectedLabourProductivity": 14936.0,
           "labourProductivity": 14161.0,
-          "profitPerEmployee": 376.0,
+          "profitPerEmployee": 223.0,
           "averageGrossWage": 840.0,
           "sourceName": "KLAASIMEISTRID OÜ"
         },
