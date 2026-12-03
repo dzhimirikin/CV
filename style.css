@@ -5658,3 +5658,127 @@ small,
     transform: rotate(7deg);
   }
 }
+
+
+
+/* ============================================================
+   EXHIBITIONS
+============================================================ */
+
+#exhibitions .exhibitions-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+#exhibitions .exhibitions-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  color: #1f2933;
+  font-size: 15px;
+}
+
+#exhibitions .exhibitions-table th {
+  padding: 12px 10px;
+  background: #f2f3f4;
+  color: #1f2933;
+  font-weight: 600;
+  text-align: left;
+  border-bottom: 2px solid #d5d9dc;
+  white-space: nowrap;
+}
+
+#exhibitions .exhibitions-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #e1e4e6;
+  vertical-align: top;
+  text-align: left;
+  line-height: 1.45;
+}
+
+#exhibitions .exhibitions-table tbody tr:hover {
+  background: #f7f8f9;
+}
+
+
+/* ============================================================
+   EXHIBITIONS — MOBILE CARDS
+============================================================ */
+
+@media (max-width: 700px) {
+
+  #exhibitions .exhibitions-table-wrap {
+    overflow: visible;
+  }
+
+  #exhibitions .exhibitions-table {
+    display: block;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+  }
+
+  #exhibitions .exhibitions-table thead {
+    display: none;
+  }
+
+  #exhibitions .exhibitions-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  #exhibitions .exhibitions-table tr {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+
+    margin-bottom: 10px;
+    padding: 10px 12px;
+
+    background: #f7f7f7;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
+
+  #exhibitions .exhibitions-table td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 6px 0;
+    border: none;
+
+    text-align: right;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  #exhibitions .exhibitions-table td::before {
+    content: attr(data-label);
+
+    float: left;
+    margin-right: 12px;
+
+    color: #666;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  #exhibitions .exhibitions-table td:first-child {
+    padding-bottom: 9px;
+    margin-bottom: 4px;
+
+    border-bottom: 1px solid #ddd;
+
+    color: #1f2933;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  #exhibitions .exhibitions-table td:first-child::before {
+    display: none;
+  }
+
+}
+
