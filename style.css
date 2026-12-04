@@ -5749,6 +5749,10 @@ small,
   background: #f7f8f9;
 }
 
+#exhibitions .exhibitions-table tbody tr[hidden] {
+    display: none !important;
+}
+
 
 /* ---------- MOBILE YEAR FILTER ---------- */
 
