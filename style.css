@@ -4455,6 +4455,80 @@ right:30px;
 
 }
 
+
+/* ============================================================
+   MARKET MONITOR — Al / Fe PRESET BUTTONS
+============================================================ */
+
+.market-selection-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.market-selection-presets {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.market-selection-preset {
+  min-width: 38px;
+  padding: 4px 9px;
+  border: 1px solid #aeb6bf;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.market-selection-preset.active {
+  border: 2px solid #1f2933;
+  padding: 3px 8px;
+  background: transparent;
+}
+
+.market-selection-preset:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+/* ============================================================
+   MARKET MONITOR — CONSOLIDATED REPORT BUTTON
+============================================================ */
+
+.market-consolidated-report-action {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 16px;
+}
+
+.market-consolidated-report-action .cv-link {
+  display: flex;
+  width: 215px;
+  min-width: 215px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* ============================================================
+   MARKET MONITOR — CONSOLIDATED REPORT BUTTON: MOBILE
+============================================================ */
+
+@media (max-width: 480px) {
+  .market-consolidated-report-action .cv-link {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
 /* ============================================================
    GALLERY — DESKTOP ONLY
    Mobile / tablet layout is intentionally untouched.
@@ -5026,80 +5100,6 @@ right:30px;
 
 
 /* ============================================================
-   MARKET MONITOR — Al / Fe PRESET BUTTONS
-============================================================ */
-
-.market-selection-topline {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.market-selection-presets {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.market-selection-preset {
-  min-width: 38px;
-  padding: 4px 9px;
-  border: 1px solid #aeb6bf;
-  border-radius: 4px;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-}
-
-.market-selection-preset.active {
-  border: 2px solid #1f2933;
-  padding: 3px 8px;
-  background: transparent;
-}
-
-.market-selection-preset:disabled {
-  opacity: 0.55;
-  cursor: wait;
-}
-
-/* ============================================================
-   MARKET MONITOR — CONSOLIDATED REPORT BUTTON
-============================================================ */
-
-.market-consolidated-report-action {
-  display: flex;
-  justify-content: flex-start;
-  margin-top: 16px;
-}
-
-.market-consolidated-report-action .cv-link {
-  display: flex;
-  width: 215px;
-  min-width: 215px;
-  box-sizing: border-box;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  text-decoration: none;
-}
-
-/* ============================================================
-   MARKET MONITOR — CONSOLIDATED REPORT BUTTON: MOBILE
-============================================================ */
-
-@media (max-width: 480px) {
-  .market-consolidated-report-action .cv-link {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-}
-
-
-/* ============================================================
    TYPOGRAPHY UPDATE — RALEWAY / SITE-WIDE
    Stage 2: typography only; layout, colors and behavior unchanged
 ============================================================ */
@@ -5665,6 +5665,55 @@ small,
    EXHIBITIONS
 ============================================================ */
 
+/* ---------- YEAR FILTER ---------- */
+
+#exhibitions .exhibitions-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 20px;
+}
+
+#exhibitions .exhibitions-filter label {
+  color: #1f2933;
+  font-size: 16px;
+  font-weight: 400;
+  margin: 0;
+  white-space: nowrap;
+}
+
+#exhibitions #exhibitionYearFilter {
+  display: block;
+  flex: 0 0 253px;
+  width: 253px;
+  min-width: 253px;
+  max-width: 253px;
+  height: 44px;
+  min-height: 44px;
+  max-height: 44px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+  color: #1f2933;
+  background-color: #fff;
+  border: 1px solid #888;
+  border-radius: 3px;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+#exhibitions #exhibitionYearFilter:focus {
+  outline: none;
+  border-color: #1f2933;
+  box-shadow: none;
+}
+
+
+/* ---------- TABLE ---------- */
+
 #exhibitions .exhibitions-table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -5698,6 +5747,30 @@ small,
 
 #exhibitions .exhibitions-table tbody tr:hover {
   background: #f7f8f9;
+}
+
+
+/* ---------- MOBILE YEAR FILTER ---------- */
+
+@media (max-width: 700px) {
+
+    #exhibitions .exhibitions-filter {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        align-items: center;
+        gap: 8px;
+    }
+
+    #exhibitions #exhibitionYearFilter {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+    }
+
 }
 
 
@@ -5781,4 +5854,3 @@ small,
   }
 
 }
-
