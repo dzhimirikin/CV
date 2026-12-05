@@ -13,6 +13,17 @@ document.addEventListener("DOMContentLoaded", () => {
     ".exhibitions-table tbody tr"
   );
 
+  const count = section.querySelector("#exhibitions-count");
+
+  // Обновление счётчика
+  function updateCount() {
+    const visible = [...rows].filter(row => !row.hidden).length;
+
+    if (count) {
+      count.textContent = `${visible}/${rows.length}`;
+    }
+  }
+
   if (!filter || !rows.length) return;
 
   // Собираем годы из первого столбца
@@ -32,21 +43,27 @@ document.addEventListener("DOMContentLoaded", () => {
     filter.appendChild(option);
   });
 
-  // Фильтрация
-  filter.addEventListener("change", () => {
+// Фильтрация
+function applyFilter() {
 
-    const selectedYear = filter.value;
+  const selectedYear = filter.value;
 
-    rows.forEach(row => {
-      const year = row.querySelector("td:first-child")
-        ?.textContent.trim();
+  rows.forEach(row => {
+    const year = row.querySelector("td:first-child")
+      ?.textContent.trim();
 
-      row.hidden = (
-        selectedYear !== "all" &&
-        year !== selectedYear
-      );
-    });
-
+    row.hidden = (
+      selectedYear !== "all" &&
+      year !== selectedYear
+    );
   });
+
+  updateCount();
+}
+
+filter.addEventListener("change", applyFilter);
+
+// Первоначальное применение фильтра
+applyFilter();
 
 });
