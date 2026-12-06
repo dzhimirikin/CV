@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T04:14:14.430224",
+  "updated": "2026-12-06T03:49:33.175039",
   "source": {
     "emtaOpenDataPage": "https://www.emta.ee/en/private-client/board-news-and-contacts/news-press-information-statistics/statistics-and-open-data",
     "files": [
@@ -35,7 +35,7 @@
         "projectedTurnover": 1136492.0,
         "projectedLabourProductivity": 142062.0,
         "labourProductivity": 165692.0,
-        "profitPerEmployee": 8989.0,
+        "profitPerEmployee": 9539.0,
         "averageGrossWage": 1540.0,
         "sourceName": "LÜMICO OÜ"
       },
@@ -52,7 +52,7 @@
           "projectedTurnover": 1136492.0,
           "projectedLabourProductivity": 142062.0,
           "labourProductivity": 165692.0,
-          "profitPerEmployee": 8989.0,
+          "profitPerEmployee": 9539.0,
           "averageGrossWage": 1540.0,
           "sourceName": "LÜMICO OÜ"
         },
@@ -68,7 +68,7 @@
           "projectedTurnover": 1147018.0,
           "projectedLabourProductivity": 127446.0,
           "labourProductivity": 148646.0,
-          "profitPerEmployee": 8064.0,
+          "profitPerEmployee": 8558.0,
           "averageGrossWage": 1390.0,
           "sourceName": "LÜMICO OÜ"
         },
@@ -84,7 +84,7 @@
           "projectedTurnover": 1004392.0,
           "projectedLabourProductivity": 111599.0,
           "labourProductivity": 130162.0,
-          "profitPerEmployee": 7061.0,
+          "profitPerEmployee": 7494.0,
           "averageGrossWage": 2335.0,
           "sourceName": "LÜMICO OÜ"
         },
@@ -100,7 +100,7 @@
           "projectedTurnover": 1102760.0,
           "projectedLabourProductivity": 122529.0,
           "labourProductivity": 150203.0,
-          "profitPerEmployee": 7484.0,
+          "profitPerEmployee": 8066.0,
           "averageGrossWage": 1540.0,
           "sourceName": "LÜMICO OÜ"
         },
@@ -116,7 +116,7 @@
           "projectedTurnover": 1147865.0,
           "projectedLabourProductivity": 57393.0,
           "labourProductivity": 70356.0,
-          "profitPerEmployee": 3506.0,
+          "profitPerEmployee": 3778.0,
           "averageGrossWage": 1100.0,
           "sourceName": "LÜMICO OÜ"
         },
@@ -132,7 +132,7 @@
           "projectedTurnover": 761659.0,
           "projectedLabourProductivity": 40087.0,
           "labourProductivity": 49141.0,
-          "profitPerEmployee": 2449.0,
+          "profitPerEmployee": 2639.0,
           "averageGrossWage": 1040.0,
           "sourceName": "LÜMICO OÜ"
         },
@@ -148,7 +148,7 @@
           "projectedTurnover": 799825.0,
           "projectedLabourProductivity": 44435.0,
           "labourProductivity": 54471.0,
-          "profitPerEmployee": 2714.0,
+          "profitPerEmployee": 2925.0,
           "averageGrossWage": 1170.0,
           "sourceName": "LÜMICO OÜ"
         },
@@ -2640,7 +2640,7 @@
         "projectedTurnover": 1399037.0,
         "projectedLabourProductivity": 77724.0,
         "labourProductivity": 97371.0,
-        "profitPerEmployee": -1366.0,
+        "profitPerEmployee": -1386.0,
         "averageGrossWage": 2465.0,
         "sourceName": "SEMITY OÜ"
       },
@@ -2657,7 +2657,7 @@
           "projectedTurnover": 1399037.0,
           "projectedLabourProductivity": 77724.0,
           "labourProductivity": 97371.0,
-          "profitPerEmployee": -1366.0,
+          "profitPerEmployee": -1386.0,
           "averageGrossWage": 2465.0,
           "sourceName": "SEMITY OÜ"
         },
@@ -2673,7 +2673,7 @@
           "projectedTurnover": 1025407.0,
           "projectedLabourProductivity": 56967.0,
           "labourProductivity": 71367.0,
-          "profitPerEmployee": -1001.0,
+          "profitPerEmployee": -1016.0,
           "averageGrossWage": 2335.0,
           "sourceName": "SEMITY OÜ"
         },
@@ -2689,7 +2689,7 @@
           "projectedTurnover": 806913.0,
           "projectedLabourProductivity": 44829.0,
           "labourProductivity": 56160.0,
-          "profitPerEmployee": -788.0,
+          "profitPerEmployee": -799.0,
           "averageGrossWage": 2465.0,
           "sourceName": "SEMITY OÜ"
         },
@@ -2705,7 +2705,7 @@
           "projectedTurnover": 801765.0,
           "projectedLabourProductivity": 47163.0,
           "labourProductivity": 56604.0,
-          "profitPerEmployee": -4412.0,
+          "profitPerEmployee": -4426.0,
           "averageGrossWage": 2595.0,
           "sourceName": "SEMITY OÜ"
         },
@@ -2721,7 +2721,7 @@
           "projectedTurnover": 611979.0,
           "projectedLabourProductivity": 40799.0,
           "labourProductivity": 48966.0,
-          "profitPerEmployee": -3816.0,
+          "profitPerEmployee": -3829.0,
           "averageGrossWage": 2660.0,
           "sourceName": "SEMITY OÜ"
         },
@@ -2737,7 +2737,7 @@
           "projectedTurnover": 666279.0,
           "projectedLabourProductivity": 41642.0,
           "labourProductivity": 49978.0,
-          "profitPerEmployee": -3895.0,
+          "profitPerEmployee": -3908.0,
           "averageGrossWage": 2465.0,
           "sourceName": "SEMITY OÜ"
         },
@@ -2753,7 +2753,7 @@
           "projectedTurnover": 423114.0,
           "projectedLabourProductivity": 30222.0,
           "labourProductivity": 36272.0,
-          "profitPerEmployee": -2827.0,
+          "profitPerEmployee": -2836.0,
           "averageGrossWage": 2595.0,
           "sourceName": "SEMITY OÜ"
         },
@@ -15440,10 +15440,10 @@
         "labourTaxes": 5934.0,
         "employees": 3.0,
         "taxableTurnoverPerEmployee": 14798.666666666666,
-        "projectedTurnover": 46826.0,
-        "projectedLabourProductivity": 15609.0,
+        "projectedTurnover": 46348.0,
+        "projectedLabourProductivity": 15449.0,
         "labourProductivity": 14799.0,
-        "profitPerEmployee": 393.0,
+        "profitPerEmployee": 233.0,
         "averageGrossWage": 1100.0,
         "sourceName": "KLAASIMEISTRID OÜ"
       },
@@ -15457,10 +15457,10 @@
           "labourTaxes": 5934.0,
           "employees": 3.0,
           "taxableTurnoverPerEmployee": 14798.666666666666,
-          "projectedTurnover": 46826.0,
-          "projectedLabourProductivity": 15609.0,
+          "projectedTurnover": 46348.0,
+          "projectedLabourProductivity": 15449.0,
           "labourProductivity": 14799.0,
-          "profitPerEmployee": 393.0,
+          "profitPerEmployee": 233.0,
           "averageGrossWage": 1100.0,
           "sourceName": "KLAASIMEISTRID OÜ"
         },
@@ -15473,10 +15473,10 @@
           "labourTaxes": 4397.0,
           "employees": 5.0,
           "taxableTurnoverPerEmployee": 6800.4,
-          "projectedTurnover": 35863.0,
-          "projectedLabourProductivity": 7173.0,
+          "projectedTurnover": 35497.0,
+          "projectedLabourProductivity": 7099.0,
           "labourProductivity": 6800.0,
-          "profitPerEmployee": 181.0,
+          "profitPerEmployee": 107.0,
           "averageGrossWage": 780.0,
           "sourceName": "KLAASIMEISTRID OÜ"
         },
@@ -15489,10 +15489,10 @@
           "labourTaxes": 4202.0,
           "employees": 4.0,
           "taxableTurnoverPerEmployee": 14160.75,
-          "projectedTurnover": 59743.0,
-          "projectedLabourProductivity": 14936.0,
+          "projectedTurnover": 59134.0,
+          "projectedLabourProductivity": 14784.0,
           "labourProductivity": 14161.0,
-          "profitPerEmployee": 376.0,
+          "profitPerEmployee": 223.0,
           "averageGrossWage": 840.0,
           "sourceName": "KLAASIMEISTRID OÜ"
         },
