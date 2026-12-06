@@ -1232,19 +1232,39 @@ videoMenu.appendChild(link);
 
     showProjectCardsCheckbox?.addEventListener('change', () => {
 
+        /* Exit map selection mode */
+
         if (mapSelectionActive) {
 
-            showProjectCardsCheckbox.checked = showProjectCards;
-            showProjectCardsCheckbox.indeterminate = true;
+            mapSelectionActive = false;
+            selectedMapProjectId = null;
+            currentProjectCard = null;
 
-            return;
+            projectCards.forEach(card => {
+                card.classList.remove('project-active');
+            });
+
+            setProjectFiltersDisabled(false);
         }
+
+        /* Update checkbox state */
+
+        showProjectCardsCheckbox.indeterminate = false;
 
         showProjectCards =
             showProjectCardsCheckbox.checked;
 
+        /* Update project display */
+
         updateProjectCardsVisibility();
+        updateProjectCardsCheckboxState();
         updateProjectCardsLabel();
+
+        filterGalleryImages();
+
+        updateButtons();
+        updateProjectsCounter();
+
     });
 
     /* ==============================
