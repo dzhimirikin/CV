@@ -675,10 +675,6 @@ function selectProjectFromMap(project) {
 
     projectMapModal.classList.remove('open');
 
-    /* Disable normal filters */
-
-    setProjectFiltersDisabled(true);
-
     /* Update project display */
 
     updateProjectCardsVisibility();
@@ -1167,6 +1163,13 @@ videoMenu.appendChild(link);
        Project Filters
     ============================== */
     function filterProjects() {
+
+        /* Exit map selection mode */
+
+        if (mapSelectionActive) {
+            mapSelectionActive = false;
+            selectedMapProjectId = null;
+        }
 
         const selectedYear = yearFilter?.value || 'all';
         const selectedProfile = profileFilter?.value || 'all';
