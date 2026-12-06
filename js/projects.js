@@ -430,18 +430,25 @@ let selectedMapProjectId = null;
     }
 
 
-    function updateProjectsCounter() {
 
-        if (!projectsCounter) return;
+function updateProjectsCounter() {
 
-        const totalProjects = projectCards.length;
+    if (!projectsCounter) return;
 
-        const visibleProjects = Array.from(projectCards)
-            .filter(card => card.dataset.filterMatch === 'true')
-            .length;
+    const totalProjects = projectCards.length;
 
-        projectsCounter.textContent = `${visibleProjects}/${totalProjects}`;
-    }
+    const visibleProjects =
+        mapSelectionActive && currentProjectCard
+            ? 1
+            : Array.from(projectCards)
+                .filter(card =>
+                    card.dataset.filterMatch === 'true'
+                ).length;
+
+    projectsCounter.textContent =
+        `${visibleProjects}/${totalProjects}`;
+}
+
 
 
 function updateProjectCardsVisibility() {
@@ -503,6 +510,7 @@ function updateProjectCardsVisibility() {
 }
 
 
+
     function updateProjectCardsCheckboxState() {
 
         if (!showProjectCardsCheckbox) return;
@@ -511,9 +519,19 @@ function updateProjectCardsVisibility() {
             mapSelectionActive;
 
         showProjectCardsCheckbox.disabled =
-            mapSelectionActive || filtersActive();
+            !mapSelectionActive && filtersActive();
 
+        const checkboxLabel =
+            showProjectCardsCheckbox.closest('label');
+
+        if (checkboxLabel) {
+            checkboxLabel.classList.toggle(
+                'map-selection-lock',
+                mapSelectionActive
+            );
+        }
     }
+
 
 
     function updateProjectCardsLabel() {
@@ -541,7 +559,6 @@ function setProjectFiltersDisabled(disabled) {
         yearFilter,
         profileFilter,
         companyFilter,
-        showProjectCardsCheckbox
     ].forEach(element => {
 
         if (element) {
@@ -1214,6 +1231,14 @@ videoMenu.appendChild(link);
     companyFilter?.addEventListener('change', filterProjects);
 
     showProjectCardsCheckbox?.addEventListener('change', () => {
+
+        if (mapSelectionActive) {
+
+            showProjectCardsCheckbox.checked = showProjectCards;
+            showProjectCardsCheckbox.indeterminate = true;
+
+            return;
+        }
 
         showProjectCards =
             showProjectCardsCheckbox.checked;
