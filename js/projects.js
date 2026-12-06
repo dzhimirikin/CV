@@ -270,6 +270,61 @@ projectCards.forEach(card => {
         ]
     };
 
+
+/* ==============================
+   PROJECT MAP DATA
+============================== */
+
+function getMapProjects() {
+
+    return Array.from(projectCards)
+        .map(card => {
+
+            const lat = Number(card.dataset.lat);
+            const lng = Number(card.dataset.lng);
+
+            return {
+                id: card.dataset.project,
+                name: card.querySelector('h3')?.textContent.trim() || '',
+                lat,
+                lng,
+                card
+            };
+
+        })
+        .filter(project =>
+            Number.isFinite(project.lat) &&
+            Number.isFinite(project.lng) &&
+            project.lat !== 0 &&
+            project.lng !== 0
+        );
+
+}
+
+
+/* ==============================
+   PROJECT MAP — STATE
+============================== */
+
+const projectMapModal =
+    document.getElementById('projectMapModal');
+
+const openProjectMapBtn =
+    document.getElementById('openProjectMapBtn');
+
+const closeProjectMapBtn =
+    document.getElementById('closeProjectMapBtn');
+
+const projectMapCanvas =
+    document.getElementById('projectMapCanvas');
+
+let projectMap = null;
+let projectMapMarkers = new Map();
+
+let mapSelectionActive = false;
+let selectedMapProjectId = null;
+
+
     /* ==============================
        Utility Functions
     ============================== */
@@ -389,7 +444,26 @@ projectCards.forEach(card => {
     }
 
 
-    function updateProjectCardsVisibility() {
+function updateProjectCardsVisibility() {
+
+    /* =================================
+       PROJECT SELECTED ON MAP
+    ================================= */
+
+    if (mapSelectionActive && currentProjectCard) {
+
+        projectCards.forEach(card => {
+
+            card.style.display =
+                card === currentProjectCard ? '' : 'none';
+
+        });
+
+    } else {
+
+        /* =================================
+           NORMAL FILTER MODE
+        ================================= */
 
         const hasActiveFilters = filtersActive();
 
@@ -407,27 +481,38 @@ projectCards.forEach(card => {
 
                 card.style.display =
                     showProjectCards ? '' : 'none';
+
             }
+
         });
 
-        // Показываем Gallery только при наличии хотя бы одной
-        // фактически отображаемой карточки проекта.
-        const hasVisibleProjects = Array.from(projectCards)
-            .some(card => card.style.display !== 'none');
-
-        if (gallerySection) {
-            gallerySection.style.display =
-                hasVisibleProjects ? '' : 'none';
-        }
     }
+
+    /* =================================
+       GALLERY VISIBILITY
+    ================================= */
+
+    const hasVisibleProjects = Array.from(projectCards)
+        .some(card => card.style.display !== 'none');
+
+    if (gallerySection) {
+        gallerySection.style.display =
+            hasVisibleProjects ? '' : 'none';
+    }
+
+}
 
 
     function updateProjectCardsCheckboxState() {
 
         if (!showProjectCardsCheckbox) return;
 
+        showProjectCardsCheckbox.indeterminate =
+            mapSelectionActive;
+
         showProjectCardsCheckbox.disabled =
-            filtersActive();
+            mapSelectionActive || filtersActive();
+
     }
 
 
@@ -445,6 +530,218 @@ projectCards.forEach(card => {
                 ? label.dataset.hide
                 : label.dataset.show;
     }
+
+/* ==============================
+   MAP MODE — DISABLE FILTERS
+============================== */
+
+function setProjectFiltersDisabled(disabled) {
+
+    [
+        yearFilter,
+        profileFilter,
+        companyFilter,
+        showProjectCardsCheckbox
+    ].forEach(element => {
+
+        if (element) {
+            element.disabled = disabled;
+        }
+
+    });
+
+    document.querySelectorAll('.combo-reset').forEach(button => {
+
+        button.disabled = disabled;
+
+    });
+
+}
+
+
+
+/* ==================================================
+   PROJECT MAP — LEAFLET / OPENSTREETMAP
+================================================== */
+
+/* ---------- INITIALIZE MAP ---------- */
+
+function initializeProjectMap() {
+
+    if (projectMap) return;
+
+    const mapProjects = getMapProjects();
+
+    projectMap = L.map(projectMapCanvas, {
+        scrollWheelZoom: true
+    });
+
+    /* OpenStreetMap tiles */
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(projectMap);
+
+    /* Default view — Estonia */
+
+    projectMap.setView([58.5953, 25.0136], 7);
+
+    const bounds = [];
+
+    /* Project markers */
+
+    mapProjects.forEach(project => {
+
+        const marker = L.marker([
+            project.lat,
+            project.lng
+        ]).addTo(projectMap);
+
+        marker.bindTooltip(project.name);
+
+        marker.on('click', () => {
+            selectProjectFromMap(project);
+        });
+
+        projectMapMarkers.set(project.id, marker);
+
+        bounds.push([
+            project.lat,
+            project.lng
+        ]);
+
+    });
+
+    /* Automatic map zoom */
+
+    if (bounds.length > 1) {
+
+        projectMap.fitBounds(bounds, {
+            padding: [35, 35],
+            maxZoom: 12
+        });
+
+    } else if (bounds.length === 1) {
+
+        projectMap.setView(bounds[0], 12);
+
+    }
+
+}
+
+
+/* ---------- SELECT PROJECT ---------- */
+
+function selectProjectFromMap(project) {
+
+    if (!project?.card) return;
+
+    selectedMapProjectId = project.id;
+
+    currentProjectCard = project.card;
+    lastFocusedProject = project.card;
+
+    mapSelectionActive = true;
+    showingAll = false;
+
+    projectCards.forEach(card => {
+
+        card.classList.toggle(
+            'project-active',
+            card === currentProjectCard
+        );
+
+    });
+
+    /* Close map */
+
+    projectMapModal.classList.remove('open');
+
+    /* Disable normal filters */
+
+    setProjectFiltersDisabled(true);
+
+    /* Update project display */
+
+    updateProjectCardsVisibility();
+    updateProjectCardsCheckboxState();
+    updateProjectCardsLabel();
+
+    filterGalleryImages();
+
+    updateButtons();
+    updateProjectsCounter();
+
+    smoothScroll(gallerySection, SCROLL_TO_GALLERY);
+
+}
+
+
+/* ---------- OPEN MAP ---------- */
+
+function openProjectMap() {
+
+    if (!projectMapModal || !projectMapCanvas) return;
+
+    projectMapModal.classList.add('open');
+
+    if (typeof L === 'undefined') {
+        console.error('Leaflet library is not loaded.');
+        return;
+    }
+
+    initializeProjectMap();
+
+    /* Recalculate map size after modal becomes visible */
+
+    requestAnimationFrame(() => {
+
+        if (projectMap) {
+            projectMap.invalidateSize();
+        }
+
+    });
+
+}
+
+
+/* ---------- CLOSE MAP ---------- */
+
+function closeProjectMap() {
+
+    if (!projectMapModal) return;
+
+    projectMapModal.classList.remove('open');
+
+}
+
+
+/* ---------- MAP BUTTON EVENTS ---------- */
+
+openProjectMapBtn?.addEventListener('click', openProjectMap);
+
+closeProjectMapBtn?.addEventListener('click', closeProjectMap);
+
+projectMapModal?.addEventListener('click', event => {
+
+    if (event.target === projectMapModal) {
+        closeProjectMap();
+    }
+
+});
+
+document.addEventListener('keydown', event => {
+
+    if (
+        event.key === 'Escape' &&
+        projectMapModal?.classList.contains('open')
+    ) {
+        closeProjectMap();
+    }
+
+});
+
 
     /* ==============================
        Update All Buttons
