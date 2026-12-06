@@ -440,10 +440,12 @@ function updateProjectsCounter() {
     const visibleProjects =
         mapSelectionActive && currentProjectCard
             ? 1
-            : Array.from(projectCards)
-                .filter(card =>
-                    card.dataset.filterMatch === 'true'
-                ).length;
+            : (!filtersActive() && !showProjectCards)
+                ? 0
+                : Array.from(projectCards)
+                    .filter(card =>
+                        card.dataset.filterMatch === 'true'
+                    ).length;
 
     projectsCounter.textContent =
         `${visibleProjects}/${totalProjects}`;
