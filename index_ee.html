@@ -81,8 +81,15 @@ window.Hyphenopoly = {
 
 <script src="Hyphenopoly/Hyphenopoly_Loader.js"></script>
 
-  </head>
+<!-- LEAFLET MAP -->
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+  crossorigin=""
+>
 
+</head>
 <body>
 
 <!-- WHATSAPP FLOAT BUTTON -->
@@ -653,6 +660,12 @@ window.Hyphenopoly = {
         <input type="checkbox" id="showProjectCards">
         <span>Näita projektikaarte</span>
       </label>
+    </div>
+
+    <div class="project-map-toggle">
+        <button type="button" id="openProjectMapBtn" class="cv-link">
+            Projektide kaart
+        </button>
     </div>
 
 <!-- Контейнер для обоих фильтров -->
@@ -2416,6 +2429,14 @@ window.Hyphenopoly = {
 <script src="js/main.js" defer></script>
 <script src="js/skills.js" defer></script>
 <script src="js/video-modal.js" defer></script>
+
+<!-- LEAFLET JS -->
+<script
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+  crossorigin="">
+</script>
+
 <script src="js/projects.js" defer></script>
 <script src="js/carousel.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -2443,6 +2464,38 @@ window.Hyphenopoly = {
             <button id="companyWarningOk">OK</button>
         </div>
     </div>
+
+<!-- ==================================================
+     PROJECT MAP MODAL
+================================================== -->
+
+<div id="projectMapModal" class="project-map-modal">
+
+  <div class="project-map-window">
+
+    <!-- HEADER -->
+
+    <div class="project-map-header">
+
+      <h2>Project Map</h2>
+
+      <button
+        type="button"
+        id="closeProjectMapBtn"
+        class="project-map-close"
+        aria-label="Close map">
+        &times;
+      </button>
+
+    </div>
+
+    <!-- GOOGLE MAP -->
+
+    <div id="projectMapCanvas"></div>
+
+  </div>
+
+</div>
 
 
 </body>
