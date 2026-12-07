@@ -136,6 +136,8 @@ projectCards.forEach(card => {
     let lastFocusedProject = null;
     let showingAll = false;
     let showProjectCards = false;
+    let filtersWereActive = false;
+    let showProjectCardsBeforeFilter = showProjectCards;
 
     /* ==============================
        SCROLL SPEED SETTINGS
@@ -517,11 +519,13 @@ function updateProjectCardsVisibility() {
 
         if (!showProjectCardsCheckbox) return;
 
+        const hasActiveFilters = filtersActive();
+
         showProjectCardsCheckbox.indeterminate =
-            mapSelectionActive;
+            mapSelectionActive || hasActiveFilters;
 
         showProjectCardsCheckbox.disabled =
-            !mapSelectionActive && filtersActive();
+            !mapSelectionActive && hasActiveFilters;
 
         const checkboxLabel =
             showProjectCardsCheckbox.closest('label');
@@ -1179,6 +1183,27 @@ videoMenu.appendChild(link);
         const selectedYear = yearFilter?.value || 'all';
         const selectedProfile = profileFilter?.value || 'all';
         const selectedCompany = companyFilter?.value || 'all';
+
+        const hasActiveFilters =
+            selectedYear !== 'all' ||
+            selectedProfile !== 'all' ||
+            selectedCompany !== 'all';
+
+        // Preserve the checkbox setting while filters temporarily control visibility.
+        if (!filtersWereActive && hasActiveFilters) {
+            showProjectCardsBeforeFilter = showProjectCards;
+        }
+
+        // When the last filter is cleared, restore the previous checkbox setting.
+        if (filtersWereActive && !hasActiveFilters) {
+            showProjectCards = showProjectCardsBeforeFilter;
+
+            if (showProjectCardsCheckbox) {
+                showProjectCardsCheckbox.checked = showProjectCardsBeforeFilter;
+            }
+        }
+
+        filtersWereActive = hasActiveFilters;
 
         currentProjectCard = null;
         showingAll = false;

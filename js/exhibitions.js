@@ -1,69 +1,98 @@
-
 /* ============================================================
-   EXHIBITIONS — YEAR FILTER
+   EXHIBITIONS — YEAR FILTER + SHOW ROWS / CARDS
+   Year filter uses the same reset-button pattern as Projects.
 ============================================================ */
 
 document.addEventListener("DOMContentLoaded", () => {
-
   const section = document.getElementById("exhibitions");
   if (!section) return;
 
   const filter = section.querySelector("#exhibitionYearFilter");
-  const rows = section.querySelectorAll(
-    ".exhibitions-table tbody tr"
+  const toggle = section.querySelector("#showExhibitionsToggle");
+  const resetButton = section.querySelector(
+    '.combo-reset[data-target="exhibitionYearFilter"]'
   );
-
+  const rows = [...section.querySelectorAll(".exhibitions-table tbody tr")];
   const count = section.querySelector("#exhibitions-count");
 
-  // Обновление счётчика
-  function updateCount() {
-    const visible = [...rows].filter(row => !row.hidden).length;
+  if (!filter || !toggle || !rows.length) return;
 
-    if (count) {
-      count.textContent = `${visible}/${rows.length}`;
-    }
-  }
+  // Preserve the checkbox preference while a year filter is active.
+  let showRowsBeforeFilter = toggle.checked;
+  let yearFilterWasActive = filter.value !== "all";
 
-  if (!filter || !rows.length) return;
-
-  // Собираем годы из первого столбца
+  // Build year options from the first table column.
   const years = [...new Set(
-    [...rows]
-      .map(row =>
-        row.querySelector("td:first-child")?.textContent.trim()
-      )
+    rows
+      .map(row => row.querySelector("td:first-child")?.textContent.trim())
       .filter(year => /^\d{4}$/.test(year))
   )].sort((a, b) => Number(b) - Number(a));
 
-  // Добавляем годы после пункта "Все"
   years.forEach(year => {
+    if ([...filter.options].some(option => option.value === year)) return;
+
     const option = document.createElement("option");
     option.value = year;
     option.textContent = year;
     filter.appendChild(option);
   });
 
-// Фильтрация
-function applyFilter() {
+  function updateCheckboxState(hasActiveFilter) {
+    toggle.indeterminate = hasActiveFilter;
+    toggle.disabled = hasActiveFilter;
+  }
 
-  const selectedYear = filter.value;
+  function applyFilter() {
+    const hasActiveFilter = filter.value !== "all";
 
-  rows.forEach(row => {
-    const year = row.querySelector("td:first-child")
-      ?.textContent.trim();
+    rows.forEach(row => {
+      const rowYear = row.querySelector("td:first-child")?.textContent.trim();
+      const shouldShow = hasActiveFilter
+        ? rowYear === filter.value
+        : toggle.checked;
 
-    row.hidden = (
-      selectedYear !== "all" &&
-      year !== selectedYear
-    );
+      row.hidden = !shouldShow;
+    });
+
+    const visible = rows.filter(row => !row.hidden).length;
+    if (count) count.textContent = `${visible}/${rows.length}`;
+
+    updateCheckboxState(hasActiveFilter);
+  }
+
+  filter.addEventListener("change", () => {
+    const hasActiveFilter = filter.value !== "all";
+
+    // Save the user's checkbox choice only when entering filter mode.
+    if (!yearFilterWasActive && hasActiveFilter) {
+      showRowsBeforeFilter = toggle.checked;
+    }
+
+    // Restore that choice when the last active year filter is cleared.
+    if (yearFilterWasActive && !hasActiveFilter) {
+      toggle.checked = showRowsBeforeFilter;
+    }
+
+    yearFilterWasActive = hasActiveFilter;
+    applyFilter();
   });
 
-  updateCount();
-}
+  resetButton?.addEventListener("click", () => {
+    filter.value = "all";
+    filter.dispatchEvent(new Event("change", { bubbles: true }));
+  });
 
-filter.addEventListener("change", applyFilter);
+  toggle.addEventListener("change", () => {
+    if (filter.value !== "all") return;
+    showRowsBeforeFilter = toggle.checked;
+    applyFilter();
+  });
 
-// Первоначальное применение фильтра
-applyFilter();
-
+  // Initial state: All selected, checkbox off, rows hidden.
+  toggle.checked = false;
+  toggle.indeterminate = false;
+  toggle.disabled = false;
+  showRowsBeforeFilter = toggle.checked;
+  yearFilterWasActive = filter.value !== "all";
+  applyFilter();
 });
