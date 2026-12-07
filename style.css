@@ -1141,7 +1141,8 @@ footer {
    PROJECTS — SHOW CARDS
 ============================================================ */
 
-.project-cards-toggle {
+.project-cards-toggle,
+.exhibitions-toggle {
   margin: 4px 0 18px;
   padding: 8px 12px;
 
@@ -1151,7 +1152,8 @@ footer {
   background: #f7f7f7;
 }
 
-.project-cards-toggle label {
+.project-cards-toggle label,
+.exhibitions-toggle label {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1165,7 +1167,8 @@ footer {
   font-weight: 500;
 }
 
-.project-cards-toggle input {
+.project-cards-toggle input,
+.exhibitions-toggle input {
   width: 16px;
   height: 16px;
   margin: 0;
@@ -5839,16 +5842,26 @@ small,
    EXHIBITIONS
 ============================================================ */
 
-/* ---------- YEAR FILTER ---------- */
+
+
+/* ============================================================
+   EXHIBITIONS — YEAR FILTER
+   Геометрия и адаптация как в Projects
+============================================================ */
+
+/* ---------- FILTER CONTAINER ---------- */
 
 #exhibitions .exhibitions-filter {
   display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 4px 0 20px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12pt;
+  margin-bottom: 20px;
 }
 
-#exhibitions .exhibitions-filter label {
+/* ---------- LABEL ---------- */
+
+#exhibitions .exhibitions-filter > label {
   color: #1f2933;
   font-size: 16px;
   font-weight: 400;
@@ -5856,33 +5869,161 @@ small,
   white-space: nowrap;
 }
 
+/* ---------- SELECT + RESET ROW ---------- */
+
+#exhibitions .exhibitions-filter .combo-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  /* ВАЖНО: строка занимает всю ширину контейнера.
+     Иначе flex-контейнер сжимает её по содержимому. */
+}
+
+/* ---------- YEAR SELECT ---------- */
+
 #exhibitions #exhibitionYearFilter {
-  display: block;
-  flex: 0 0 253px;
-  width: 253px;
-  min-width: 253px;
-  max-width: 253px;
-  height: 44px;
-  min-height: 44px;
-  max-height: 44px;
-  box-sizing: border-box;
-  padding: 8px 10px;
+  flex: 0 0 220px;
+  width: 220px;
+  min-width: 140px;
+  height: 42px;
+
+  padding: 10px 20px;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 400;
-  line-height: normal;
-  color: #1f2933;
+
+  border-radius: 6px;
+  border: 1px solid #c9cdd1;
+
   background-color: #fff;
-  border: 1px solid #888;
-  border-radius: 3px;
+  color: #1f2933;
+
   cursor: pointer;
+  box-sizing: border-box;
   box-shadow: none;
+  text-shadow: none;
+
+  transition: border-color 0.18s ease;
+}
+
+#exhibitions #exhibitionYearFilter:hover {
+  background-color: #fff;
+  border-color: #8b9299;
 }
 
 #exhibitions #exhibitionYearFilter:focus {
-  outline: none;
+  background-color: #fff;
+  color: #1f2933;
   border-color: #1f2933;
+  outline: none;
   box-shadow: none;
+}
+
+/* ---------- RESET BUTTON ---------- */
+
+#exhibitions .exhibitions-filter .combo-reset {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 0;
+  border-radius: 6px;
+
+  background: #fff;
+  color: #5f6670;
+  border: 1px solid #c9cdd1;
+
+  box-shadow: none;
+  text-shadow: none;
+  cursor: pointer;
+
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+#exhibitions .exhibitions-filter .combo-reset:hover {
+  background: #fff;
+  color: #1f2933;
+  border-color: #8b9299;
+}
+
+#exhibitions .exhibitions-filter .combo-reset:focus,
+#exhibitions .exhibitions-filter .combo-reset:active,
+#exhibitions .exhibitions-filter .combo-reset:focus-visible {
+  background: #fff;
+  color: #1f2933;
+  border-color: #1f2933;
+  outline: none;
+  box-shadow: none;
+}
+
+#exhibitions .exhibitions-filter .combo-reset svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+}
+
+/* ---------- TABLET: 769–1024 px ---------- */
+
+/* Та же логика, что у фильтров Projects:
+   select растягивается по доступной ширине строки. */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  #exhibitions #exhibitionYearFilter {
+    flex: 1;
+    min-width: 140px;
+    max-width: none;
+    font-size: 15px;
+  }
+
+}
+
+/* ---------- MOBILE: до 768 px ---------- */
+
+@media (max-width: 768px) {
+
+  #exhibitions .exhibitions-filter {
+    align-items: flex-start;
+  }
+
+  #exhibitions .exhibitions-filter .combo-row {
+    width: 100%;
+  }
+
+  #exhibitions #exhibitionYearFilter {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    font-size: 14px;
+  }
+
+  #exhibitions .exhibitions-filter .combo-reset {
+    flex: 0 0 42px;
+  }
+
+}
+
+
+/* ---------- EXHIBITIONS — responsive checkbox label ---------- */
+
+#exhibitions .mobile-label {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  #exhibitions .desktop-label {
+    display: none;
+  }
+
+  #exhibitions .mobile-label {
+    display: inline;
+  }
 }
 
 
@@ -5928,35 +6069,11 @@ small,
 }
 
 
-/* ---------- MOBILE YEAR FILTER ---------- */
-
-@media (max-width: 700px) {
-
-    #exhibitions .exhibitions-filter {
-        display: grid;
-        grid-template-columns: 120px 1fr;
-        align-items: center;
-        gap: 8px;
-    }
-
-    #exhibitions #exhibitionYearFilter {
-        width: 100%;
-        min-width: 0;
-        max-width: 100%;
-        box-sizing: border-box;
-        height: auto;
-        min-height: 0;
-        max-height: none;
-    }
-
-}
-
-
 /* ============================================================
    EXHIBITIONS — MOBILE CARDS
 ============================================================ */
 
-@media (max-width: 700px) {
+@media (max-width: 768px) {
 
   #exhibitions .exhibitions-table-wrap {
     overflow: visible;
