@@ -1729,15 +1729,45 @@ window.Hyphenopoly = {
 
     <h2>Выставки <span id="exhibitions-count"></span></h2>
 
-    <div class="exhibitions-filter">
-
-      <label for="exhibitionYearFilter">Год:</label>
-
-      <select id="exhibitionYearFilter" class="combo">
-        <option value="all" selected>Все</option>
-      </select>
-
+    <div class="exhibitions-toggle">
+      <label>
+        <input type="checkbox" id="showExhibitionsToggle">
+        <span class="desktop-label">Показать выставки строками</span>
+        <span class="mobile-label">Показать выставки карточками</span>
+      </label>
     </div>
+
+<div class="exhibitions-filter">
+
+  <label for="exhibitionYearFilter">Year:</label>
+
+  <div class="combo-row">
+
+    <select id="exhibitionYearFilter" class="combo">
+      <option value="all" selected>All</option>
+    </select>
+
+    <button class="combo-reset"
+            data-target="exhibitionYearFilter"
+            title="Reset filter">
+
+      <svg xmlns="http://www.w3.org/2000/svg"
+           fill="none"
+           viewBox="0 0 24 24"
+           stroke="currentColor">
+
+        <path stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"/>
+
+      </svg>
+
+    </button>
+
+  </div>
+
+</div>
 
     <div class="exhibitions-table-wrap">
 
