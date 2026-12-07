@@ -592,8 +592,11 @@ function initializeProjectMap() {
     const mapProjects = getMapProjects();
 
     projectMap = L.map(projectMapCanvas, {
-        scrollWheelZoom: true
+        scrollWheelZoom: true,
+        attributionControl: true
     });
+
+projectMap.attributionControl.setPrefix(false);
 
     /* OpenStreetMap tiles */
 
