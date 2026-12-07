@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T03:49:33.175039",
+  "updated": "2026-12-07T04:10:41.636428",
   "source": {
     "emtaOpenDataPage": "https://www.emta.ee/en/private-client/board-news-and-contacts/news-press-information-statistics/statistics-and-open-data",
     "files": [
@@ -15443,7 +15443,7 @@
         "projectedTurnover": 46348.0,
         "projectedLabourProductivity": 15449.0,
         "labourProductivity": 14799.0,
-        "profitPerEmployee": 233.0,
+        "profitPerEmployee": 230.0,
         "averageGrossWage": 1100.0,
         "sourceName": "KLAASIMEISTRID OÜ"
       },
@@ -15460,7 +15460,7 @@
           "projectedTurnover": 46348.0,
           "projectedLabourProductivity": 15449.0,
           "labourProductivity": 14799.0,
-          "profitPerEmployee": 233.0,
+          "profitPerEmployee": 230.0,
           "averageGrossWage": 1100.0,
           "sourceName": "KLAASIMEISTRID OÜ"
         },
@@ -15476,7 +15476,7 @@
           "projectedTurnover": 35497.0,
           "projectedLabourProductivity": 7099.0,
           "labourProductivity": 6800.0,
-          "profitPerEmployee": 107.0,
+          "profitPerEmployee": 106.0,
           "averageGrossWage": 780.0,
           "sourceName": "KLAASIMEISTRID OÜ"
         },
@@ -15492,7 +15492,7 @@
           "projectedTurnover": 59134.0,
           "projectedLabourProductivity": 14784.0,
           "labourProductivity": 14161.0,
-          "profitPerEmployee": 223.0,
+          "profitPerEmployee": 221.0,
           "averageGrossWage": 840.0,
           "sourceName": "KLAASIMEISTRID OÜ"
         },
