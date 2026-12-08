@@ -1553,6 +1553,145 @@ footer {
 }
 
 
+
+/* ============================================================
+   PROJECT MAP — DESKTOP
+   1025px AND ABOVE
+============================================================ */
+
+@media (min-width: 1025px) {
+
+    /* Основная область: карта + правая панель */
+    .project-map-desktop-layout {
+        display: flex;
+        flex: 1 1 auto;
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    /* Карта */
+    #projectMapCanvas {
+        order: 1;
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+        min-height: 0;
+    }
+
+    /* Правая информационная панель */
+    .project-map-sidebar {
+        order: 2;
+        display: flex;
+        flex-direction: column;
+        flex: 0 0 320px;
+        width: 320px;
+        min-width: 320px;
+        padding: 18px;
+        gap: 24px;
+        overflow-y: auto;
+        background: #f7f8fa;
+        border-left: 1px solid #d9dde1;
+    }
+
+    /* Заголовки разделов */
+    .project-map-sidebar h3 {
+        margin: 0 0 14px;
+        padding-bottom: 9px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #1f2933;
+        border-bottom: 1px solid #d9dde1;
+    }
+
+    /* Контейнеры статистики */
+    .project-map-geography,
+    .project-map-categories {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Статистика по странам */
+    .project-map-country-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 6px 0;
+        font-size: 14px;
+        color: #333;
+    }
+
+    .project-map-country-name {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .project-map-country-count {
+        flex: 0 0 36px;
+        text-align: right;
+        padding-left: 10px;
+        border-left: 1px solid #c9cdd1;
+        font-weight: 600;
+        color: #1f2933;
+    }
+
+    /* Статистика по категориям */
+    .project-map-category-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 3px 0;
+        font-size: 14px;
+        color: #333;
+    }
+
+    .project-map-category-name {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .project-map-category-count {
+        flex: 0 0 36px;
+        text-align: right;
+        padding-left: 10px;
+        border-left: 1px solid #c9cdd1;
+        font-weight: 600;
+        color: #1f2933;
+    }
+
+}
+
+
+@media (max-width: 1024px) {
+
+    /* Информационные панели скрыты */
+    .project-map-sidebar {
+        display: none;
+    }
+
+    /* Область карты занимает всё свободное место окна */
+    .project-map-desktop-layout {
+        display: flex;
+        flex: 1 1 auto;
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    /* Карта растягивается по высоте и ширине */
+    #projectMapCanvas {
+        flex: 1 1 auto;
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+        height: 100%;
+    }
+}
+
+
+
 /* ============================================================
    PROJECT MAP — POPUP CARD
 ============================================================ */
