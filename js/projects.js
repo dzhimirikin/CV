@@ -825,15 +825,18 @@ function initializeProjectMap() {
 
     projectMap = L.map(projectMapCanvas, {
         scrollWheelZoom: true,
-        attributionControl: true
+        attributionControl: true,
+        minZoom: 3,
+        maxZoom: 18,
+        maxBoundsViscosity: 1
     });
 
-projectMap.attributionControl.setPrefix(false);
+    projectMap.attributionControl.setPrefix(false);
 
     /* OpenStreetMap tiles */
 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
+        maxZoom: 18,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(projectMap);
 
@@ -922,6 +925,17 @@ const marker = L.marker([
     });
 
     markerCluster.addTo(projectMap);
+
+
+    /* Limit map movement */
+
+    if (bounds.length > 0) {
+
+        projectMap.setMaxBounds(
+            L.latLngBounds(bounds).pad(0.5)
+        );
+
+    }
 
     /* Automatic map zoom */
 
@@ -1033,13 +1047,14 @@ openProjectMapBtn?.addEventListener('click', openProjectMap);
 
 closeProjectMapBtn?.addEventListener('click', closeProjectMap);
 
-projectMapModal?.addEventListener('click', event => {
+projectMapModal?.addEventListener('pointerdown', event => {
 
     if (event.target === projectMapModal) {
         closeProjectMap();
     }
 
 });
+
 
 document.addEventListener('keydown', event => {
 
