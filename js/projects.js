@@ -374,11 +374,73 @@ function getMapProjects() {
 
 }
 
+
 /* ==============================
-   PROJECT MAP — COUNTRY STATISTICS
+   PROJECT MAP — FILTERS
+   DESKTOP ONLY (1025px+)
 ============================== */
 
+const projectMapFilterStorageKey = 'projectMapFilters';
+
+let projectMapFilterState = {
+    countries: {},
+    categories: {}
+};
+
+
+/* ---------- LOAD FILTER STATE ---------- */
+
+function loadProjectMapFilterState() {
+
+    try {
+        const saved = sessionStorage.getItem(
+            projectMapFilterStorageKey
+        );
+
+        if (saved) {
+            const parsed = JSON.parse(saved);
+
+            projectMapFilterState = {
+                countries: parsed.countries || {},
+                categories: parsed.categories || {}
+            };
+        }
+
+    } catch (error) {
+        console.warn('Project Map filters: state load failed.');
+    }
+
+}
+
+
+/* ---------- SAVE FILTER STATE ---------- */
+
+function saveProjectMapFilterState() {
+
+    sessionStorage.setItem(
+        projectMapFilterStorageKey,
+        JSON.stringify(projectMapFilterState)
+    );
+
+}
+
+
+/* ---------- CHECK FILTER STATE ---------- */
+
+function isProjectMapCountryEnabled(country) {
+    return projectMapFilterState.countries[country] !== false;
+}
+
+function isProjectMapCategoryEnabled(categoryId) {
+    return projectMapFilterState.categories[categoryId] !== false;
+}
+
+
+/* ---------- RENDER COUNTRY FILTERS ---------- */
+
 function updateProjectMapCountries() {
+
+    if (!window.matchMedia('(min-width: 1025px)').matches) return;
 
     const container =
         document.getElementById('projectMapCountries');
@@ -404,8 +466,23 @@ function updateProjectMapCountries() {
         .sort((a, b) => b[1] - a[1])
         .forEach(([country, count]) => {
 
-            const row = document.createElement('div');
+            const row = document.createElement('label');
             row.className = 'project-map-country-item';
+
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.checked = isProjectMapCountryEnabled(country);
+
+            checkbox.addEventListener('change', () => {
+
+                projectMapFilterState.countries[country] =
+                    checkbox.checked;
+
+                saveProjectMapFilterState();
+                applyProjectMapFilters();
+                updateProjectMapFilterCounts();
+
+            });
 
             const name = document.createElement('span');
             name.className = 'project-map-country-name';
@@ -414,8 +491,10 @@ function updateProjectMapCountries() {
 
             const number = document.createElement('span');
             number.className = 'project-map-country-count';
+            number.dataset.country = country;
             number.textContent = count;
 
+            row.appendChild(checkbox);
             row.appendChild(name);
             row.appendChild(number);
 
@@ -426,11 +505,11 @@ function updateProjectMapCountries() {
 }
 
 
-/* ==============================
-   PROJECT MAP — CATEGORY STATISTICS
-============================== */
+/* ---------- RENDER CATEGORY FILTERS ---------- */
 
 function updateProjectMapCategories() {
+
+    if (!window.matchMedia('(min-width: 1025px)').matches) return;
 
     const container =
         document.getElementById('projectMapCategoryFilters');
@@ -458,8 +537,23 @@ function updateProjectMapCategories() {
 
             const category = categoryDictionary[categoryId];
 
-            const row = document.createElement('div');
+            const row = document.createElement('label');
             row.className = 'project-map-category-item';
+
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.checked = isProjectMapCategoryEnabled(categoryId);
+
+            checkbox.addEventListener('change', () => {
+
+                projectMapFilterState.categories[categoryId] =
+                    checkbox.checked;
+
+                saveProjectMapFilterState();
+                applyProjectMapFilters();
+                updateProjectMapFilterCounts();
+
+            });
 
             const name = document.createElement('span');
             name.className = 'project-map-category-name';
@@ -467,8 +561,10 @@ function updateProjectMapCategories() {
 
             const number = document.createElement('span');
             number.className = 'project-map-category-count';
+            number.dataset.category = categoryId;
             number.textContent = count;
 
+            row.appendChild(checkbox);
             row.appendChild(name);
             row.appendChild(number);
 
@@ -477,6 +573,154 @@ function updateProjectMapCategories() {
         });
 
 }
+
+
+/* ---------- UPDATE COUNTERS ---------- */
+
+function updateProjectMapFilterCounts() {
+
+    const projects = getMapProjects();
+
+    document.querySelectorAll(
+        '.project-map-country-count'
+    ).forEach(element => {
+
+        const country = element.dataset.country;
+
+        const count = projects.filter(project =>
+            project.country === country &&
+            isProjectMapCategoryEnabled(
+                project.card.dataset.category
+            )
+        ).length;
+
+        element.textContent = count;
+
+    });
+
+
+    document.querySelectorAll(
+        '.project-map-category-count'
+    ).forEach(element => {
+
+        const categoryId = element.dataset.category;
+
+        const count = projects.filter(project =>
+            project.card.dataset.category === categoryId &&
+            isProjectMapCountryEnabled(project.country)
+        ).length;
+
+        element.textContent = count;
+
+    });
+
+}
+
+
+/* ---------- APPLY FILTERS TO MARKERS ---------- */
+
+function applyProjectMapFilters() {
+
+    if (!projectMapCluster) return;
+
+    projectMapCluster.clearLayers();
+
+    const desktopMode =
+        window.matchMedia('(min-width: 1025px)').matches;
+
+    getMapProjects().forEach(project => {
+
+        const marker = projectMapMarkers.get(project.id);
+
+        if (!marker) return;
+
+        const visible = !desktopMode || (
+            isProjectMapCountryEnabled(project.country) &&
+            isProjectMapCategoryEnabled(
+                project.card.dataset.category
+            )
+        );
+
+        if (visible) {
+            projectMapCluster.addLayer(marker);
+        }
+
+    });
+
+    updateProjectMapShowAllButton();
+
+}
+
+
+
+/* ---------- SHOW ALL ACTIVE MAP PROJECTS ---------- */
+
+function getActiveMapProjects() {
+
+    return getMapProjects().filter(project =>
+        isProjectMapCountryEnabled(project.country) &&
+        isProjectMapCategoryEnabled(
+            project.card.dataset.category
+        )
+    );
+
+}
+
+
+function updateProjectMapShowAllButton() {
+
+    if (!projectMapShowAllBtn) return;
+
+    projectMapShowAllBtn.disabled =
+        getActiveMapProjects().length === 0;
+
+}
+
+
+function fitProjectMapToActiveProjects() {
+
+    if (!projectMap ||
+        !window.matchMedia('(min-width: 1025px)').matches) {
+        return;
+    }
+
+    const activeProjects = getActiveMapProjects();
+
+    if (activeProjects.length === 0) return;
+
+    const bounds = L.latLngBounds(
+        activeProjects.map(project => [
+            project.lat,
+            project.lng
+        ])
+    );
+
+    if (activeProjects.length === 1) {
+
+        projectMap.setView(
+            [
+                activeProjects[0].lat,
+                activeProjects[0].lng
+            ],
+            12
+        );
+
+    } else {
+
+        projectMap.fitBounds(bounds, {
+            padding: [40, 40],
+            maxZoom: 12
+        });
+
+    }
+
+}
+
+
+
+/* ---------- INITIALIZE FILTERS ---------- */
+
+loadProjectMapFilterState();
 
 /* ==============================
    PROJECT MAP — STATE
@@ -496,7 +740,9 @@ const projectMapCanvas =
 
 let projectMap = null;
 let projectMapMarkers = new Map();
+let projectMapCluster = null;
 let projectMapBounds = null;
+let projectMapShowAllBtn = null;
 
 let mapSelectionActive = false;
 let selectedMapProjectId = null;
@@ -848,7 +1094,7 @@ function initializeProjectMap() {
 
     const bounds = [];
 
-    const markerCluster = L.markerClusterGroup();
+    projectMapCluster = L.markerClusterGroup();
 
     /* Project markers */
 
@@ -857,40 +1103,40 @@ function initializeProjectMap() {
         const categoryId = project.card.dataset.category;
         const category = categoryDictionary[categoryId];
 
-const markerColor = category?.color || "#777777";
+    const markerColor = category?.color || "#777777";
 
-const marker = L.marker([
-    project.lat,
-    project.lng
-], {
-    icon: L.divIcon({
-        className: 'project-map-marker',
-        html: `
-            <svg width="32" height="44" viewBox="0 0 32 44"
-                 xmlns="http://www.w3.org/2000/svg">
-                <path
-                    d="M16 1
-                       C7.7 1 1 7.7 1 16
-                       C1 25 16 43 16 43
-                       C16 43 31 25 31 16
-                       C31 7.7 24.3 1 16 1Z"
-                    fill="${markerColor}"
-                    stroke="#222"
-                    stroke-width="1.5"
-                />
-                <circle
-                    cx="16" cy="16" r="5"
-                    fill="#fff"
-                    stroke="#222"
-                    stroke-width="1"
-                />
-            </svg>
-        `,
-        iconSize: [32, 44],
-        iconAnchor: [16, 43],
-        tooltipAnchor: [0, -40]
-    })
-});
+    const marker = L.marker([
+        project.lat,
+        project.lng
+    ], {
+        icon: L.divIcon({
+            className: 'project-map-marker',
+            html: `
+                <svg width="32" height="44" viewBox="0 0 32 44"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M16 1
+                           C7.7 1 1 7.7 1 16
+                           C1 25 16 43 16 43
+                           C16 43 31 25 31 16
+                           C31 7.7 24.3 1 16 1Z"
+                        fill="${markerColor}"
+                        stroke="#222"
+                        stroke-width="1.5"
+                    />
+                    <circle
+                        cx="16" cy="16" r="5"
+                        fill="#fff"
+                        stroke="#222"
+                        stroke-width="1"
+                    />
+                </svg>
+            `,
+            iconSize: [32, 44],
+            iconAnchor: [16, 43],
+            tooltipAnchor: [0, -40]
+        })
+    });
 
         // Tooltip — краткая подсказка при наведении
         marker.bindTooltip(
@@ -915,7 +1161,7 @@ const marker = L.marker([
             marker.closeTooltip();
         });
 
-        markerCluster.addLayer(marker);
+        projectMapCluster.addLayer(marker);
 
         projectMapMarkers.set(project.id, marker);
 
@@ -926,7 +1172,7 @@ const marker = L.marker([
 
     });
 
-    markerCluster.addTo(projectMap);
+    projectMapCluster.addTo(projectMap);
 
 
     /* Limit map movement */
@@ -1003,12 +1249,50 @@ function openProjectMap() {
 
     updateProjectMapCategories();
 
+
+    /* Create Show All button — desktop only */
+
+    if (window.matchMedia('(min-width: 1025px)').matches) {
+
+        const sidebar =
+            document.getElementById('projectMapSidebar');
+
+        if (sidebar && !projectMapShowAllBtn) {
+
+            const buttonLabels = {
+                ru: 'Показать все',
+                en: 'Show all',
+                et: 'Näita kõiki'
+            };
+
+            projectMapShowAllBtn =
+                document.createElement('button');
+
+            projectMapShowAllBtn.type = 'button';
+            projectMapShowAllBtn.className = 'cv-link';
+            projectMapShowAllBtn.textContent =
+                buttonLabels[lang] || buttonLabels.en;
+
+            projectMapShowAllBtn.addEventListener(
+                'click',
+                fitProjectMapToActiveProjects
+            );
+
+            sidebar.appendChild(projectMapShowAllBtn);
+
+        }
+
+    }
+
+
     if (typeof L === 'undefined') {
         console.error('Leaflet library is not loaded.');
         return;
     }
 
     initializeProjectMap();
+
+    applyProjectMapFilters();
 
     /* Recalculate map size after modal becomes visible */
 
