@@ -1691,7 +1691,46 @@ footer {
     }
 }
 
+    /* ---------- PROJECT MAP CHECKBOXES ---------- */
 
+    .project-map-country-item input[type="checkbox"],
+    .project-map-category-item input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+
+        width: 16px;
+        height: 16px;
+        flex: 0 0 16px;
+        margin: 0;
+
+        background: #fff;
+        border: 2px solid #1f2933;
+        border-radius: 3px;
+
+        cursor: pointer;
+        position: relative;
+    }
+
+    /* Активное состояние */
+    .project-map-country-item input[type="checkbox"]:checked,
+    .project-map-category-item input[type="checkbox"]:checked {
+        background: #1f2933;
+        border-color: #1f2933;
+    }
+
+    /* Белая галочка */
+    .project-map-country-item input[type="checkbox"]:checked::after,
+    .project-map-category-item input[type="checkbox"]:checked::after {
+        content: "";
+        position: absolute;
+        left: 4px;
+        top: 1px;
+        width: 4px;
+        height: 8px;
+        border: solid #fff;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+    }
 
 /* ============================================================
    PROJECT MAP — POPUP CARD
