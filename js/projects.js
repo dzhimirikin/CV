@@ -496,6 +496,7 @@ const projectMapCanvas =
 
 let projectMap = null;
 let projectMapMarkers = new Map();
+let projectMapBounds = null;
 
 let mapSelectionActive = false;
 let selectedMapProjectId = null;
@@ -826,7 +827,7 @@ function initializeProjectMap() {
     projectMap = L.map(projectMapCanvas, {
         scrollWheelZoom: true,
         attributionControl: true,
-        minZoom: 3,
+        minZoom: 1,
         maxZoom: 18,
         maxBoundsViscosity: 1
     });
@@ -837,6 +838,7 @@ function initializeProjectMap() {
 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 18,
+        noWrap: true,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(projectMap);
 
@@ -937,22 +939,13 @@ const marker = L.marker([
 
     }
 
-    /* Automatic map zoom */
+    /* Store project bounds for fitting after modal is visible */
 
-    if (bounds.length > 1) {
-
-        projectMap.fitBounds(bounds, {
-            padding: [35, 35],
-            maxZoom: 12
-        });
-
-    } else if (bounds.length === 1) {
-
-        projectMap.setView(bounds[0], 12);
-
+    if (bounds.length > 0) {
+        projectMapBounds = L.latLngBounds(bounds);
     }
 
-}
+    }
 
 
 /* ---------- SELECT PROJECT ---------- */
@@ -1019,13 +1012,24 @@ function openProjectMap() {
 
     /* Recalculate map size after modal becomes visible */
 
-    requestAnimationFrame(() => {
+requestAnimationFrame(() => {
 
-        if (projectMap) {
-            projectMap.invalidateSize();
+    if (projectMap) {
+
+        projectMap.invalidateSize();
+
+        if (projectMapBounds?.isValid()) {
+
+            projectMap.fitBounds(projectMapBounds, {
+                padding: [40, 40],
+                maxZoom: 12
+            });
+
         }
 
-    });
+    }
+
+});
 
 }
 
