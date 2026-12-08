@@ -16,6 +16,48 @@ document.addEventListener('DOMContentLoaded', () => {
 
 const lang = document.documentElement.lang;
 
+
+
+/* ==============================
+   PROJECT CATEGORIES
+============================== */
+
+const projectCategories = {
+    ru: {
+        1: { name: "Коммерческие", color: "#FF0000" },
+        2: { name: "Общественные", color: "#FF7F00" },
+        3: { name: "Жилые", color: "#FFFF00" },
+        4: { name: "Спортивные", color: "#00A651" },
+        5: { name: "Индивидуальные", color: "#0000FF" },
+        6: { name: "Прочие", color: "#4B0082" },
+        7: { name: "Стеклянные конструкции", color: "#8B00FF" }
+    },
+
+    en: {
+        1: { name: "Commercial", color: "#FF0000" },
+        2: { name: "Public", color: "#FF7F00" },
+        3: { name: "Residential", color: "#FFFF00" },
+        4: { name: "Sports", color: "#00A651" },
+        5: { name: "Individual", color: "#0000FF" },
+        6: { name: "Other", color: "#4B0082" },
+        7: { name: "Glass structures", color: "#8B00FF" }
+    },
+
+    et: {
+        1: { name: "Ärihooned", color: "#FF0000" },
+        2: { name: "Ühiskondlikud hooned", color: "#FF7F00" },
+        3: { name: "Eluhooned", color: "#FFFF00" },
+        4: { name: "Spordihooned", color: "#00A651" },
+        5: { name: "Individuaalsed", color: "#0000FF" },
+        6: { name: "Muud", color: "#4B0082" },
+        7: { name: "Klaaskonstruktsioonid", color: "#8B00FF" }
+    }
+};
+
+const categoryDictionary =
+    projectCategories[lang] || projectCategories.en;
+
+
 const labels = {
     ru: ["Особенности проекта", "Роль"],
     en: ["Project features", "Role"],
@@ -615,20 +657,61 @@ projectMap.attributionControl.setPrefix(false);
 
     const bounds = [];
 
+    const markerCluster = L.markerClusterGroup();
+
     /* Project markers */
 
     mapProjects.forEach(project => {
 
-        const marker = L.marker([
-            project.lat,
-            project.lng
-        ]).addTo(projectMap);
+        const categoryId = project.card.dataset.category;
+        const category = categoryDictionary[categoryId];
 
-        marker.bindTooltip(project.name);
+const markerColor = category?.color || "#777777";
+
+const marker = L.marker([
+    project.lat,
+    project.lng
+], {
+    icon: L.divIcon({
+        className: 'project-map-marker',
+        html: `
+            <svg width="32" height="44" viewBox="0 0 32 44"
+                 xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M16 1
+                       C7.7 1 1 7.7 1 16
+                       C1 25 16 43 16 43
+                       C16 43 31 25 31 16
+                       C31 7.7 24.3 1 16 1Z"
+                    fill="${markerColor}"
+                    stroke="#222"
+                    stroke-width="1.5"
+                />
+                <circle
+                    cx="16" cy="16" r="5"
+                    fill="#fff"
+                    stroke="#222"
+                    stroke-width="1"
+                />
+            </svg>
+        `,
+        iconSize: [32, 44],
+        iconAnchor: [16, 43],
+        tooltipAnchor: [0, -40]
+    })
+});
+
+        marker.bindTooltip(
+            category
+                ? `${project.name} — ${category.name}`
+                : project.name
+        );
 
         marker.on('click', () => {
             selectProjectFromMap(project);
         });
+
+        markerCluster.addLayer(marker);
 
         projectMapMarkers.set(project.id, marker);
 
@@ -638,6 +721,8 @@ projectMap.attributionControl.setPrefix(false);
         ]);
 
     });
+
+    markerCluster.addTo(projectMap);
 
     /* Automatic map zoom */
 
