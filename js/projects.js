@@ -631,6 +631,60 @@ function setProjectFiltersDisabled(disabled) {
 
 /* ---------- INITIALIZE MAP ---------- */
 
+function createProjectMapPopup(project) {
+    const categoryId = project.card.dataset.category;
+    const category = categoryDictionary[categoryId];
+    const categoryColor = category?.color || "#777777";
+
+    const mainImage = project.card.querySelector(':scope > img');
+    const imageSrc = mainImage?.getAttribute('src') || '';
+    const imageAlt = mainImage?.getAttribute('alt') || project.name;
+
+    const buttonLabels = {
+        ru: "Открыть",
+        en: "Open",
+        et: "Ava"
+    };
+
+    const popup = document.createElement('div');
+    popup.className = 'project-map-popup-card';
+    popup.style.borderColor = categoryColor;
+
+    if (imageSrc) {
+        const image = document.createElement('img');
+        image.className = 'project-map-popup-image';
+        image.src = imageSrc;
+        image.alt = imageAlt;
+        popup.appendChild(image);
+    }
+
+    const title = document.createElement('div');
+    title.className = 'project-map-popup-title';
+    title.textContent = project.name;
+    popup.appendChild(title);
+
+    if (category) {
+        const categoryLabel = document.createElement('div');
+        categoryLabel.className = 'project-map-popup-category';
+        categoryLabel.textContent = category.name;
+        popup.appendChild(categoryLabel);
+    }
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'cv-link project-map-popup-open';
+    button.textContent = buttonLabels[lang] || buttonLabels.en;
+
+    button.addEventListener('click', () => {
+        selectProjectFromMap(project);
+    });
+
+    popup.appendChild(button);
+
+    return popup;
+}
+
+
 function initializeProjectMap() {
 
     if (projectMap) return;
@@ -701,14 +755,27 @@ const marker = L.marker([
     })
 });
 
+        // Tooltip — краткая подсказка при наведении
         marker.bindTooltip(
             category
                 ? `${project.name} — ${category.name}`
                 : project.name
         );
 
+        // Popup — карточка проекта при щелчке
+        marker.bindPopup(
+            createProjectMapPopup(project),
+            {
+                maxWidth: 300,
+                minWidth: 220,
+                closeButton: true,
+                autoPan: true
+            }
+        );
+
+        // При щелчке закрываем Tooltip
         marker.on('click', () => {
-            selectProjectFromMap(project);
+            marker.closeTooltip();
         });
 
         markerCluster.addLayer(marker);
