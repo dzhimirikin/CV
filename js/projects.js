@@ -17,6 +17,34 @@ document.addEventListener('DOMContentLoaded', () => {
 const lang = document.documentElement.lang;
 
 
+/* ==============================
+   PROJECT COUNTRIES
+============================== */
+
+const projectCountries = {
+    ru: {
+        Estonia: "Эстония",
+        Finland: "Финляндия",
+        Russia: "Россия"
+    },
+
+    en: {
+        Estonia: "Estonia",
+        Finland: "Finland",
+        Russia: "Russia"
+    },
+
+    et: {
+        Estonia: "Eesti",
+        Finland: "Soome",
+        Russia: "Venemaa"
+    }
+};
+
+const countryDictionary =
+    projectCountries[lang] || projectCountries.en;
+
+
 
 /* ==============================
    PROJECT CATEGORIES
@@ -327,13 +355,14 @@ function getMapProjects() {
             const lat = Number(card.dataset.lat);
             const lng = Number(card.dataset.lng);
 
-            return {
-                id: card.dataset.project,
-                name: card.querySelector('h3')?.textContent.trim() || '',
-                lat,
-                lng,
-                card
-            };
+              return {
+                  id: card.dataset.project,
+                  name: card.querySelector('h3')?.textContent.trim() || '',
+                  country: card.dataset.country || '',
+                  lat,
+                  lng,
+                  card
+              };
 
         })
         .filter(project =>
@@ -345,6 +374,109 @@ function getMapProjects() {
 
 }
 
+/* ==============================
+   PROJECT MAP — COUNTRY STATISTICS
+============================== */
+
+function updateProjectMapCountries() {
+
+    const container =
+        document.getElementById('projectMapCountries');
+
+    if (!container) return;
+
+    container.innerHTML = '';
+
+    const countryCounts = {};
+
+    getMapProjects().forEach(project => {
+
+        const country = project.country;
+
+        if (!country) return;
+
+        countryCounts[country] =
+            (countryCounts[country] || 0) + 1;
+
+    });
+
+    Object.entries(countryCounts)
+        .sort((a, b) => b[1] - a[1])
+        .forEach(([country, count]) => {
+
+            const row = document.createElement('div');
+            row.className = 'project-map-country-item';
+
+            const name = document.createElement('span');
+            name.className = 'project-map-country-name';
+            name.textContent =
+                countryDictionary[country] || country;
+
+            const number = document.createElement('span');
+            number.className = 'project-map-country-count';
+            number.textContent = count;
+
+            row.appendChild(name);
+            row.appendChild(number);
+
+            container.appendChild(row);
+
+        });
+
+}
+
+
+/* ==============================
+   PROJECT MAP — CATEGORY STATISTICS
+============================== */
+
+function updateProjectMapCategories() {
+
+    const container =
+        document.getElementById('projectMapCategoryFilters');
+
+    if (!container) return;
+
+    container.innerHTML = '';
+
+    const categoryCounts = {};
+
+    getMapProjects().forEach(project => {
+
+        const categoryId = project.card.dataset.category;
+
+        if (!categoryId || !categoryDictionary[categoryId]) return;
+
+        categoryCounts[categoryId] =
+            (categoryCounts[categoryId] || 0) + 1;
+
+    });
+
+    Object.entries(categoryCounts)
+        .sort((a, b) => Number(a[0]) - Number(b[0]))
+        .forEach(([categoryId, count]) => {
+
+            const category = categoryDictionary[categoryId];
+
+            const row = document.createElement('div');
+            row.className = 'project-map-category-item';
+
+            const name = document.createElement('span');
+            name.className = 'project-map-category-name';
+            name.textContent = category.name;
+
+            const number = document.createElement('span');
+            number.className = 'project-map-category-count';
+            number.textContent = count;
+
+            row.appendChild(name);
+            row.appendChild(number);
+
+            container.appendChild(row);
+
+        });
+
+}
 
 /* ==============================
    PROJECT MAP — STATE
@@ -859,6 +991,10 @@ function openProjectMap() {
     if (!projectMapModal || !projectMapCanvas) return;
 
     projectMapModal.classList.add('open');
+
+    updateProjectMapCountries();
+
+    updateProjectMapCategories();
 
     if (typeof L === 'undefined') {
         console.error('Leaflet library is not loaded.');
