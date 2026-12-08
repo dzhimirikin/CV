@@ -743,6 +743,14 @@ let projectMapMarkers = new Map();
 let projectMapCluster = null;
 let projectMapBounds = null;
 let projectMapShowAllBtn = null;
+let projectMapFullscreenBtn = null;
+
+const projectMapWindow =
+    document.querySelector('.project-map-window');
+
+let savedMapView = null;
+
+let projectMapFullscreenListenerAdded = false;
 
 let mapSelectionActive = false;
 let selectedMapProjectId = null;
@@ -1194,9 +1202,10 @@ function initializeProjectMap() {
     }
 
 
+
 /* ---------- SELECT PROJECT ---------- */
 
-function selectProjectFromMap(project) {
+async function selectProjectFromMap(project) {
 
     if (!project?.card) return;
 
@@ -1217,9 +1226,9 @@ function selectProjectFromMap(project) {
 
     });
 
-    /* Close map */
+    /* Close map, including fullscreen mode */
 
-    projectMapModal.classList.remove('open');
+    await closeProjectMap();
 
     /* Update project display */
 
@@ -1237,6 +1246,7 @@ function selectProjectFromMap(project) {
 }
 
 
+
 /* ---------- OPEN MAP ---------- */
 
 function openProjectMap() {
@@ -1250,39 +1260,55 @@ function openProjectMap() {
     updateProjectMapCategories();
 
 
-    /* Create Show All button — desktop only */
+/* Create Show All and Fullscreen buttons — desktop only */
 
-    if (window.matchMedia('(min-width: 1025px)').matches) {
+if (window.matchMedia('(min-width: 1025px)').matches) {
 
-        const sidebar =
-            document.getElementById('projectMapSidebar');
+    const sidebar =
+        document.getElementById('projectMapSidebar');
 
-        if (sidebar && !projectMapShowAllBtn) {
+    if (sidebar && !projectMapShowAllBtn) {
 
-            const buttonLabels = {
-                ru: 'Показать все',
-                en: 'Show all',
-                et: 'Näita kõiki'
-            };
+        const buttonLabels = {
+            ru: 'Показать все',
+            en: 'Show all',
+            et: 'Näita kõiki'
+        };
 
-            projectMapShowAllBtn =
-                document.createElement('button');
+        projectMapShowAllBtn =
+            document.createElement('button');
 
-            projectMapShowAllBtn.type = 'button';
-            projectMapShowAllBtn.className = 'cv-link';
-            projectMapShowAllBtn.textContent =
-                buttonLabels[lang] || buttonLabels.en;
+        projectMapShowAllBtn.type = 'button';
+        projectMapShowAllBtn.className = 'cv-link';
+        projectMapShowAllBtn.textContent =
+            buttonLabels[lang] || buttonLabels.en;
 
-            projectMapShowAllBtn.addEventListener(
-                'click',
-                fitProjectMapToActiveProjects
-            );
+        projectMapShowAllBtn.addEventListener(
+            'click',
+            fitProjectMapToActiveProjects
+        );
 
-            sidebar.appendChild(projectMapShowAllBtn);
-
-        }
-
+        sidebar.appendChild(projectMapShowAllBtn);
     }
+
+    if (sidebar && !projectMapFullscreenBtn) {
+
+        projectMapFullscreenBtn =
+            document.createElement('button');
+
+        projectMapFullscreenBtn.type = 'button';
+        projectMapFullscreenBtn.className = 'cv-link';
+
+        projectMapFullscreenBtn.addEventListener(
+            'click',
+            toggleProjectMapFullscreen
+        );
+
+        sidebar.appendChild(projectMapFullscreenBtn);
+
+        updateProjectMapFullscreenButton();
+    }
+}
 
 
     if (typeof L === 'undefined') {
@@ -1315,14 +1341,128 @@ requestAnimationFrame(() => {
 
 });
 
+function updateProjectMapFullscreenButton() {
+
+    const labels = {
+        ru: {
+            enter: 'Полный экран',
+            exit: 'Выйти из полного экрана'
+        },
+        en: {
+            enter: 'Full screen',
+            exit: 'Exit full screen'
+        },
+        et: {
+            enter: 'Täisekraan',
+            exit: 'Välju täisekraanilt'
+        }
+    };
+
+    const lang = document.documentElement.lang
+        .substring(0, 2)
+        .toLowerCase();
+
+    const currentLabels = labels[lang] || labels.en;
+
+    if (!projectMapFullscreenBtn) return;
+
+    projectMapFullscreenBtn.textContent =
+        document.fullscreenElement === projectMapWindow
+            ? currentLabels.exit
+            : currentLabels.enter;
+}
+
+async function toggleProjectMapFullscreen() {
+
+    if (!projectMapWindow) return;
+
+    try {
+
+        if (document.fullscreenElement === projectMapWindow) {
+
+            await document.exitFullscreen();
+
+        } else {
+
+            savedMapView = projectMap
+                ? {
+                    center: projectMap.getCenter(),
+                    zoom: projectMap.getZoom()
+                }
+                : null;
+
+            await projectMapWindow.requestFullscreen();
+        }
+
+    } catch (error) {
+
+        console.warn(
+            'Project Map fullscreen failed:',
+            error
+        );
+
+    }
+}
+
+/* ---------- FULLSCREEN CHANGE ---------- */
+
+if (!projectMapFullscreenListenerAdded) {
+
+    document.addEventListener('fullscreenchange', () => {
+
+        const isFullscreen =
+            document.fullscreenElement === projectMapWindow;
+
+        const viewToRestore = savedMapView;
+
+        updateProjectMapFullscreenButton();
+
+        requestAnimationFrame(() => {
+
+            if (!projectMap) return;
+
+            projectMap.invalidateSize();
+
+            if (viewToRestore) {
+                projectMap.setView(
+                    viewToRestore.center,
+                    viewToRestore.zoom,
+                    { animate: false }
+                );
+            }
+
+        });
+
+        if (!isFullscreen) {
+            savedMapView = null;
+        }
+
+    });
+
+    projectMapFullscreenListenerAdded = true;
+}
+
 }
 
 
 /* ---------- CLOSE MAP ---------- */
 
-function closeProjectMap() {
+async function closeProjectMap() {
 
     if (!projectMapModal) return;
+
+    if (document.fullscreenElement === projectMapWindow) {
+
+        try {
+            await document.exitFullscreen();
+        } catch (error) {
+            console.warn(
+                'Project Map fullscreen exit failed:',
+                error
+            );
+        }
+
+    }
 
     projectMapModal.classList.remove('open');
 
@@ -1344,16 +1484,28 @@ projectMapModal?.addEventListener('pointerdown', event => {
 });
 
 
+
 document.addEventListener('keydown', event => {
 
     if (
-        event.key === 'Escape' &&
-        projectMapModal?.classList.contains('open')
+        event.key !== 'Escape' ||
+        !projectMapModal?.classList.contains('open')
     ) {
-        closeProjectMap();
+        return;
     }
 
+    /* In fullscreen, let the browser exit fullscreen first */
+
+    if (document.fullscreenElement === projectMapWindow) {
+        return;
+    }
+
+    /* Close the modal only when not in fullscreen */
+
+    closeProjectMap();
+
 });
+
 
 
     /* ==============================
