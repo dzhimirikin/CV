@@ -5759,7 +5759,8 @@ section h2,
 #gallery > .card > h2,
 .modal-content h2,
 .company-warning-box h2,
-.market-summary-window h3 {
+.market-summary-window h3,
+.project-map-header h2 {
   font-family: 'Raleway', Arial, Helvetica, sans-serif;
   font-weight: 300;
 }
