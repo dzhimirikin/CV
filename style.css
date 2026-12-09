@@ -6623,3 +6623,53 @@ small,
 }
 
 
+/* ============================================================
+   GLOBAL LINK COLORS
+   Единые цвета обычных ссылок независимо от посещения
+============================================================ */
+
+a:link,
+a:visited {
+    color: #0645ad;
+}
+
+a:hover,
+a:active {
+    color: #1f2933;
+}
+
+/* Navigation */
+nav a:link,
+nav a:visited,
+nav a:hover,
+nav a:active {
+    color: #fff;
+}
+
+/* Language switcher */
+.lang a:link,
+.lang a:visited {
+    color: #ccc;
+}
+
+.lang a:hover,
+.lang a:active {
+    color: #fff;
+}
+
+/* Styled publication buttons */
+.publications-list a:link,
+.publications-list a:visited,
+.publications-list a:hover,
+.publications-list a:active {
+    color: #fff;
+}
+
+/* All styled CV buttons */
+a.cv-link:link,
+a.cv-link:visited,
+a.cv-link:hover,
+a.cv-link:active,
+a.cv-link:focus {
+    color: #fff;
+}
