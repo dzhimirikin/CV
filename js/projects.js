@@ -1623,13 +1623,47 @@ function initializeProjectMap() {
 
     projectMap.attributionControl.setPrefix(false);
 
-    /* OpenStreetMap tiles */
+/* Map base layers */
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 18,
-        noWrap: true,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(projectMap);
+const baseLayers = {
+    'OpenStreetMap': L.tileLayer(
+        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {
+            maxZoom: 19,
+            noWrap: true,
+            attribution: '&copy; OpenStreetMap contributors'
+        }
+    ),
+
+    'OpenTopoMap': L.tileLayer(
+        'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
+        {
+            maxZoom: 17,
+            subdomains: 'abc',
+            attribution: '&copy; OpenTopoMap contributors'
+        }
+    ),
+
+    'CyclOSM': L.tileLayer(
+        'https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png',
+        {
+            maxZoom: 20,
+            subdomains: 'abc',
+            attribution: '&copy; CyclOSM contributors'
+        }
+    )
+};
+
+/* Default layer */
+
+baseLayers['OpenStreetMap'].addTo(projectMap);
+
+/* Layer selector — bottom left */
+
+L.control.layers(baseLayers, null, {
+    position: 'bottomleft',
+    collapsed: true
+}).addTo(projectMap);
 
     /* Default view — Estonia */
 
