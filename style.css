@@ -6673,3 +6673,12 @@ a.cv-link:active,
 a.cv-link:focus {
     color: #fff;
 }
+
+/* HERO — Download CV */
+a.hero-cv:link,
+a.hero-cv:visited,
+a.hero-cv:hover,
+a.hero-cv:active,
+a.hero-cv:focus {
+    color: #fff;
+}
