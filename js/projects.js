@@ -873,6 +873,13 @@ let savedMapView = null;
 
 let projectMapFullscreenListenerAdded = false;
 
+/* ---------- PROJECT MAP ANIMATION ---------- */
+
+let projectMapAnimationTimer = null;
+let projectMapAnimationPlaying = false;
+
+const projectMapAnimationInterval = 800;
+
 /* ==========================================
    PROJECT MAP — TIMELINE UI
    DESKTOP ONLY
@@ -986,10 +993,29 @@ function createProjectTimelineUI() {
                 ${timelineText.all}
             </button>
 
+            <button
+                type="button"
+                class="project-map-animation-button"
+            >
+                ${
+                    {
+                        ru: 'Анимация',
+                        en: 'Animation',
+                        et: 'Animatsioon'
+                    }[lang] || 'Animation'
+                }
+            </button>
+
         </div>
 
         <div class="project-map-timeline-counter"></div>
     `;
+
+    projectMapTimelineControls
+        .querySelector('.project-map-animation-button')
+        .addEventListener('click', event => {
+            toggleProjectMapAnimation(event.currentTarget);
+        });
 
     projectMapTimelineSlider.innerHTML = `
         <div class="project-map-timeline-year">
@@ -1105,6 +1131,157 @@ function updateProjectTimelineButtons() {
         });
 
 }
+
+
+/* ---------- TIMELINE ANIMATION ---------- */
+
+
+/* ---------- TIMELINE ANIMATION ---------- */
+
+function toggleProjectMapAnimation(button) {
+
+    if (!button) return;
+
+    const labels = {
+        ru: {
+            play: 'Анимация',
+            pause: 'Пауза'
+        },
+        en: {
+            play: 'Animation',
+            pause: 'Pause'
+        },
+        et: {
+            play: 'Animatsioon',
+            pause: 'Paus'
+        }
+    };
+
+    const text = labels[lang] || labels.en;
+
+    /* Pause */
+
+    if (projectMapAnimationPlaying) {
+
+        cancelAnimationFrame(projectMapAnimationTimer);
+
+        projectMapAnimationTimer = null;
+        projectMapAnimationPlaying = false;
+
+        button.textContent = text.play;
+
+        return;
+    }
+
+    /* Start or resume */
+
+    if (
+        projectTimelineMode !== 'before' ||
+        projectTimelineYear >= projectTimelineMax
+    ) {
+        projectTimelineYear = projectTimelineMin;
+        projectTimelineMode = 'before';
+    }
+
+    const range = projectMapTimelineSlider.querySelector(
+        '.project-map-year-range'
+    );
+
+    const yearLabel = projectMapTimelineSlider.querySelector(
+        '.project-map-timeline-year'
+    );
+
+    if (!range || !yearLabel) return;
+
+    /* Enable smooth slider movement */
+
+    range.step = '0.01';
+
+    let lastTimestamp = null;
+    let lastDisplayedYear = Math.floor(projectTimelineYear);
+
+    function updateTimelineDisplay() {
+
+        range.value = projectTimelineYear;
+
+        const displayedYear = Math.floor(
+            projectTimelineYear + 0.000001
+        );
+
+        yearLabel.textContent = displayedYear;
+
+        const progress =
+            (projectTimelineYear - projectTimelineMin) /
+            (projectTimelineMax - projectTimelineMin) * 100;
+
+        range.style.setProperty(
+            '--timeline-progress',
+            `${progress}%`
+        );
+
+        /* Recalculate map only when a new year is reached */
+
+        if (displayedYear !== lastDisplayedYear) {
+
+            lastDisplayedYear = displayedYear;
+
+            updateProjectTimelineButtons();
+            applyProjectMapFilters();
+        }
+    }
+
+    updateTimelineDisplay();
+
+    applyProjectMapFilters();
+    updateProjectTimelineButtons();
+
+    projectMapAnimationPlaying = true;
+    button.textContent = text.pause;
+
+    /* Smooth animation */
+
+    function animateTimeline(timestamp) {
+
+        if (!projectMapAnimationPlaying) return;
+
+        if (lastTimestamp === null) {
+            lastTimestamp = timestamp;
+        }
+
+        const elapsed = timestamp - lastTimestamp;
+        lastTimestamp = timestamp;
+
+        projectTimelineYear +=
+            elapsed / projectMapAnimationInterval;
+
+        if (projectTimelineYear >= projectTimelineMax) {
+
+            projectTimelineYear = projectTimelineMax;
+
+            updateTimelineDisplay();
+            applyProjectMapFilters();
+
+            cancelAnimationFrame(projectMapAnimationTimer);
+
+            projectMapAnimationTimer = null;
+            projectMapAnimationPlaying = false;
+
+            button.textContent = text.play;
+
+            return;
+        }
+
+        updateTimelineDisplay();
+
+        projectMapAnimationTimer =
+            requestAnimationFrame(animateTimeline);
+    }
+
+    projectMapAnimationTimer =
+        requestAnimationFrame(animateTimeline);
+
+}
+
 
 /* Build UI once */
 
@@ -1808,6 +1985,60 @@ if (!projectMapFullscreenListenerAdded) {
 async function closeProjectMap() {
 
     if (!projectMapModal) return;
+
+    /* Stop timeline animation */
+
+    if (projectMapAnimationTimer !== null) {
+        cancelAnimationFrame(projectMapAnimationTimer);
+        projectMapAnimationTimer = null;
+    }
+
+    projectMapAnimationPlaying = false;
+
+    projectTimelineMode = 'all';
+    projectTimelineYear = projectTimelineMax;
+
+    const timelineRange =
+        projectMapTimelineSlider?.querySelector(
+            '.project-map-year-range'
+        );
+
+    const timelineYearLabel =
+        projectMapTimelineSlider?.querySelector(
+            '.project-map-timeline-year'
+        );
+
+    if (timelineRange) {
+        timelineRange.value = projectTimelineMax;
+        timelineRange.step = '1';
+
+        timelineRange.style.setProperty(
+            '--timeline-progress',
+            '100%'
+        );
+    }
+
+    if (timelineYearLabel) {
+        timelineYearLabel.textContent = projectTimelineMax;
+    }
+
+    updateProjectTimelineButtons();
+    applyProjectMapFilters();
+    updateProjectTimelineCounter();
+
+    const animationButton =
+        projectMapTimelineControls?.querySelector(
+            '.project-map-animation-button'
+        );
+
+    if (animationButton) {
+        animationButton.textContent =
+            {
+                ru: 'Анимация',
+                en: 'Animation',
+                et: 'Animatsioon'
+            }[lang] || 'Animation';
+    }
 
     if (document.fullscreenElement === projectMapWindow) {
 
