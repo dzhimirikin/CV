@@ -6695,6 +6695,15 @@ a.hero-cv:focus {
     color: #fff;
 }
 
+/* YANDEX FLOATING BUTTON */
+.floating-yandex:link,
+.floating-yandex:visited,
+.floating-yandex:hover,
+.floating-yandex:active,
+.floating-yandex:focus {
+    color: #fff;
+}
+
 
 /* ---------- PROJECT MAP TIMELINE ANIMATION BUTTON ---------- */
 
