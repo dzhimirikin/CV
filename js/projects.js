@@ -1085,7 +1085,7 @@ function createProjectTimelineUI() {
 
         updateTimelineProgress();
 
-        yearLabel.textContent = projectTimelineYear;
+        yearLabel.textContent = Math.floor(projectTimelineYear);
 
         applyProjectMapFilters();
         updateProjectTimelineCounter();
