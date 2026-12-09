@@ -891,9 +891,10 @@ const projectMapTimelineSlider =
         '.project-map-timeline-slider'
     );
 
+
 /* Collect all years from project data */
 
-const projectTimelineYears = [
+const projectTimelineDataYears = [
     ...new Set(
         Array.from(projectCards).flatMap(card =>
             (card.dataset.years || '')
@@ -905,15 +906,25 @@ const projectTimelineYears = [
 ].sort((a, b) => a - b);
 
 const projectTimelineMin =
-    projectTimelineYears[0] || 2012;
+    projectTimelineDataYears[0] || 2012;
 
 const projectTimelineMax =
-    projectTimelineYears.at(-1) || 2026;
+    projectTimelineDataYears.at(-1) || 2026;
+
+/* Generate continuous sequence of years */
+
+const projectTimelineYears = projectTimelineDataYears.length
+    ? Array.from(
+        { length: projectTimelineMax - projectTimelineMin + 1 },
+        (_, index) => projectTimelineMin + index
+    )
+    : [];
 
 /* Initial state — all projects */
 
 let projectTimelineMode = 'all';
 let projectTimelineYear = projectTimelineMax;
+
 
 /* Localized labels */
 
@@ -1027,10 +1038,15 @@ function createProjectTimelineUI() {
             '.project-map-timeline-ticks'
         );
 
-    projectTimelineYears.forEach(year => {
+    projectTimelineYears.forEach((year, index) => {
 
         const tick = document.createElement('span');
 
+        const position =
+            (year - projectTimelineMin) /
+            (projectTimelineMax - projectTimelineMin) * 100;
+
+        tick.style.left = `${position}%`;
         tick.textContent = year;
 
         ticks.appendChild(tick);
