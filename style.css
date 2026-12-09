@@ -1701,8 +1701,10 @@ footer {
     }
 
     .project-map-timeline-buttons button {
+        width: 160px;
+        flex: 0 0 160px;
         height: 34px;
-        padding: 0 14px;
+        padding: 0 8px;
         border: 1px solid #c9cdd1;
         border-radius: 5px;
         background: #fff;
