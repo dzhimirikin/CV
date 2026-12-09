@@ -878,7 +878,7 @@ let projectMapFullscreenListenerAdded = false;
 let projectMapAnimationTimer = null;
 let projectMapAnimationPlaying = false;
 
-const projectMapAnimationInterval = 800;
+const projectMapAnimationInterval = 1600;
 
 /* ---------- 3D PIN ROTATION ---------- */
 
