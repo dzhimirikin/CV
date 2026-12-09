@@ -6718,3 +6718,63 @@ a.hero-cv:focus {
     color: #fff;
     border-color: #1f2933;
 }
+
+
+/* ==================================================
+   PROJECT MAP — 3D ROTATING PINS
+================================================== */
+
+.project-map-marker {
+    background: transparent;
+    border: none;
+}
+
+.project-map-marker .project-map-pin-3d {
+    position: relative;
+    width: 32px;
+    height: 44px;
+    transform-style: preserve-3d;
+    transform-origin: center center;
+    will-change: transform;
+}
+
+.project-map-marker .project-map-pin-3d svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    overflow: visible;
+    backface-visibility: hidden;
+}
+
+.project-map-marker .project-map-pin-3d .pin-front {
+    transform: translateZ(3px);
+}
+
+.project-map-marker .project-map-pin-3d .pin-back {
+    transform: translateZ(-3px) rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-map-marker .project-map-pin-3d {
+        will-change: auto;
+    }
+}
+
+/* PROJECT MAP — PIN SIDE DEPTH */
+
+.project-map-marker .project-map-pin-3d .pin-side {
+    backface-visibility: visible;
+}
+
+.project-map-marker .project-map-pin-3d .pin-side-1 {
+    transform: translateZ(-1.5px);
+}
+
+.project-map-marker .project-map-pin-3d .pin-side-2 {
+    transform: translateZ(0);
+}
+
+.project-map-marker .project-map-pin-3d .pin-side-3 {
+    transform: translateZ(1.5px);
+}
