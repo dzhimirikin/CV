@@ -634,21 +634,94 @@ function applyProjectMapFilters() {
 
         if (!marker) return;
 
-        const visible = !desktopMode || (
+        /* Country and category filters */
+
+        const geographyMatch = !desktopMode || (
             isProjectMapCountryEnabled(project.country) &&
             isProjectMapCategoryEnabled(
                 project.card.dataset.category
             )
         );
 
-        if (visible) {
-            projectMapCluster.addLayer(marker);
+        /* Timeline filter */
+
+        const years = (project.card.dataset.years || '')
+            .split(',')
+            .map(year => Number(year.trim()))
+            .filter(year => Number.isInteger(year));
+
+        let timelineMatch = true;
+
+        if (desktopMode) {
+
+            if (projectTimelineMode === 'before') {
+
+                timelineMatch = years.some(
+                    year => year <= projectTimelineYear
+                );
+
+            } else if (projectTimelineMode === 'exact') {
+
+                timelineMatch = years.includes(projectTimelineYear);
+
+            }
+
         }
 
     });
 
     updateProjectMapShowAllButton();
+    updateProjectTimelineCounter();
 
+}
+
+
+/* ---------- TIMELINE COUNTER ---------- */
+
+function updateProjectTimelineCounter() {
+
+    if (!projectMapTimelineControls) return;
+
+    const counter =
+        projectMapTimelineControls.querySelector(
+            '.project-map-timeline-counter'
+        );
+
+    if (!counter) return;
+
+    const projects = getMapProjects();
+
+    const visibleCount = projects.filter(project => {
+
+        const geographyMatch =
+            isProjectMapCountryEnabled(project.country) &&
+            isProjectMapCategoryEnabled(
+                project.card.dataset.category
+            );
+
+        const years = (project.card.dataset.years || '')
+            .split(',')
+            .map(year => Number(year.trim()))
+            .filter(year => Number.isInteger(year));
+
+        let timelineMatch = true;
+
+        if (projectTimelineMode === 'before') {
+            timelineMatch = years.some(
+                year => year <= projectTimelineYear
+            );
+        }
+
+        if (projectTimelineMode === 'exact') {
+            timelineMatch = years.includes(projectTimelineYear);
+        }
+
+        return geographyMatch && timelineMatch;
+
+    }).length;
+
+    counter.textContent =
+        `${timelineText.shown}: ${visibleCount} / ${projects.length}`;
 }
 
 
@@ -793,6 +866,227 @@ const projectMapWindow =
 let savedMapView = null;
 
 let projectMapFullscreenListenerAdded = false;
+
+/* ==========================================
+   PROJECT MAP — TIMELINE UI
+   DESKTOP ONLY
+========================================== */
+
+const projectMapTimeline =
+    document.getElementById('projectMapTimeline');
+
+const projectMapTimelineControls =
+    projectMapTimeline?.querySelector(
+        '.project-map-timeline-controls'
+    );
+
+const projectMapTimelineSlider =
+    projectMapTimeline?.querySelector(
+        '.project-map-timeline-slider'
+    );
+
+/* Collect all years from project data */
+
+const projectTimelineYears = [
+    ...new Set(
+        Array.from(projectCards).flatMap(card =>
+            (card.dataset.years || '')
+                .split(',')
+                .map(year => Number(year.trim()))
+                .filter(year => Number.isInteger(year))
+        )
+    )
+].sort((a, b) => a - b);
+
+const projectTimelineMin =
+    projectTimelineYears[0] || 2012;
+
+const projectTimelineMax =
+    projectTimelineYears.at(-1) || 2026;
+
+/* Initial state — all projects */
+
+let projectTimelineMode = 'all';
+let projectTimelineYear = projectTimelineMax;
+
+/* Localized labels */
+
+const timelineLabels = {
+    ru: {
+        title: 'Период проектов',
+        before: 'До выбранного года',
+        exact: 'Только выбранный год',
+        all: 'Все проекты',
+        shown: 'Показано'
+    },
+    en: {
+        title: 'Project period',
+        before: 'Up to selected year',
+        exact: 'Selected year only',
+        all: 'All projects',
+        shown: 'Shown'
+    },
+    et: {
+        title: 'Projektide periood',
+        before: 'Kuni valitud aastani',
+        exact: 'Ainult valitud aasta',
+        all: 'Kõik projektid',
+        shown: 'Näidatud'
+    }
+};
+
+const timelineText =
+    timelineLabels[lang] || timelineLabels.en;
+
+/* Create timeline controls */
+
+function createProjectTimelineUI() {
+
+    if (
+        !projectMapTimelineControls ||
+        !projectMapTimelineSlider ||
+        projectTimelineYears.length === 0
+    ) {
+        return;
+    }
+
+    projectMapTimelineControls.innerHTML = `
+        <div class="project-map-timeline-title">
+            ${timelineText.title}
+        </div>
+
+        <div class="project-map-timeline-buttons">
+
+            <button type="button" data-mode="before">
+                ${timelineText.before}
+            </button>
+
+            <button type="button" data-mode="exact">
+                ${timelineText.exact}
+            </button>
+
+            <button type="button" data-mode="all">
+                ${timelineText.all}
+            </button>
+
+        </div>
+
+        <div class="project-map-timeline-counter"></div>
+    `;
+
+    projectMapTimelineSlider.innerHTML = `
+        <div class="project-map-timeline-year">
+            ${projectTimelineYear}
+        </div>
+
+        <input
+            type="range"
+            class="project-map-year-range"
+            min="${projectTimelineMin}"
+            max="${projectTimelineMax}"
+            step="1"
+            value="${projectTimelineYear}"
+        >
+
+        <div class="project-map-timeline-ticks"></div>
+    `;
+
+    const range =
+        projectMapTimelineSlider.querySelector(
+            '.project-map-year-range'
+        );
+
+    /* Update slider progress */
+
+    function updateTimelineProgress() {
+        const progress =
+            (Number(range.value) - projectTimelineMin) /
+            (projectTimelineMax - projectTimelineMin) * 100;
+
+        range.style.setProperty(
+            '--timeline-progress',
+            `${progress}%`
+        );
+    }
+
+    updateTimelineProgress();
+
+    const yearLabel =
+        projectMapTimelineSlider.querySelector(
+            '.project-map-timeline-year'
+        );
+
+    const ticks =
+        projectMapTimelineSlider.querySelector(
+            '.project-map-timeline-ticks'
+        );
+
+    projectTimelineYears.forEach(year => {
+
+        const tick = document.createElement('span');
+
+        tick.textContent = year;
+
+        ticks.appendChild(tick);
+
+    });
+
+    range.addEventListener('input', () => {
+
+        projectTimelineYear = Number(range.value);
+
+        updateTimelineProgress();
+
+        yearLabel.textContent = projectTimelineYear;
+
+        applyProjectMapFilters();
+        updateProjectTimelineCounter();
+
+    });
+
+    projectMapTimelineControls
+        .querySelectorAll('[data-mode]')
+        .forEach(button => {
+
+            button.addEventListener('click', () => {
+
+                projectTimelineMode = button.dataset.mode;
+
+                updateProjectTimelineButtons();
+
+                applyProjectMapFilters();
+                updateProjectTimelineCounter();
+
+            });
+
+        });
+
+    updateProjectTimelineButtons();
+
+}
+
+/* Update active button */
+
+function updateProjectTimelineButtons() {
+
+    if (!projectMapTimelineControls) return;
+
+    projectMapTimelineControls
+        .querySelectorAll('[data-mode]')
+        .forEach(button => {
+
+            button.classList.toggle(
+                'active',
+                button.dataset.mode === projectTimelineMode
+            );
+
+        });
+
+}
+
+/* Build UI once */
+
+createProjectTimelineUI();
 
 let mapSelectionActive = false;
 let selectedMapProjectId = null;
