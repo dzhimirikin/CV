@@ -6638,6 +6638,15 @@ a:active {
     color: #1f2933;
 }
 
+/* Company dropdown — white links in all states */
+.company-menu-item:link,
+.company-menu-item:visited,
+.company-menu-item:hover,
+.company-menu-item:active,
+.company-menu-item:focus {
+    color: #fff;
+}
+
 /* Navigation */
 nav a:link,
 nav a:visited,
