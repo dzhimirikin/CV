@@ -668,6 +668,12 @@ function applyProjectMapFilters() {
 
         }
 
+        /* Add marker if all active filters match */
+
+        if (geographyMatch && timelineMatch) {
+            projectMapCluster.addLayer(marker);
+        }
+
     });
 
     updateProjectMapShowAllButton();
