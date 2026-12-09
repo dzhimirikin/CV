@@ -1659,6 +1659,7 @@ function createProjectMapPopup(project) {
 }
 
 
+
 function initializeProjectMap() {
 
     if (projectMap) return;
@@ -1675,47 +1676,47 @@ function initializeProjectMap() {
 
     projectMap.attributionControl.setPrefix(false);
 
-/* Map base layers */
+    /* Map base layers */
 
-const baseLayers = {
-    'OpenStreetMap': L.tileLayer(
-        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        {
-            maxZoom: 19,
-            noWrap: true,
-            attribution: '&copy; OpenStreetMap contributors'
-        }
-    ),
+    const baseLayers = {
+        'OpenStreetMap': L.tileLayer(
+            'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+            {
+                maxZoom: 19,
+                noWrap: true,
+                attribution: '&copy; OpenStreetMap contributors'
+            }
+        ),
 
-    'OpenTopoMap': L.tileLayer(
-        'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
-        {
-            maxZoom: 17,
-            subdomains: 'abc',
-            attribution: '&copy; OpenTopoMap contributors'
-        }
-    ),
+        'OpenTopoMap': L.tileLayer(
+            'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
+            {
+                maxZoom: 17,
+                subdomains: 'abc',
+                attribution: '&copy; OpenTopoMap contributors'
+            }
+        ),
 
-    'CyclOSM': L.tileLayer(
-        'https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png',
-        {
-            maxZoom: 20,
-            subdomains: 'abc',
-            attribution: '&copy; CyclOSM contributors'
-        }
-    )
-};
+        'CyclOSM': L.tileLayer(
+            'https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png',
+            {
+                maxZoom: 20,
+                subdomains: 'abc',
+                attribution: '&copy; CyclOSM contributors'
+            }
+        )
+    };
 
-/* Default layer */
+    /* Default layer */
 
-baseLayers['OpenStreetMap'].addTo(projectMap);
+    baseLayers['OpenStreetMap'].addTo(projectMap);
 
-/* Layer selector — bottom left */
+    /* Layer selector — bottom left */
 
-L.control.layers(baseLayers, null, {
-    position: 'bottomleft',
-    collapsed: true
-}).addTo(projectMap);
+    L.control.layers(baseLayers, null, {
+        position: 'bottomleft',
+        collapsed: true
+    }).addTo(projectMap);
 
     /* Default view — Estonia */
 
@@ -1731,122 +1732,168 @@ L.control.layers(baseLayers, null, {
 
         const categoryId = project.card.dataset.category;
         const category = categoryDictionary[categoryId];
+        const markerColor = category?.color || "#777777";
 
-    const markerColor = category?.color || "#777777";
+        const marker = L.marker([
+            project.lat,
+            project.lng
+        ], {
+            icon: L.divIcon({
+                className: 'project-map-marker',
 
-    const marker = L.marker([
-        project.lat,
-        project.lng
-    ], {
-        icon: L.divIcon({
-            className: 'project-map-marker',
+                html: `
+                    <div class="project-map-pin-3d">
 
-            html: `
-                <div class="project-map-pin-3d">
+                        <!-- Задняя поверхность -->
+                        <svg class="pin-back"
+                             width="32" height="44" viewBox="0 0 32 44"
+                             xmlns="http://www.w3.org/2000/svg">
 
-                    <!-- Задняя поверхность -->
-                    <svg class="pin-back"
-                         width="32" height="44" viewBox="0 0 32 44"
-                         xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M16 1
-                               C7.7 1 1 7.7 1 16
-                               C1 25 16 43 16 43
-                               C16 43 31 25 31 16
-                               C31 7.7 24.3 1 16 1Z"
-                            fill="${markerColor}"
-                            stroke="#222"
-                            stroke-width="1"
-                        />
-                        <circle cx="16" cy="16" r="5"
-                                fill="#fff"
+                            <path
+                                d="
+                                    M16 1
+                                    C7.7 1 1 7.7 1 16
+                                    C1 25 16 43 16 43
+                                    C16 43 31 25 31 16
+                                    C31 7.7 24.3 1 16 1Z
+
+                                    M16 11
+                                    A5 5 0 1 0 16 21
+                                    A5 5 0 1 0 16 11Z
+                                "
+                                fill="${markerColor}"
+                                fill-rule="evenodd"
                                 stroke="#222"
-                                stroke-width="1"/>
-                    </svg>
+                                stroke-width="1"
+                            />
+                        </svg>
 
-                    <!-- Боковая поверхность — объём капли -->
-                    <svg class="pin-side pin-side-1"
-                         width="32" height="44" viewBox="0 0 32 44"
-                         xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M16 1
-                               C7.7 1 1 7.7 1 16
-                               C1 25 16 43 16 43
-                               C16 43 31 25 31 16
-                               C31 7.7 24.3 1 16 1Z"
-                            fill="${markerColor}"
-                        />
-                    </svg>
+                        <!-- Боковая поверхность 1 -->
+                        <svg class="pin-side pin-side-1"
+                             width="32" height="44" viewBox="0 0 32 44"
+                             xmlns="http://www.w3.org/2000/svg">
 
-                    <svg class="pin-side pin-side-2"
-                         width="32" height="44" viewBox="0 0 32 44"
-                         xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M16 1
-                               C7.7 1 1 7.7 1 16
-                               C1 25 16 43 16 43
-                               C16 43 31 25 31 16
-                               C31 7.7 24.3 1 16 1Z"
-                            fill="${markerColor}"
-                        />
-                    </svg>
+                            <path
+                                d="
+                                    M16 1
+                                    C7.7 1 1 7.7 1 16
+                                    C1 25 16 43 16 43
+                                    C16 43 31 25 31 16
+                                    C31 7.7 24.3 1 16 1Z
 
-                    <svg class="pin-side pin-side-3"
-                         width="32" height="44" viewBox="0 0 32 44"
-                         xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M16 1
-                               C7.7 1 1 7.7 1 16
-                               C1 25 16 43 16 43
-                               C16 43 31 25 31 16
-                               C31 7.7 24.3 1 16 1Z"
-                            fill="#555"
-                        />
-                    </svg>
+                                    M16 11
+                                    A5 5 0 1 0 16 21
+                                    A5 5 0 1 0 16 11Z
+                                "
+                                fill="${markerColor}"
+                                fill-rule="evenodd"
+                            />
+                        </svg>
 
-                    <!-- Передняя поверхность -->
-                    <svg class="pin-front"
-                         width="32" height="44" viewBox="0 0 32 44"
-                         xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="pinGradient-${project.id}"
-                                            x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#ffffff"
-                                      stop-opacity="0.55"/>
-                                <stop offset="35%" stop-color="${markerColor}"/>
-                                <stop offset="100%" stop-color="#222222"
-                                      stop-opacity="0.45"/>
-                            </linearGradient>
-                        </defs>
+                        <!-- Боковая поверхность 2 -->
+                        <svg class="pin-side pin-side-2"
+                             width="32" height="44" viewBox="0 0 32 44"
+                             xmlns="http://www.w3.org/2000/svg">
 
-                        <path
-                            d="M16 1
-                               C7.7 1 1 7.7 1 16
-                               C1 25 16 43 16 43
-                               C16 43 31 25 31 16
-                               C31 7.7 24.3 1 16 1Z"
-                            fill="url(#pinGradient-${project.id})"
-                            stroke="#222"
-                            stroke-width="1.5"
-                        />
+                            <path
+                                d="
+                                    M16 1
+                                    C7.7 1 1 7.7 1 16
+                                    C1 25 16 43 16 43
+                                    C16 43 31 25 31 16
+                                    C31 7.7 24.3 1 16 1Z
 
-                        <ellipse cx="11" cy="10" rx="4" ry="6"
-                                 fill="#fff" opacity="0.35"/>
+                                    M16 11
+                                    A5 5 0 1 0 16 21
+                                    A5 5 0 1 0 16 11Z
+                                "
+                                fill="${markerColor}"
+                                fill-rule="evenodd"
+                            />
+                        </svg>
 
-                        <circle cx="16" cy="16" r="5"
-                                fill="#fff"
+                        <!-- Боковая поверхность 3 -->
+                        <svg class="pin-side pin-side-3"
+                             width="32" height="44" viewBox="0 0 32 44"
+                             xmlns="http://www.w3.org/2000/svg">
+
+                            <path
+                                d="
+                                    M16 1
+                                    C7.7 1 1 7.7 1 16
+                                    C1 25 16 43 16 43
+                                    C16 43 31 25 31 16
+                                    C31 7.7 24.3 1 16 1Z
+
+                                    M16 11
+                                    A5 5 0 1 0 16 21
+                                    A5 5 0 1 0 16 11Z
+                                "
+                                fill="${markerColor}"
+                                fill-rule="evenodd"
+                            />
+                        </svg>
+
+                        <!-- Передняя поверхность -->
+                        <svg class="pin-front"
+                             width="32" height="44" viewBox="0 0 32 44"
+                             xmlns="http://www.w3.org/2000/svg">
+
+                            <defs>
+                                <linearGradient
+                                    id="pinGradient-${project.id}"
+                                    x1="0%" y1="0%"
+                                    x2="100%" y2="100%"
+                                >
+                                    <stop offset="0%"
+                                          stop-color="#ffffff"
+                                          stop-opacity="0.55"/>
+
+                                    <stop offset="35%"
+                                          stop-color="${markerColor}"/>
+
+                                    <stop offset="100%"
+                                          stop-color="#222222"
+                                          stop-opacity="0.45"/>
+                                </linearGradient>
+                            </defs>
+
+                            <path
+                                d="
+                                    M16 1
+                                    C7.7 1 1 7.7 1 16
+                                    C1 25 16 43 16 43
+                                    C16 43 31 25 31 16
+                                    C31 7.7 24.3 1 16 1Z
+
+                                    M16 11
+                                    A5 5 0 1 0 16 21
+                                    A5 5 0 1 0 16 11Z
+                                "
+                                fill="url(#pinGradient-${project.id})"
+                                fill-rule="evenodd"
                                 stroke="#222"
-                                stroke-width="1"/>
-                    </svg>
+                                stroke-width="1.5"
+                            />
 
-                </div>
-            `,
+                            <!-- Блик, не заходящий в отверстие -->
+                            <ellipse
+                                cx="9" cy="8"
+                                rx="2.5" ry="4"
+                                fill="#fff"
+                                opacity="0.35"
+                            />
 
-            iconSize: [32, 44],
-            iconAnchor: [16, 43],
-            tooltipAnchor: [0, -40]
-        })
-    });
+                        </svg>
+
+                    </div>
+                `,
+
+                iconSize: [32, 44],
+                iconAnchor: [16, 43],
+                tooltipAnchor: [0, -40]
+            })
+        });
 
         // Tooltip — краткая подсказка при наведении
         marker.bindTooltip(
@@ -1884,7 +1931,6 @@ L.control.layers(baseLayers, null, {
 
     projectMapCluster.addTo(projectMap);
 
-
     /* Limit map movement */
 
     if (bounds.length > 0) {
@@ -1901,7 +1947,8 @@ L.control.layers(baseLayers, null, {
         projectMapBounds = L.latLngBounds(bounds);
     }
 
-    }
+}
+
 
 
 
