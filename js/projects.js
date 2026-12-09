@@ -732,6 +732,48 @@ const projectMapModal =
 const openProjectMapBtn =
     document.getElementById('openProjectMapBtn');
 
+/* ---------- RESET SELECTED PROJECT BUTTON ---------- */
+
+const resetSelectedProjectBtn = document.createElement('button');
+
+resetSelectedProjectBtn.type = 'button';
+resetSelectedProjectBtn.className = 'combo-reset project-selection-reset';
+resetSelectedProjectBtn.disabled = true;
+
+const resetButtonLabels = {
+    ru: 'Сбросить выбранный проект',
+    en: 'Clear selected project',
+    et: 'Tühista valitud projekt'
+};
+
+const currentLang =
+    (document.documentElement.lang || 'en').slice(0, 2);
+
+resetSelectedProjectBtn.title =
+    resetButtonLabels[currentLang] || resetButtonLabels.en;
+
+resetSelectedProjectBtn.setAttribute(
+    'aria-label',
+    resetSelectedProjectBtn.title
+);
+
+resetSelectedProjectBtn.innerHTML = `
+    <svg xmlns="http://www.w3.org/2000/svg"
+         fill="none"
+         viewBox="0 0 24 24"
+         stroke="currentColor">
+        <path stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"/>
+    </svg>
+`;
+
+openProjectMapBtn?.insertAdjacentElement(
+    'afterend',
+    resetSelectedProjectBtn
+);
+
 const closeProjectMapBtn =
     document.getElementById('closeProjectMapBtn');
 
@@ -1507,6 +1549,32 @@ document.addEventListener('keydown', event => {
 });
 
 
+/* ---------- CLEAR SELECTED PROJECT ---------- */
+
+function clearSelectedProject() {
+
+    if (!currentProjectCard && !mapSelectionActive) return;
+
+    /* Re-enable filters after map selection */
+    if (mapSelectionActive) {
+        setProjectFiltersDisabled(false);
+    }
+
+    currentProjectCard = null;
+    lastFocusedProject = null;
+    showingAll = false;
+
+    mapSelectionActive = false;
+    selectedMapProjectId = null;
+
+    projectCards.forEach(card => {
+        card.classList.remove('project-active');
+    });
+
+    /* Restore visibility according to current filters */
+    filterProjects();
+}
+
 
     /* ==============================
        Update All Buttons
@@ -1545,6 +1613,15 @@ document.addEventListener('keydown', event => {
             enableButton(backToProjectBtn, () => smoothScroll(currentProjectCard, SCROLL_TO_PROJECT));
         } else {
             disableButton(backToProjectBtn);
+        }
+
+
+        /* Selected project reset button */
+
+        if (currentProjectCard || mapSelectionActive) {
+            enableButton(resetSelectedProjectBtn, clearSelectedProject);
+        } else {
+            disableButton(resetSelectedProjectBtn);
         }
 
         /* ==============================
