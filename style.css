@@ -1386,11 +1386,18 @@ footer {
 /* ---------- PROJECT MAP BUTTON ---------- */
 
 .project-map-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     margin: 10px 0 18px;
 }
 
 /* Кнопки используют общий стиль сайта */
 .project-map-toggle .cv-link,
+.project-map-toggle .project-selection-reset {
+    flex: 0 0 42px;
+    width: 42px;
+}
 .project-map-controls .cv-link,
 .project-map-footer .cv-link {
     flex-shrink: 0;
