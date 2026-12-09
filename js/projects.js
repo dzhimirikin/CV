@@ -880,6 +880,58 @@ let projectMapAnimationPlaying = false;
 
 const projectMapAnimationInterval = 800;
 
+/* ---------- 3D PIN ROTATION ---------- */
+
+let projectMapPinRotationFrame = null;
+let projectMapPinRotationStart = null;
+
+function animateProjectMapPins(timestamp) {
+
+    if (projectMapPinRotationStart === null) {
+        projectMapPinRotationStart = timestamp;
+    }
+
+    const elapsed = timestamp - projectMapPinRotationStart;
+    const angle = (elapsed / 6000 * 360) % 360;
+
+    projectMapMarkers.forEach(marker => {
+
+        const markerElement = marker.getElement();
+
+        const pin = markerElement?.querySelector(
+            '.project-map-pin-3d'
+        );
+
+        if (pin) {
+            pin.style.transform =
+                `perspective(220px) rotateY(${angle}deg)`;
+        }
+
+    });
+
+    projectMapPinRotationFrame =
+        requestAnimationFrame(animateProjectMapPins);
+}
+
+function startProjectMapPinRotation() {
+
+    if (projectMapPinRotationFrame !== null) return;
+
+    projectMapPinRotationStart = null;
+
+    projectMapPinRotationFrame =
+        requestAnimationFrame(animateProjectMapPins);
+}
+
+function stopProjectMapPinRotation() {
+
+    if (projectMapPinRotationFrame !== null) {
+        cancelAnimationFrame(projectMapPinRotationFrame);
+    }
+
+    projectMapPinRotationFrame = null;
+}
+
 /* ==========================================
    PROJECT MAP — TIMELINE UI
    DESKTOP ONLY
@@ -1688,27 +1740,108 @@ L.control.layers(baseLayers, null, {
     ], {
         icon: L.divIcon({
             className: 'project-map-marker',
+
             html: `
-                <svg width="32" height="44" viewBox="0 0 32 44"
-                     xmlns="http://www.w3.org/2000/svg">
-                    <path
-                        d="M16 1
-                           C7.7 1 1 7.7 1 16
-                           C1 25 16 43 16 43
-                           C16 43 31 25 31 16
-                           C31 7.7 24.3 1 16 1Z"
-                        fill="${markerColor}"
-                        stroke="#222"
-                        stroke-width="1.5"
-                    />
-                    <circle
-                        cx="16" cy="16" r="5"
-                        fill="#fff"
-                        stroke="#222"
-                        stroke-width="1"
-                    />
-                </svg>
+                <div class="project-map-pin-3d">
+
+                    <!-- Задняя поверхность -->
+                    <svg class="pin-back"
+                         width="32" height="44" viewBox="0 0 32 44"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M16 1
+                               C7.7 1 1 7.7 1 16
+                               C1 25 16 43 16 43
+                               C16 43 31 25 31 16
+                               C31 7.7 24.3 1 16 1Z"
+                            fill="${markerColor}"
+                            stroke="#222"
+                            stroke-width="1"
+                        />
+                        <circle cx="16" cy="16" r="5"
+                                fill="#fff"
+                                stroke="#222"
+                                stroke-width="1"/>
+                    </svg>
+
+                    <!-- Боковая поверхность — объём капли -->
+                    <svg class="pin-side pin-side-1"
+                         width="32" height="44" viewBox="0 0 32 44"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M16 1
+                               C7.7 1 1 7.7 1 16
+                               C1 25 16 43 16 43
+                               C16 43 31 25 31 16
+                               C31 7.7 24.3 1 16 1Z"
+                            fill="${markerColor}"
+                        />
+                    </svg>
+
+                    <svg class="pin-side pin-side-2"
+                         width="32" height="44" viewBox="0 0 32 44"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M16 1
+                               C7.7 1 1 7.7 1 16
+                               C1 25 16 43 16 43
+                               C16 43 31 25 31 16
+                               C31 7.7 24.3 1 16 1Z"
+                            fill="${markerColor}"
+                        />
+                    </svg>
+
+                    <svg class="pin-side pin-side-3"
+                         width="32" height="44" viewBox="0 0 32 44"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M16 1
+                               C7.7 1 1 7.7 1 16
+                               C1 25 16 43 16 43
+                               C16 43 31 25 31 16
+                               C31 7.7 24.3 1 16 1Z"
+                            fill="#555"
+                        />
+                    </svg>
+
+                    <!-- Передняя поверхность -->
+                    <svg class="pin-front"
+                         width="32" height="44" viewBox="0 0 32 44"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="pinGradient-${project.id}"
+                                            x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ffffff"
+                                      stop-opacity="0.55"/>
+                                <stop offset="35%" stop-color="${markerColor}"/>
+                                <stop offset="100%" stop-color="#222222"
+                                      stop-opacity="0.45"/>
+                            </linearGradient>
+                        </defs>
+
+                        <path
+                            d="M16 1
+                               C7.7 1 1 7.7 1 16
+                               C1 25 16 43 16 43
+                               C16 43 31 25 31 16
+                               C31 7.7 24.3 1 16 1Z"
+                            fill="url(#pinGradient-${project.id})"
+                            stroke="#222"
+                            stroke-width="1.5"
+                        />
+
+                        <ellipse cx="11" cy="10" rx="4" ry="6"
+                                 fill="#fff" opacity="0.35"/>
+
+                        <circle cx="16" cy="16" r="5"
+                                fill="#fff"
+                                stroke="#222"
+                                stroke-width="1"/>
+                    </svg>
+
+                </div>
             `,
+
             iconSize: [32, 44],
             iconAnchor: [16, 43],
             tooltipAnchor: [0, -40]
@@ -1889,6 +2022,8 @@ if (window.matchMedia('(min-width: 1025px)').matches) {
 
     applyProjectMapFilters();
 
+    startProjectMapPinRotation();
+
     /* Recalculate map size after modal becomes visible */
 
 requestAnimationFrame(() => {
@@ -2019,6 +2154,10 @@ if (!projectMapFullscreenListenerAdded) {
 async function closeProjectMap() {
 
     if (!projectMapModal) return;
+
+    /* Stop 3D pin rotation */
+
+    stopProjectMapPinRotation();
 
     /* Stop timeline animation */
 
