@@ -662,13 +662,26 @@ function applyProjectMapFilters() {
 
             if (projectTimelineMode === 'before') {
 
-                timelineMatch = years.some(
-                    year => year <= projectTimelineYear
-                );
+                if (projectMapAnimationPlaying) {
+
+                    const appearancePosition =
+                        projectTimelineAppearance.get(project.id);
+
+                    timelineMatch =
+                        appearancePosition !== undefined &&
+                        appearancePosition <= projectTimelineYear;
+
+                } else {
+
+                    timelineMatch = years.some(
+                        year => year <= projectTimelineYear
+                    );
+
+                }
 
             } else if (projectTimelineMode === 'exact') {
 
-                timelineMatch = years.includes(projectTimelineYear);
+               timelineMatch = years.includes(projectTimelineYear);
 
             }
 
@@ -893,7 +906,7 @@ let projectMapFullscreenListenerAdded = false;
 let projectMapAnimationTimer = null;
 let projectMapAnimationPlaying = false;
 
-const projectMapAnimationInterval = 1600;
+const projectMapAnimationInterval = 2000;
 
 /* ---------- 3D PIN ROTATION ---------- */
 
@@ -998,6 +1011,44 @@ const projectTimelineYears = projectTimelineDataYears.length
 
 let projectTimelineMode = 'all';
 let projectTimelineYear = projectTimelineMax;
+
+
+/* ---------- PROJECT TIMELINE APPEARANCE SCHEDULE ---------- */
+
+const projectTimelineAppearance = new Map();
+
+const timelineProjectsByYear = new Map();
+
+getMapProjects().forEach(project => {
+
+    const firstYear = Number(
+        (project.card.dataset.years || '').split(',')[0].trim()
+    );
+
+    if (!Number.isInteger(firstYear)) return;
+
+    if (!timelineProjectsByYear.has(firstYear)) {
+        timelineProjectsByYear.set(firstYear, []);
+    }
+
+    timelineProjectsByYear.get(firstYear).push(project.id);
+
+});
+
+timelineProjectsByYear.forEach((projectIds, year) => {
+
+    const interval = 1 / projectIds.length;
+
+    projectIds.forEach((projectId, index) => {
+
+        projectTimelineAppearance.set(
+            projectId,
+            year + index * interval
+        );
+
+    });
+
+});
 
 
 /* Localized labels */
@@ -1293,17 +1344,17 @@ function toggleProjectMapAnimation(button) {
             lastDisplayedYear = displayedYear;
 
             updateProjectTimelineButtons();
-            applyProjectMapFilters();
         }
     }
 
-    updateTimelineDisplay();
+            updateTimelineDisplay();
 
-    applyProjectMapFilters();
-    updateProjectTimelineButtons();
+            projectMapAnimationPlaying = true;
 
-    projectMapAnimationPlaying = true;
-    button.textContent = text.pause;
+            applyProjectMapFilters();
+            updateProjectTimelineButtons();
+
+            button.textContent = text.pause;
 
     /* Smooth animation */
 
@@ -1318,9 +1369,22 @@ function toggleProjectMapAnimation(button) {
         const elapsed = timestamp - lastTimestamp;
         lastTimestamp = timestamp;
 
+        const previousTimelineYear = projectTimelineYear;
+
         projectTimelineYear +=
             elapsed / projectMapAnimationInterval;
 
+        /* Add markers when their scheduled appearance time is reached */
+
+        const markerAppearanceReached =
+            [...projectTimelineAppearance.values()].some(position =>
+                position > previousTimelineYear &&
+                position <= projectTimelineYear
+            );
+
+        if (markerAppearanceReached) {
+            applyProjectMapFilters();
+        }
         if (projectTimelineYear >= projectTimelineMax) {
 
             projectTimelineYear = projectTimelineMax;
