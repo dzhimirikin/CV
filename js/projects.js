@@ -621,9 +621,15 @@ function updateProjectMapFilterCounts() {
 
 function applyProjectMapFilters() {
 
-    if (!projectMapCluster) return;
+    if (!projectMapCluster || !projectMapUngroupedLayer) return;
 
     projectMapCluster.clearLayers();
+    projectMapUngroupedLayer.clearLayers();
+
+    const targetLayer = projectMapUngrouped
+    ? projectMapUngroupedLayer
+    : projectMapCluster;
+
 
     const desktopMode =
         window.matchMedia('(min-width: 1025px)').matches;
@@ -671,7 +677,7 @@ function applyProjectMapFilters() {
         /* Add marker if all active filters match */
 
         if (geographyMatch && timelineMatch) {
-            projectMapCluster.addLayer(marker);
+            targetLayer.addLayer(marker);
         }
 
     });
@@ -862,9 +868,18 @@ const projectMapCanvas =
 let projectMap = null;
 let projectMapMarkers = new Map();
 let projectMapCluster = null;
+let projectMapUngroupedLayer = null;
 let projectMapBounds = null;
 let projectMapShowAllBtn = null;
 let projectMapFullscreenBtn = null;
+
+
+/* ---------- PROJECT MAP GROUPING STATE ---------- */
+
+const projectMapGroupingStorageKey = 'projectMapUngrouped';
+
+let projectMapUngrouped =
+    sessionStorage.getItem(projectMapGroupingStorageKey) === 'true';
 
 const projectMapWindow =
     document.querySelector('.project-map-window');
@@ -1726,6 +1741,8 @@ function initializeProjectMap() {
 
     projectMapCluster = L.markerClusterGroup();
 
+    projectMapUngroupedLayer = L.featureGroup();
+
     /* Project markers */
 
     mapProjects.forEach(project => {
@@ -1929,7 +1946,11 @@ function initializeProjectMap() {
 
     });
 
-    projectMapCluster.addTo(projectMap);
+    if (projectMapUngrouped) {
+        projectMapUngroupedLayer.addTo(projectMap);
+    } else {
+        projectMapCluster.addTo(projectMap);
+    }
 
     /* Limit map movement */
 
@@ -2015,6 +2036,65 @@ if (window.matchMedia('(min-width: 1025px)').matches) {
 
     const sidebar =
         document.getElementById('projectMapSidebar');
+
+
+    /* Project Map — Ungroup objects checkbox */
+
+    if (sidebar && !document.getElementById('projectMapUngroupCheckbox')) {
+
+        const groupingLabels = {
+            ru: 'Разгруппировать объекты',
+            en: 'Ungroup objects',
+            et: 'Grupeeringust loobumine'
+        };
+
+        const groupingLabel = document.createElement('label');
+        groupingLabel.className = 'project-map-grouping-control';
+
+        const groupingCheckbox = document.createElement('input');
+        groupingCheckbox.type = 'checkbox';
+        groupingCheckbox.id = 'projectMapUngroupCheckbox';
+        groupingCheckbox.checked = projectMapUngrouped;
+
+        const groupingText = document.createElement('span');
+        groupingText.textContent =
+            groupingLabels[lang] || groupingLabels.en;
+
+        groupingLabel.appendChild(groupingCheckbox);
+        groupingLabel.appendChild(groupingText);
+
+
+        groupingCheckbox.addEventListener('change', () => {
+
+            projectMapUngrouped = groupingCheckbox.checked;
+
+            sessionStorage.setItem(
+                projectMapGroupingStorageKey,
+                String(projectMapUngrouped)
+            );
+
+            if (!projectMap) return;
+
+            if (projectMapUngrouped) {
+
+                projectMap.removeLayer(projectMapCluster);
+                projectMapUngroupedLayer.addTo(projectMap);
+
+            } else {
+
+                projectMap.removeLayer(projectMapUngroupedLayer);
+                projectMapCluster.addTo(projectMap);
+
+            }
+
+            applyProjectMapFilters();
+
+        });
+
+
+        sidebar.appendChild(groupingLabel);
+    }
+
 
     if (sidebar && !projectMapShowAllBtn) {
 
