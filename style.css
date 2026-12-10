@@ -1975,6 +1975,62 @@ footer {
         transform: rotate(45deg);
     }
 
+/* ---------- UNGROUP OBJECTS CHECKBOX ---------- */
+
+@media (min-width: 1025px) {
+
+    .project-map-grouping-control {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+
+        width: fit-content;
+        margin-top: -12px;
+
+        font-size: 14px;
+        font-weight: 500;
+        color: #333;
+
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .project-map-grouping-control input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+
+        width: 16px;
+        height: 16px;
+        flex: 0 0 16px;
+        margin: 0;
+
+        background: #fff;
+        border: 2px solid #1f2933;
+        border-radius: 3px;
+
+        cursor: pointer;
+        position: relative;
+    }
+
+    .project-map-grouping-control input[type="checkbox"]:checked {
+        background: #1f2933;
+        border-color: #1f2933;
+    }
+
+    .project-map-grouping-control input[type="checkbox"]:checked::after {
+        content: "";
+        position: absolute;
+        left: 4px;
+        top: 1px;
+        width: 4px;
+        height: 8px;
+        border: solid #fff;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+    }
+
+}
+
 /* ============================================================
    PROJECT MAP — POPUP CARD
 ============================================================ */
