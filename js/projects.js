@@ -559,6 +559,12 @@ function updateProjectMapCategories() {
             name.className = 'project-map-category-name';
             name.textContent = category.name;
 
+
+            const colorLegend = document.createElement('span');
+            colorLegend.className = 'project-map-category-color';
+            colorLegend.style.backgroundColor = category.color;
+
+
             const number = document.createElement('span');
             number.className = 'project-map-category-count';
             number.dataset.category = categoryId;
@@ -566,6 +572,7 @@ function updateProjectMapCategories() {
 
             row.appendChild(checkbox);
             row.appendChild(name);
+            row.appendChild(colorLegend);
             row.appendChild(number);
 
             container.appendChild(row);
