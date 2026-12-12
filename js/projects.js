@@ -10,6 +10,51 @@ document.addEventListener('DOMContentLoaded', () => {
     ============================== */
     const projectCards     = document.querySelectorAll('.card.project');
 
+    const projectOrder = "000_STAIR,001_IL,002_KR,003_BY,004_LAKHTA,005_SILLA,006_MUHU,007_NRG,008_NEK,009_NEL,011_LAAGRI,020_JPCO,010_ML,012_MERCEDES,013_GREENFL,014_KASTANI,015_TLT,016_LAT,017_JMETK,018_PCOOP,019_ERRTM";
+
+    /* ==============================
+       Apply manual project order
+    ============================== */
+
+    const projectsContainer = projectCards[0]?.parentElement;
+
+    if (projectsContainer && projectOrder.trim()) {
+
+        const orderedIds = projectOrder
+            .split(',')
+            .map(id => id.trim())
+            .filter(Boolean);
+
+        const cardsById = new Map(
+            Array.from(projectCards).map(card => [
+                card.dataset.project,
+                card
+            ])
+        );
+
+        const orderedCards = [];
+        const addedIds = new Set();
+
+        orderedIds.forEach(id => {
+            const card = cardsById.get(id);
+
+            if (card && !addedIds.has(id)) {
+                orderedCards.push(card);
+                addedIds.add(id);
+            }
+        });
+
+        projectCards.forEach(card => {
+            if (!addedIds.has(card.dataset.project)) {
+                orderedCards.push(card);
+            }
+        });
+
+        orderedCards.forEach(card => {
+            projectsContainer.appendChild(card);
+        });
+    }
+
 /* ==============================
    Project paragraph markers
 ============================== */
