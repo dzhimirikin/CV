@@ -1,4 +1,3 @@
-
 /* ============================================================
    TESTING — YEAR FILTER + SHOW ROWS / CARDS
    + DOCUMENT AND GALLERY AVAILABILITY CHECK
@@ -87,9 +86,7 @@ async function fileExists(path) {
     } catch {
       return false;
     }
-
-
-
+  }
 
 
   function setButtonAvailability(button, available) {
