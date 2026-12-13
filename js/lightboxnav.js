@@ -96,56 +96,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* ============================================================
-       TESTING — DESCRIPTION И GALLERY
-    ============================================================ */
-
-    // Открытие PDF с описанием испытаний.
-    document.querySelectorAll(
-        '#testing .testing-description-btn[data-testing-description="lakhta-ft01"]'
-    ).forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            window.open(
-                "Testing/Lakhta_FT01/Lakhta_FT01_RUS.pdf",
-                "_blank",
-                "noopener"
-            );
-
-        });
-
-    });
-
-
-    // Открытие галереи фотографий Lakhta FT01.
-    document.querySelectorAll(
-        '#testing .testing-gallery-btn[data-testing-gallery="lakhta-ft01"]'
-    ).forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            galleryLinks = [
-                { href: "Testing/Lakhta_FT01/Lakhta_FT01_001.webp" },
-                { href: "Testing/Lakhta_FT01/Lakhta_FT01_002.webp" },
-                { href: "Testing/Lakhta_FT01/Lakhta_FT01_003.webp" },
-                { href: "Testing/Lakhta_FT01/Lakhta_FT01_004.webp" }
-            ];
-
-            currentIndex = 0;
-
-            const old = document.querySelector(".lightbox-overlay");
-            if (old) old.remove();
-
-            openLightbox(galleryLinks[currentIndex].href);
-
-        });
-
-    });
-
-
-
-
-    /* ============================================================
        ОТКРЫТИЕ ФОТО
     ============================================================ */
 
