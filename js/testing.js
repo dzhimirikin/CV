@@ -84,11 +84,9 @@ async function fileExists(path) {
 
     return available;
 
-  } catch (error) {
-    console.error("[TESTING FILE CHECK ERROR]", path, error);
-    return false;
-  }
-}
+    } catch {
+      return false;
+    }
 
 
 
