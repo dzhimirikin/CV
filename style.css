@@ -6813,6 +6813,24 @@ small,
 }
 
 
+/* ---------- TESTING — DISABLED BUTTONS ---------- */
+
+#testing .testing-actions .testing-btn:disabled {
+  background: #c5c9cd !important;
+  color: #ffffff !important;
+  border-color: #c5c9cd !important;
+  opacity: 1 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+}
+
+#testing .testing-actions .testing-btn:disabled:hover {
+  background: #c5c9cd !important;
+  color: #ffffff !important;
+}
+
+
+
 
 
 
