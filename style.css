@@ -6376,6 +6376,445 @@ small,
 }
 
 
+/* ============================================================
+   TESTING
+============================================================ */
+
+
+/* ============================================================
+   TESTING — YEAR FILTER
+   Геометрия и адаптация как в Exhibitions
+============================================================ */
+
+/* ---------- FILTER CONTAINER ---------- */
+
+#testing .testing-filter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12pt;
+  margin-bottom: 20px;
+}
+
+/* ---------- LABEL ---------- */
+
+#testing .testing-filter > label {
+  color: #1f2933;
+  font-size: 16px;
+  font-weight: 400;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* ---------- SELECT + RESET ROW ---------- */
+
+#testing .testing-filter .combo-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- YEAR SELECT ---------- */
+
+#testing #testingYearFilter {
+  flex: 0 0 220px;
+  width: 220px;
+  min-width: 140px;
+  height: 42px;
+
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+
+  border-radius: 6px;
+  border: 1px solid #c9cdd1;
+
+  background-color: #fff;
+  color: #1f2933;
+
+  cursor: pointer;
+  box-sizing: border-box;
+  box-shadow: none;
+  text-shadow: none;
+
+  transition: border-color 0.18s ease;
+}
+
+#testing #testingYearFilter:hover {
+  background-color: #fff;
+  border-color: #8b9299;
+}
+
+#testing #testingYearFilter:focus {
+  background-color: #fff;
+  color: #1f2933;
+  border-color: #1f2933;
+  outline: none;
+  box-shadow: none;
+}
+
+/* ---------- RESET BUTTON ---------- */
+
+#testing .testing-filter .combo-reset {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 0;
+  border-radius: 6px;
+
+  background: #fff;
+  color: #5f6670;
+  border: 1px solid #c9cdd1;
+
+  box-shadow: none;
+  text-shadow: none;
+  cursor: pointer;
+
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+#testing .testing-filter .combo-reset:hover {
+  background: #fff;
+  color: #1f2933;
+  border-color: #8b9299;
+}
+
+#testing .testing-filter .combo-reset:focus,
+#testing .testing-filter .combo-reset:active,
+#testing .testing-filter .combo-reset:focus-visible {
+  background: #fff;
+  color: #1f2933;
+  border-color: #1f2933;
+  outline: none;
+  box-shadow: none;
+}
+
+#testing .testing-filter .combo-reset svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+}
+
+/* ---------- TABLET: 769–1024 px ---------- */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  #testing #testingYearFilter {
+    flex: 1;
+    min-width: 140px;
+    max-width: none;
+    font-size: 15px;
+  }
+
+}
+
+/* ---------- MOBILE: до 768 px ---------- */
+
+@media (max-width: 768px) {
+
+  #testing .testing-filter {
+    align-items: flex-start;
+  }
+
+  #testing .testing-filter .combo-row {
+    width: 100%;
+  }
+
+  #testing #testingYearFilter {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    font-size: 14px;
+  }
+
+  #testing .testing-filter .combo-reset {
+    flex: 0 0 42px;
+  }
+
+}
+
+
+
+/* ============================================================
+   TESTING — ACTION BUTTONS
+============================================================ */
+
+#testing .testing-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 100px;
+}
+
+#testing .testing-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-width: 100px;
+  height: 36px;
+  padding: 0 12px;
+
+  border: none;
+  border-radius: 4px;
+
+  background: #1f2933;
+  color: #fff;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+#testing .testing-btn:hover {
+  background: #11171a;
+}
+
+#testing .testing-btn:focus,
+#testing .testing-btn:active {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ---------- TESTING — SHOW ROWS / CARDS TOGGLE ---------- */
+
+#testing .testing-toggle {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+#testing .testing-toggle label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+
+  background: #f7f7f7;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+
+  color: #555;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.testing-toggle input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+
+  accent-color: #1f2933;
+  cursor: pointer;
+}
+
+
+
+/* ---------- TESTING — responsive checkbox label ---------- */
+
+#testing .mobile-label {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  #testing .desktop-label {
+    display: none;
+  }
+
+  #testing .mobile-label {
+    display: inline;
+  }
+}
+
+
+/* ---------- TABLE ---------- */
+
+#testing .testing-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+#testing .testing-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  color: #1f2933;
+  font-size: 15px;
+}
+
+#testing .testing-table th {
+  padding: 12px 10px;
+  background: #f2f3f4;
+  color: #1f2933;
+  font-weight: 600;
+  text-align: left;
+  border-bottom: 2px solid #d5d9dc;
+  white-space: nowrap;
+}
+
+#testing .testing-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #e1e4e6;
+  vertical-align: top;
+  text-align: left;
+  line-height: 1.45;
+}
+
+#testing .testing-table tbody tr:hover {
+  background: #f7f8f9;
+}
+
+#testing .testing-table tbody tr[hidden] {
+    display: none !important;
+}
+
+
+/* ============================================================
+   TESTING — MOBILE CARDS
+============================================================ */
+
+@media (max-width: 768px) {
+
+  #testing .testing-table-wrap {
+    overflow: visible;
+  }
+
+  #testing .testing-table {
+    display: block;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+  }
+
+  #testing .testing-table thead {
+    display: none;
+  }
+
+  #testing .testing-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  #testing .testing-table tr {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+
+    margin-bottom: 10px;
+    padding: 10px 12px;
+
+    background: #f7f7f7;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
+
+  #testing .testing-table td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 6px 0;
+    border: none;
+
+    text-align: right;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  #testing .testing-table td::before {
+    content: attr(data-label);
+
+    float: left;
+    margin-right: 12px;
+
+    color: #666;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  #testing .testing-table td:first-child {
+    padding-bottom: 9px;
+    margin-bottom: 4px;
+
+    border-bottom: 1px solid #ddd;
+
+    color: #1f2933;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  #testing .testing-table td:first-child::before {
+    display: none;
+  }
+
+}
+
+
+
+/* ============================================================
+   TESTING — MOBILE ORGANISATIONS CELL
+============================================================ */
+
+@media (max-width: 768px) {
+
+
+  /* Заголовок ячейки */
+  #testing .testing-table td[data-label="Testing organisations and facility"] {
+    text-align: left;
+  }
+
+  #testing .testing-table td[data-label="Testing organisations and facility"]::before {
+    display: block;
+    float: none;
+    width: 100%;
+    margin: 0 0 8px;
+  }
+
+  /* Убираем двойные переносы из HTML */
+  #testing .testing-table td[data-label="Testing organisations and facility"] br {
+    display: none;
+  }
+
+  /* Названия ролей */
+  #testing .testing-table td[data-label="Testing organisations and facility"] strong {
+    display: block;
+    margin-top: 9px;
+    margin-bottom: 1px;
+    text-align: left;
+  }
+
+  #testing .testing-table td[data-label="Testing organisations and facility"] strong:first-of-type {
+    margin-top: 0;
+  }
+
+  /* Названия организаций */
+  #testing .testing-table td[data-label="Testing organisations and facility"] .testing-subtitle {
+    display: block;
+    margin: 0;
+    text-align: left;
+  }
+
+
+}
+
+
+
+
 
 /* ============================================================
    EXHIBITIONS
