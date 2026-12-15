@@ -1804,6 +1804,546 @@ window.Hyphenopoly = {
 </section>
 
 
+
+
+<!-- TESTING -->
+<section id="testing">
+
+  <div class="card">
+
+    <h2>Испытания <span id="testing-count"></span></h2>
+
+    <!-- ПОКАЗАТЬ СТРОКИ / КАРТОЧКИ -->
+
+    <div class="testing-toggle">
+      <label>
+        <input type="checkbox" id="showTestingToggle">
+        <span class="desktop-label">Показать строки испытаний</span>
+        <span class="mobile-label">Показать карточки испытаний</span>
+      </label>
+    </div>
+
+
+    <!-- ФИЛЬТР ПО ГОДУ -->
+
+    <div class="testing-filter">
+
+      <label for="testingYearFilter">Год:</label>
+
+      <div class="combo-row">
+
+        <select id="testingYearFilter" class="combo">
+          <option value="all" selected>Все</option>
+        </select>
+
+        <button class="combo-reset"
+                data-target="testingYearFilter"
+                title="Сбросить фильтр">
+
+          <svg xmlns="http://www.w3.org/2000/svg"
+               fill="none"
+               viewBox="0 0 24 24"
+               stroke="currentColor">
+
+            <path stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"/>
+
+          </svg>
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- ТАБЛИЦА ИСПЫТАНИЙ -->
+
+    <div class="testing-table-wrap">
+
+      <table class="testing-table">
+
+        <thead>
+          <tr>
+            <th>Год</th>
+            <th>Объект</th>
+            <th>Вид испытаний</th>
+            <th>Нормативные документы</th>
+            <th>Испытательные организации и площадка</th>
+            <th>Моя роль</th>
+            <th>Материалы</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <!-- 2006 / ЖК Stella Maris, Санкт-Петербург, Россия -->
+          <tr data-testing-id="stella-maris-2006">
+            <td data-label="Год">2006</td>
+            <td data-label="Объект">ЖК Stella Maris, Санкт-Петербург, Россия</td>
+            <td data-label="Вид испытаний">Испытание безрамных стеклянных ограждений балконов с несущим стеклянным полом</td>
+            <td data-label="Нормативные документы">—</td>
+            <td data-label="Испытательные организации и площадка">ПКТИ-СтройТЕСТ, ул. Афонская, 2, офис 2-207, Санкт-Петербург, Россия</td>
+            <td data-label="Моя роль">—</td>
+            <td data-label="Материалы">
+              <div class="testing-actions">
+                <button type="button" class="testing-btn testing-description-btn"
+                        data-testing-description="stella-maris-2006" disabled>
+                  Description
+                </button>
+                <button type="button" class="testing-btn testing-gallery-btn"
+                        data-testing-gallery="stella-maris-2006"
+                        data-gallery-images="" disabled>
+                  Gallery
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- 2012 / Лестница, торгово-развлекательный центр «Питер», Санкт-Петербург, ул. Типанова, 21А, Россия — placeholder -->
+          <tr data-testing-id="piter-shopping-centre-2012">
+            <td data-label="Год">2012</td>
+            <td data-label="Объект">Лестница, торгово-развлекательный центр «Питер», Санкт-Петербург, ул. Типанова, 21А, Россия</td>
+            <td data-label="Вид испытаний">Испытание цельностеклянных ограждений</td>
+            <td data-label="Нормативные документы">—</td>
+            <td data-label="Испытательные организации и площадка">ПКТИ-СтройТЕСТ, ул. Афонская, 2, офис 2-207, Санкт-Петербург, Россия</td>
+            <td data-label="Моя роль">—</td>
+            <td data-label="Материалы">
+              <div class="testing-actions">
+                <button type="button" class="testing-btn testing-description-btn"
+                        data-testing-description="piter-shopping-centre-2012" disabled>
+                  Description
+                </button>
+                <button type="button" class="testing-btn testing-gallery-btn"
+                        data-testing-gallery="piter-shopping-centre-2012"
+                        data-gallery-images="" disabled>
+                  Gallery
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- 2014 / Крестовский, 12 — placeholder -->
+          <tr data-testing-id="krestovsky-12-2014">
+            <td data-label="Год">2014</td>
+            <td data-label="Объект">Апарт-отель «Крестовский, 12», Санкт-Петербург, Россия</td>
+            <td data-label="Вид испытаний">Испытание стеклянных ограждений французских балконов</td>
+            <td data-label="Нормативные документы">—</td>
+            <td data-label="Испытательные организации и площадка">ПКТИ-СтройТЕСТ, ул. Афонская, 2, офис 2-207, Санкт-Петербург, Россия</td>
+            <td data-label="Моя роль">—</td>
+            <td data-label="Материалы">
+              <div class="testing-actions">
+                <button type="button" class="testing-btn testing-description-btn"
+                        data-testing-description="krestovsky-12-2014" disabled>
+                  Description
+                </button>
+                <button type="button" class="testing-btn testing-gallery-btn"
+                        data-testing-gallery="krestovsky-12-2014"
+                        data-gallery-images="" disabled>
+                  Gallery
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- LAKHTA FT-01 / FT-05 FULL-SCALE FIRE TESTING -->
+
+          <tr data-testing-id="lakhta-fire-test">
+
+            <td data-label="Год">2016</td>
+
+            <td data-label="Объект">
+              Многофункциональный комплекс «Лахта»
+              <span class="testing-subtitle">Санкт-Петербург, Россия</span>
+            </td>
+
+            <td data-label="Вид испытаний">
+              Полномасштабные огневые испытания образцов светопрозрачного фасада
+              FT-01 и FT-05 с системой водяного пожаротушения HI-FOG
+              <span class="testing-subtitle">
+                Программа испытаний от 7 сентября 2016 года
+              </span>
+            </td>
+
+            <td data-label="Нормативные документы">
+
+              <strong>Федеральный закон:</strong>
+              <br>Федеральный закон № 123-ФЗ
+
+              <br><br><strong>СП:</strong>
+              <br>SP 2.13130.2012
+
+              <br><br><strong>ГОСТ:</strong>
+              <br>GOST 12.1.004-91*
+              <br>GOST 12.1.033-81*
+              <br>GOST 30247.0-94
+              <br>GOST 30247.1-94
+              <br>GOST 53308-2009
+              <br>GOST 53309-2009
+              <br>GOST 51017-97
+              <br>GOST 31251
+
+              <br><br><strong>Специальные технические условия:</strong>
+              <br>STU for Многофункциональный комплекс «Лахта»
+
+            </td>
+
+
+            <td data-label="Испытательные организации и площадка">
+
+             <strong>Заказчик / производитель системы:</strong>
+             <span class="testing-subtitle">
+               Lindner Fassaden GmbH, Германия; PetroprofilPlus, Russia 
+             </span>
+
+              <br><br>
+
+              <strong>Программа испытаний разработана:</strong>
+              <span class="testing-subtitle">
+                Северо-Западный региональный центр пожарной безопасности (СЗРЦ ПБ)
+              </span>
+
+              <br><br>
+
+              <strong>Испытательная организация:</strong>
+              <span class="testing-subtitle">
+                Северо-Западный региональный центр пожарной безопасности (СЗРЦ ПБ)
+              </span>
+
+              <br><br>
+
+              <strong>Испытательная площадка:</strong>
+              <span class="testing-subtitle">
+                Смолячково, Ленинградская область, Россия
+              </span>
+
+            </td>
+
+
+            <td data-label="Моя роль">
+              Техническое сопровождение;
+              личное присутствие во время испытаний
+            </td>
+
+
+            <td data-label="Материалы">
+
+              <div class="testing-actions">
+
+                <button type="button"
+                        class="testing-btn testing-description-btn"
+                        data-testing-description="lakhta-01"
+                        data-description-pdf="Testing/Lakhta_01/Lakhta_01_RUS.pdf"
+                        disabled>
+                  Description
+                </button>
+
+                <button type="button"
+                        class="testing-btn testing-gallery-btn"
+                        data-testing-gallery="lakhta-01"
+                        data-gallery-images="">
+                  Gallery
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+         <!-- LAKHTA FT-01 OPERATIONAL PERFORMANCE TESTING -->
+
+         <tr data-testing-id="lakhta-ft01-ift-2016">
+
+           <td data-label="Год">2016</td>
+
+           <td data-label="Объект">
+             Многофункциональный комплекс «Лахта»
+             <span class="testing-subtitle">
+               Санкт-Петербург, Россия
+             </span>
+           </td>
+
+           <td data-label="Вид испытаний">
+
+             Испытания эксплуатационных характеристик модульной навесной фасадной системы FT-01
+
+             <span class="testing-subtitle">
+               Полноразмерный образец фасада: 4506 × 8400 мм,
+               состоящий из шести модулей размером 1502 × 4200 мм каждый.
+             </span>
+
+             <br><br>
+
+        <!-- <strong>Testing programme:</strong>
+             <br>4–5 August 2016
+
+             <br><br>
+
+             <strong>Test sequence:</strong>
+             <ul>
+               <li>Air permeability under positive and negative pressure</li>
+               <li>Static watertightness under pressure</li>
+               <li>Deflection under positive and negative wind loads</li>
+               <li>Repeated air permeability and watertightness tests</li>
+               <li>Safety test under increased wind loads</li>
+               <li>Dismantling and inspection of the specimen</li>
+             </ul>
+
+             <br>
+
+             <strong>Test results:</strong>
+
+             <span class="testing-subtitle">
+               Air permeability: Category A4
+               <br>
+               Static watertightness: Category R7
+               <br>
+               Design wind load: ±1.07 kN/m²
+               <br>
+               Safety wind load: ±1.605 kN/m²
+               <br>
+               No water penetration detected up to 600 Pa.
+               <br>
+               Profile deflections remained below L/200 and 15 mm.
+               <br>
+               No breakage or visible changes after the safety test.
+             </span> -->
+
+           </td>
+
+
+           <td data-label="Нормативные документы">
+
+             <strong>Стандарт на изделие:</strong>
+             <br>EN 13830:2003
+
+             <br><br>
+
+             <strong>Стандарты испытаний:</strong>
+             <br>EN 12153:2000 — воздухопроницаемость
+             <br>EN 12155:2000 — водонепроницаемость
+             <br>EN 12179:2000 — сопротивление ветровой нагрузке
+
+             <br><br>
+
+             <strong>Стандарты классификации:</strong>
+             <br>EN 12152:2002 — воздухопроницаемость
+             <br>EN 12154:1999 — водонепроницаемость
+             <br>EN 13116:2001 — сопротивление ветровой нагрузке
+
+             <br><br>
+
+             <strong>Справочный стандарт:</strong>
+             <br>EN 1991-1-4 — ветровые воздействия
+
+           </td>
+
+
+           <td data-label="Испытательные организации и площадка">
+
+             <strong>Заказчик / производитель системы:</strong>
+             <span class="testing-subtitle">
+               Lindner Fassaden GmbH, Германия
+             </span>
+
+             <br><br>
+
+             <strong>Программа испытаний разработана:</strong>
+             <span class="testing-subtitle">
+               Научно-исследовательский институт строительной физики Российской академии архитектуры и строительных наук (НИИСФ РААСН)
+             </span>
+
+             <br><br>
+
+             <strong>Испытательная лаборатория:</strong>
+             <span class="testing-subtitle">
+               ift Rosenheim, Германия
+             </span>
+
+             <br><br>
+
+             <strong>Испытательная площадка:</strong>
+             <span class="testing-subtitle">
+               испытательный стенд фасадов ift (завод Dobler Metallbau GmbH, Деггендорф), Großwalding 3, 94469 Деггендорф, Германия
+               <br>
+               Оборудование: Epst 26210
+             </span>
+
+             <br><br>
+
+        <!-- <strong>Test engineer:</strong>
+             <span class="testing-subtitle">
+               Herbert Niedermeier, ift Rosenheim
+             </span> -->
+
+           </td>
+
+
+           <td data-label="Моя роль">
+             Техническое сопровождение;
+             личное присутствие во время испытаний
+           </td>
+
+
+           <td data-label="Материалы">
+
+             <div class="testing-actions">
+
+               <button type="button"
+                       class="testing-btn testing-description-btn"
+                       data-testing-description="lakhta-02"
+                       data-description-pdf="Testing/Lakhta_02/Lakhta_02_RUS.pdf"
+                       disabled>
+                 Description
+               </button>
+
+                <button type="button"
+                        class="testing-btn testing-gallery-btn"
+                        data-testing-gallery="lakhta-02"
+                        data-gallery-images="Testing/Lakhta_02/Lakhta_02_001.webp;Testing/Lakhta_02/Lakhta_02_002.webp">
+                  Gallery
+                </button>
+
+             </div>
+
+           </td>
+
+         </tr>
+
+          <!-- LAKHTA FT-01 OPERATIONAL PERFORMANCE TESTING -->
+
+          <tr data-testing-id="lakhta-ft01-gib-2017">
+
+            <td data-label="Год">2017</td>
+
+            <td data-label="Объект">
+              Многофункциональный комплекс «Лахта»
+              <span class="testing-subtitle">Санкт-Петербург, Россия</span>
+            </td>
+
+            <td data-label="Вид испытаний">
+              Испытания эксплуатационных характеристик модульной навесной фасадной системы FT-01 with opening elements
+            </td>
+
+            <td data-label="Нормативные документы">
+
+              <strong>DIN EN:</strong>
+              <br>DIN EN 12153:2000
+              <br>DIN EN 12155:2000
+              <br>DIN EN 12179:2000
+              <br>DIN EN 13116
+              <br>DIN EN 13830
+
+              <br><br><strong>ГОСТ:</strong>
+              <br>GOST 26602.2-99
+              <br>GOST 26602.5-01
+              <br>GOST 33079-2014
+              <br>GOST 33792-2016
+              <br>GOST 33793-2016
+
+              <br><br><strong>СП:</strong>
+              <br>SP 20.13330.2011
+              <br>SP 128.13330.2012
+
+            </td>
+
+
+            <td data-label="Испытательные организации и площадка">
+
+             <strong>Заказчик / производитель системы:</strong>
+             <span class="testing-subtitle">
+               Lindner Fassaden GmbH, Германия
+             </span>
+
+             <br><br>
+
+              <strong>Программа испытаний разработана:</strong>
+              <span class="testing-subtitle">GiB mbH, Германия</span>
+
+              <br><br>
+
+             <strong>Испытательная лаборатория:</strong>
+             <span class="testing-subtitle">
+               ift Rosenheim, Германия
+             </span>
+
+             <br><br>
+
+              <strong>Испытательная площадка:</strong>
+              <span class="testing-subtitle">GiB mbH, Arnstorf, Германия</span>
+
+            </td>
+
+
+            <td data-label="Моя роль">
+              Техническое сопровождение;
+              личное присутствие во время испытаний
+            </td>
+
+            <td data-label="Материалы">
+
+              <div class="testing-actions">
+
+                <button type="button"
+                        class="testing-btn testing-description-btn"
+                        data-testing-description="lakhta-03"
+                        data-description-pdf="Testing/Lakhta_03/Lakhta_03_RUS.pdf"
+                        disabled>
+                  Description
+                </button>
+
+                <button type="button"
+                        class="testing-btn testing-gallery-btn"
+                        data-testing-gallery="lakhta-03"
+                        data-gallery-images="">
+                  Gallery
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+          <!-- 2020 / ЖК «Притяжение», Большой Сампсониевский проспект, 66, Санкт-Петербург, Россия — placeholder -->
+          <tr data-testing-id="prityazhenie-2020">
+            <td data-label="Год">2020</td>
+            <td data-label="Объект">ЖК «Притяжение», Большой Сампсониевский проспект, 66, Санкт-Петербург, Россия</td>
+            <td data-label="Вид испытаний">Испытания на огнестойкость дверей лифтовых холлов класса EIWS 30/60. Огневые испытания огнестойких конструкций. Профильная система: ALUTECH ALT FR76.</td>
+            <td data-label="Нормативные документы">—</td>
+            <td data-label="Испытательные организации и площадка">Северо-Западный региональный центр пожарной безопасности (СЗРЦ ПБ), 1-й Восточный проезд, 10, корпус 1, посёлок Фёдоровское, Тосненский район, Ленинградская область, 187021, Россия</td>
+            <td data-label="Моя роль">—</td>
+            <td data-label="Материалы">
+              <div class="testing-actions">
+                <button type="button" class="testing-btn testing-description-btn"
+                        data-testing-description="prityazhenie-2020" disabled>
+                  Description
+                </button>
+                <button type="button" class="testing-btn testing-gallery-btn"
+                        data-testing-gallery="prityazhenie-2020"
+                        data-gallery-images="" disabled>
+                  Gallery
+                </button>
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+
 <!-- EXHIBITIONS -->
 <section id="exhibitions">
 
@@ -2645,6 +3185,7 @@ window.Hyphenopoly = {
 <script src="js/lisp-demo-carousel.js" defer></script>
 <script src="js/contacts-sticker.js" defer></script>
 <script src="js/exhibitions.js" defer></script>
+<script src="js/testing.js" defer></script>
 
 
     <div id="companyWarningModal" class="company-warning-modal">

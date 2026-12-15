@@ -1722,6 +1722,546 @@ window.Hyphenopoly = {
 </section>
 
 
+
+
+<!-- TESTING -->
+<section id="testing">
+
+  <div class="card">
+
+    <h2>Katsed <span id="testing-count"></span></h2>
+
+    <!-- RIDADE / KAARTIDE NÄITAMINE -->
+
+    <div class="testing-toggle">
+      <label>
+        <input type="checkbox" id="showTestingToggle">
+        <span class="desktop-label">Näita katsete ridu</span>
+        <span class="mobile-label">Näita katsete kaarte</span>
+      </label>
+    </div>
+
+
+    <!-- AASTA FILTREERIMINE -->
+
+    <div class="testing-filter">
+
+      <label for="testingYearFilter">Aasta:</label>
+
+      <div class="combo-row">
+
+        <select id="testingYearFilter" class="combo">
+          <option value="all" selected>Kõik</option>
+        </select>
+
+        <button class="combo-reset"
+                data-target="testingYearFilter"
+                title="Lähtesta filter">
+
+          <svg xmlns="http://www.w3.org/2000/svg"
+               fill="none"
+               viewBox="0 0 24 24"
+               stroke="currentColor">
+
+            <path stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"/>
+
+          </svg>
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- KATSETE TABEL -->
+
+    <div class="testing-table-wrap">
+
+      <table class="testing-table">
+
+        <thead>
+          <tr>
+            <th>Aasta</th>
+            <th>Objekt</th>
+            <th>Katse liik</th>
+            <th>Standardid ja nõuded</th>
+            <th>Katseorganisatsioonid ja katsekoht</th>
+            <th>Minu roll</th>
+            <th>Materjalid</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <!-- 2006 / Stella Maris -->
+          <tr data-testing-id="stella-maris-2006">
+            <td data-label="Aasta">2006</td>
+            <td data-label="Objekt">Stella Marise elamukompleks, Peterburi, Venemaa</td>
+            <td data-label="Katse liik">Raamita klaaspiirete katsetamine klaasist kandepõrandaga rõdudel</td>
+            <td data-label="Standardid ja nõuded">—</td>
+            <td data-label="Katseorganisatsioonid ja katsekoht">PKTI-StroyTEST, Afonskaja tn 2, kabinet 2-207, Peterburi, Venemaa</td>
+            <td data-label="Minu roll">—</td>
+            <td data-label="Materjalid">
+              <div class="testing-actions">
+                <button type="button" class="testing-btn testing-description-btn"
+                        data-testing-description="stella-maris-2006" disabled>
+                  Description
+                </button>
+                <button type="button" class="testing-btn testing-gallery-btn"
+                        data-testing-gallery="stella-maris-2006"
+                        data-gallery-images="" disabled>
+                  Gallery
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- 2012 / Trepp, kaubandus- ja meelelahutuskeskus Piter, Peterburi, Tipanova tn 21A, Venemaa — placeholder -->
+          <tr data-testing-id="piter-shopping-centre-2012">
+            <td data-label="Aasta">2012</td>
+            <td data-label="Objekt">Trepp, kaubandus- ja meelelahutuskeskus Piter, Peterburi, Tipanova tn 21A, Venemaa</td>
+            <td data-label="Katse liik">Raamita klaaspiirete katsetamine</td>
+            <td data-label="Standardid ja nõuded">—</td>
+            <td data-label="Katseorganisatsioonid ja katsekoht">PKTI-StroyTEST, Afonskaja tn 2, kabinet 2-207, Peterburi, Venemaa</td>
+            <td data-label="Minu roll">—</td>
+            <td data-label="Materjalid">
+              <div class="testing-actions">
+                <button type="button" class="testing-btn testing-description-btn"
+                        data-testing-description="piter-shopping-centre-2012" disabled>
+                  Description
+                </button>
+                <button type="button" class="testing-btn testing-gallery-btn"
+                        data-testing-gallery="piter-shopping-centre-2012"
+                        data-gallery-images="" disabled>
+                  Gallery
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- 2014 / Крестовский, 12 — placeholder -->
+          <tr data-testing-id="krestovsky-12-2014">
+            <td data-label="Aasta">2014</td>
+            <td data-label="Objekt">Apart-hotell Krestovsky, 12, Peterburi, Venemaa</td>
+            <td data-label="Katse liik">Prantsuse rõdude klaaspiirete katsetamine</td>
+            <td data-label="Standardid ja nõuded">—</td>
+            <td data-label="Katseorganisatsioonid ja katsekoht">PKTI-StroyTEST, Afonskaja tn 2, kabinet 2-207, Peterburi, Venemaa</td>
+            <td data-label="Minu roll">—</td>
+            <td data-label="Materjalid">
+              <div class="testing-actions">
+                <button type="button" class="testing-btn testing-description-btn"
+                        data-testing-description="krestovsky-12-2014" disabled>
+                  Description
+                </button>
+                <button type="button" class="testing-btn testing-gallery-btn"
+                        data-testing-gallery="krestovsky-12-2014"
+                        data-gallery-images="" disabled>
+                  Gallery
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- LAKHTA FT-01 / FT-05 FULL-SCALE FIRE TESTING -->
+
+          <tr data-testing-id="lakhta-fire-test">
+
+            <td data-label="Aasta">2016</td>
+
+            <td data-label="Objekt">
+              Lahta multifunktsionaalne kompleks
+              <span class="testing-subtitle">Peterburi, Venemaa</span>
+            </td>
+
+            <td data-label="Katse liik">
+              Läbipaistva fassaadi näidiste täismahus tulepüsivuskatsetused
+              FT-01 ja FT-05 koos HI-FOG vesikustutussüsteemiga
+              <span class="testing-subtitle">
+                Katseprogramm kuupäevaga 7. september 2016
+              </span>
+            </td>
+
+            <td data-label="Standardid ja nõuded">
+
+              <strong>Föderaalseadus:</strong>
+              <br>Föderaalseadus nr 123-FZ
+
+              <br><br><strong>СП:</strong>
+              <br>SP 2.13130.2012
+
+              <br><br><strong>GOST:</strong>
+              <br>GOST 12.1.004-91*
+              <br>GOST 12.1.033-81*
+              <br>GOST 30247.0-94
+              <br>GOST 30247.1-94
+              <br>GOST 53308-2009
+              <br>GOST 53309-2009
+              <br>GOST 51017-97
+              <br>GOST 31251
+
+              <br><br><strong>Erilised tehnilised tingimused:</strong>
+              <br>STU for Lahta multifunktsionaalne kompleks
+
+            </td>
+
+
+            <td data-label="Katseorganisatsioonid ja katsekoht">
+
+             <strong>Tellija / süsteemi tootja:</strong>
+             <span class="testing-subtitle">
+               Lindner Fassaden GmbH, Saksamaa; PetroprofilPlus, Russia 
+             </span>
+
+              <br><br>
+
+              <strong>Katseprogrammi koostas:</strong>
+              <span class="testing-subtitle">
+                Loode piirkondlik tuleohutuskeskus (SZRTs PB)
+              </span>
+
+              <br><br>
+
+              <strong>Katseorganisatsioon:</strong>
+              <span class="testing-subtitle">
+                Loode piirkondlik tuleohutuskeskus (SZRTs PB)
+              </span>
+
+              <br><br>
+
+              <strong>Katsekoht:</strong>
+              <span class="testing-subtitle">
+                Smoljatskovo, Leningradi oblast, Venemaa
+              </span>
+
+            </td>
+
+
+            <td data-label="Minu roll">
+              Tehniline tugi;
+              isiklik kohalolek katsetuste ajal
+            </td>
+
+
+            <td data-label="Materjalid">
+
+              <div class="testing-actions">
+
+                <button type="button"
+                        class="testing-btn testing-description-btn"
+                        data-testing-description="lakhta-01"
+                        data-description-pdf="Testing/Lakhta_01/Lakhta_01_ET.pdf"
+                        disabled>
+                  Description
+                </button>
+
+                <button type="button"
+                        class="testing-btn testing-gallery-btn"
+                        data-testing-gallery="lakhta-01"
+                        data-gallery-images="">
+                  Gallery
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+         <!-- LAKHTA FT-01 OPERATIONAL PERFORMANCE TESTING -->
+
+         <tr data-testing-id="lakhta-ft01-ift-2016">
+
+           <td data-label="Aasta">2016</td>
+
+           <td data-label="Objekt">
+             Lahta multifunktsionaalne kompleks
+             <span class="testing-subtitle">
+               Peterburi, Venemaa
+             </span>
+           </td>
+
+           <td data-label="Katse liik">
+
+             Moodulfassaadisüsteemi FT-01 toimivusnäitajate katsetamine
+
+             <span class="testing-subtitle">
+               Fassaadi täismõõdus katsekeha: 4506 × 8400 mm,
+               koosneb kuuest moodulist, igaüks mõõtmetega 1502 × 4200 mm.
+             </span>
+
+             <br><br>
+
+        <!-- <strong>Testing programme:</strong>
+             <br>4–5 August 2016
+
+             <br><br>
+
+             <strong>Test sequence:</strong>
+             <ul>
+               <li>Air permeability under positive and negative pressure</li>
+               <li>Static watertightness under pressure</li>
+               <li>Deflection under positive and negative wind loads</li>
+               <li>Repeated air permeability and watertightness tests</li>
+               <li>Safety test under increased wind loads</li>
+               <li>Dismantling and inspection of the specimen</li>
+             </ul>
+
+             <br>
+
+             <strong>Test results:</strong>
+
+             <span class="testing-subtitle">
+               Air permeability: Category A4
+               <br>
+               Static watertightness: Category R7
+               <br>
+               Design wind load: ±1.07 kN/m²
+               <br>
+               Safety wind load: ±1.605 kN/m²
+               <br>
+               No water penetration detected up to 600 Pa.
+               <br>
+               Profile deflections remained below L/200 and 15 mm.
+               <br>
+               No breakage or visible changes after the safety test.
+             </span> -->
+
+           </td>
+
+
+           <td data-label="Standardid ja nõuded">
+
+             <strong>Tootestandard:</strong>
+             <br>EN 13830:2003
+
+             <br><br>
+
+             <strong>Katsetusstandardid:</strong>
+             <br>EN 12153:2000 — õhuläbilaskvus
+             <br>EN 12155:2000 — veepidavus
+             <br>EN 12179:2000 — tuulekoormuse taluvus
+
+             <br><br>
+
+             <strong>Klassifikatsioonistandardid:</strong>
+             <br>EN 12152:2002 — õhuläbilaskvus
+             <br>EN 12154:1999 — veepidavus
+             <br>EN 13116:2001 — tuulekoormuse taluvus
+
+             <br><br>
+
+             <strong>Viitestandard:</strong>
+             <br>EN 1991-1-4 — tuulekoormused
+
+           </td>
+
+
+           <td data-label="Katseorganisatsioonid ja katsekoht">
+
+             <strong>Tellija / süsteemi tootja:</strong>
+             <span class="testing-subtitle">
+               Lindner Fassaden GmbH, Saksamaa
+             </span>
+
+             <br><br>
+
+             <strong>Katseprogrammi koostas:</strong>
+             <span class="testing-subtitle">
+               Venemaa Arhitektuuri- ja Ehitusteaduste Akadeemia Ehitusfüüsika Teadusuuringute Instituut (NIISF RAASN)
+             </span>
+
+             <br><br>
+
+             <strong>Katse labor:</strong>
+             <span class="testing-subtitle">
+               ift Rosenheim, Saksamaa
+             </span>
+
+             <br><br>
+
+             <strong>Katsekoht:</strong>
+             <span class="testing-subtitle">
+               ift fassaadikatsete stend (Dobler Metallbau GmbH tehas Deggendorf), Großwalding 3, 94469 Deggendorf, Saksamaa
+               <br>
+               Seadmed: Epst 26210
+             </span>
+
+             <br><br>
+
+        <!-- <strong>Test engineer:</strong>
+             <span class="testing-subtitle">
+               Herbert Niedermeier, ift Rosenheim
+             </span> -->
+
+           </td>
+
+
+           <td data-label="Minu roll">
+             Tehniline tugi;
+             isiklik kohalolek katsetuste ajal
+           </td>
+
+
+           <td data-label="Materjalid">
+
+             <div class="testing-actions">
+
+               <button type="button"
+                       class="testing-btn testing-description-btn"
+                       data-testing-description="lakhta-02"
+                       data-description-pdf="Testing/Lakhta_02/Lakhta_02_ET.pdf"
+                       disabled>
+                 Description
+               </button>
+
+                <button type="button"
+                        class="testing-btn testing-gallery-btn"
+                        data-testing-gallery="lakhta-02"
+                        data-gallery-images="Testing/Lakhta_02/Lakhta_02_001.webp;Testing/Lakhta_02/Lakhta_02_002.webp">
+                  Gallery
+                </button>
+
+             </div>
+
+           </td>
+
+         </tr>
+
+          <!-- LAKHTA FT-01 OPERATIONAL PERFORMANCE TESTING -->
+
+          <tr data-testing-id="lakhta-ft01-gib-2017">
+
+            <td data-label="Aasta">2017</td>
+
+            <td data-label="Objekt">
+              Lahta multifunktsionaalne kompleks
+              <span class="testing-subtitle">Peterburi, Venemaa</span>
+            </td>
+
+            <td data-label="Katse liik">
+              Moodulfassaadisüsteemi FT-01 toimivusnäitajate katsetamine with opening elements
+            </td>
+
+            <td data-label="Standardid ja nõuded">
+
+              <strong>DIN EN:</strong>
+              <br>DIN EN 12153:2000
+              <br>DIN EN 12155:2000
+              <br>DIN EN 12179:2000
+              <br>DIN EN 13116
+              <br>DIN EN 13830
+
+              <br><br><strong>GOST:</strong>
+              <br>GOST 26602.2-99
+              <br>GOST 26602.5-01
+              <br>GOST 33079-2014
+              <br>GOST 33792-2016
+              <br>GOST 33793-2016
+
+              <br><br><strong>СП:</strong>
+              <br>SP 20.13330.2011
+              <br>SP 128.13330.2012
+
+            </td>
+
+
+            <td data-label="Katseorganisatsioonid ja katsekoht">
+
+             <strong>Tellija / süsteemi tootja:</strong>
+             <span class="testing-subtitle">
+               Lindner Fassaden GmbH, Saksamaa
+             </span>
+
+             <br><br>
+
+              <strong>Katseprogrammi koostas:</strong>
+              <span class="testing-subtitle">GiB mbH, Saksamaa</span>
+
+              <br><br>
+
+             <strong>Katse labor:</strong>
+             <span class="testing-subtitle">
+               ift Rosenheim, Saksamaa
+             </span>
+
+             <br><br>
+
+              <strong>Katsekoht:</strong>
+              <span class="testing-subtitle">GiB mbH, Arnstorf, Saksamaa</span>
+
+            </td>
+
+
+            <td data-label="Minu roll">
+              Tehniline tugi;
+              isiklik kohalolek katsetuste ajal
+            </td>
+
+            <td data-label="Materjalid">
+
+              <div class="testing-actions">
+
+                <button type="button"
+                        class="testing-btn testing-description-btn"
+                        data-testing-description="lakhta-03"
+                        data-description-pdf="Testing/Lakhta_03/Lakhta_03_ET.pdf"
+                        disabled>
+                  Description
+                </button>
+
+                <button type="button"
+                        class="testing-btn testing-gallery-btn"
+                        data-testing-gallery="lakhta-03"
+                        data-gallery-images="">
+                  Gallery
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+          <!-- 2020 / Elamukompleks Pritiazhenie, Bolšoi Sampsonijevski prospekt 66, Peterburi, Venemaa — placeholder -->
+          <tr data-testing-id="prityazhenie-2020">
+            <td data-label="Aasta">2020</td>
+            <td data-label="Objekt">Elamukompleks Pritiazhenie, Bolšoi Sampsonijevski prospekt 66, Peterburi, Venemaa</td>
+            <td data-label="Katse liik">Liftihallide tulekindlate uste tulepüsivuskatsetused klassiga EIWS 30/60. Tulekindlate konstruktsioonide tulekatsed. Profiilisüsteem: ALUTECH ALT FR76.</td>
+            <td data-label="Standardid ja nõuded">—</td>
+            <td data-label="Katseorganisatsioonid ja katsekoht">Loode piirkondlik tuleohutuskeskus (SZRTs PB), 1. Vostochnõi proezd 10, hoone 1, Fjodorovskoje, Tosno rajoon, Leningradi oblast, 187021, Venemaa</td>
+            <td data-label="Minu roll">—</td>
+            <td data-label="Materjalid">
+              <div class="testing-actions">
+                <button type="button" class="testing-btn testing-description-btn"
+                        data-testing-description="prityazhenie-2020" disabled>
+                  Description
+                </button>
+                <button type="button" class="testing-btn testing-gallery-btn"
+                        data-testing-gallery="prityazhenie-2020"
+                        data-gallery-images="" disabled>
+                  Gallery
+                </button>
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+
 <!-- EXHIBITIONS -->
 <section id="exhibitions">
 
@@ -2567,6 +3107,7 @@ window.Hyphenopoly = {
 <script src="js/lisp-demo-carousel.js" defer></script>
 <script src="js/contacts-sticker.js" defer></script>
 <script src="js/exhibitions.js" defer></script>
+<script src="js/testing.js" defer></script>
 
 
     <div id="companyWarningModal" class="company-warning-modal">
