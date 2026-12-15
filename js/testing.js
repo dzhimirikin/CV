@@ -1,239 +1,169 @@
 /* ============================================================
-   TESTING — YEAR FILTER + SHOW ROWS / CARDS
-   + DOCUMENT AND GALLERY AVAILABILITY CHECK
+   TESTING MODULE
+   - Year filter
+   - Show / hide rows
+   - PDF and WEBP availability checks
+   - Description button opens its PDF
+
+   File paths are maintained in HTML data attributes.
 ============================================================ */
 
 document.addEventListener("DOMContentLoaded", () => {
-
   const section = document.getElementById("testing");
   if (!section) return;
 
+  const table = section.querySelector(".testing-table");
   const filter = section.querySelector("#testingYearFilter");
   const toggle = section.querySelector("#showTestingToggle");
-
+  const count = section.querySelector("#testing-count");
   const resetButton = section.querySelector(
     '.combo-reset[data-target="testingYearFilter"]'
   );
 
-  const rows = [
-    ...section.querySelectorAll(".testing-table tbody tr")
-  ];
+  if (!table || !filter || !toggle) return;
 
-  const count = section.querySelector("#testing-count");
+  const rows = [...table.querySelectorAll("tbody tr[data-testing-id]")];
+  if (!rows.length) return;
 
-  if (!filter || !toggle || !rows.length) return;
+  /* ----------------------------------------------------------
+     FILE AVAILABILITY
+  ---------------------------------------------------------- */
 
+  async function fileExists(path, expectedType) {
+    if (!path) return false;
 
-  /* ============================================================
-     MATERIAL FILES
-  ============================================================ */
+    try {
+      const url = new URL(path, document.baseURI);
+      const response = await fetch(url.href, {
+        method: "GET",
+        cache: "no-store"
+      });
 
-  const testingMaterials = {
-    "lakhta-ft01": {
-      pdf: "Testing/Lakhta_FT01/Lakhta_FT01_RUS.pdf",
+      if (!response.ok) return false;
 
-      gallery: [
-        "Testing/Lakhta_FT01/Lakhta_FT01_001.webp",
-        "Testing/Lakhta_FT01/Lakhta_FT01_002.webp",
-        "Testing/Lakhta_FT01/Lakhta_FT01_003.webp",
-        "Testing/Lakhta_FT01/Lakhta_FT01_004.webp"
-      ]
-    }
-  };
+      const contentType = (response.headers.get("content-type") || "")
+        .toLowerCase();
 
+      // Some static hosts may return a generic binary MIME type.
+      // A successful response is still required; extension is also checked.
+      const extension = url.pathname.split(".").pop().toLowerCase();
+      const extensionMatches = expectedType === "pdf"
+        ? extension === "pdf"
+        : extension === "webp";
 
+      if (!extensionMatches) return false;
 
-
-
-async function fileExists(path) {
-  try {
-    const url = new URL(path, document.baseURI);
-
-    const response = await fetch(url, {
-      method: "GET",
-      cache: "no-store"
-    });
-
-    const contentType = (
-      response.headers.get("content-type") || ""
-    ).toLowerCase();
-
-    const extension = path.split(".").pop().toLowerCase();
-
-    let available = false;
-
-    if (response.ok) {
-      if (extension === "pdf") {
-        available = contentType.includes("application/pdf");
+      if (expectedType === "pdf") {
+        return !contentType || contentType.includes("pdf") ||
+          contentType.includes("octet-stream");
       }
 
-      if (extension === "webp") {
-        available = contentType.includes("image/webp");
+      if (expectedType === "webp") {
+        return !contentType || contentType.includes("image/webp") ||
+          contentType.includes("octet-stream");
       }
-    }
 
-    console.log("[TESTING FILE CHECK]", {
-      path,
-      status: response.status,
-      contentType,
-      redirected: response.redirected,
-      finalUrl: response.url,
-      available
-    });
-
-    return available;
-
-    } catch {
+      return false;
+    } catch (error) {
+      console.warn("[TESTING] File check failed:", path, error);
       return false;
     }
   }
 
-
   function setButtonAvailability(button, available) {
-
     if (!button) return;
 
     button.disabled = !available;
     button.classList.toggle("is-unavailable", !available);
-
-    button.setAttribute(
-      "aria-disabled",
-      String(!available)
-    );
-
+    button.setAttribute("aria-disabled", String(!available));
   }
 
+  async function checkRowMaterials(row) {
+    const descriptionButton = row.querySelector(".testing-description-btn");
+    const galleryButton = row.querySelector(".testing-gallery-btn");
 
-  async function checkTestingMaterials() {
+    const pdfPath = descriptionButton?.dataset.descriptionPdf?.trim() || "";
+    const imagePaths = (galleryButton?.dataset.galleryImages || "")
+      .split(";")
+      .map(path => path.trim())
+      .filter(Boolean);
 
-    for (const row of rows) {
+    // Keep controls disabled until their corresponding files are checked.
+    setButtonAvailability(descriptionButton, false);
+    setButtonAvailability(galleryButton, false);
 
-      const id = row.dataset.testingId;
-      const materials = testingMaterials[id];
+    const [pdfAvailable, ...galleryResults] = await Promise.all([
+      fileExists(pdfPath, "pdf"),
+      ...imagePaths.map(path => fileExists(path, "webp"))
+    ]);
 
-      if (!materials) continue;
+    setButtonAvailability(descriptionButton, pdfAvailable);
 
-      const descriptionButton = row.querySelector(
-        ".testing-description-btn"
-      );
-
-      const galleryButton = row.querySelector(
-        ".testing-gallery-btn"
-      );
-
-
-      // Disable buttons until the checks are complete.
-
-      setButtonAvailability(descriptionButton, false);
-      setButtonAvailability(galleryButton, false);
-
-
-      // Check PDF.
-
-      const pdfAvailable = await fileExists(materials.pdf);
-
-      setButtonAvailability(
-        descriptionButton,
-        pdfAvailable
-      );
-
-
-      // Gallery is enabled only when all photographs exist.
-
-      const galleryResults = await Promise.all(
-        materials.gallery.map(fileExists)
-      );
-
-      const galleryAvailable = galleryResults.every(Boolean);
-
-      setButtonAvailability(
-        galleryButton,
-        galleryAvailable
-      );
-
-    }
-
+    // A gallery is available only if at least one image is listed and
+    // every listed image exists.
+    const galleryAvailable = imagePaths.length > 0 && galleryResults.every(Boolean);
+    setButtonAvailability(galleryButton, galleryAvailable);
   }
 
+  rows.forEach(row => {
+    checkRowMaterials(row);
+  });
 
-  // Run availability checks.
+  // Description means opening the PDF; there is no separate PDF button.
+  section.addEventListener("click", event => {
+    const button = event.target.closest(".testing-description-btn");
+    if (!button || !section.contains(button) || button.disabled) return;
 
-  checkTestingMaterials();
+    const path = button.dataset.descriptionPdf?.trim();
+    if (!path) return;
 
+    window.open(new URL(path, document.baseURI).href, "_blank", "noopener");
+  });
 
-  /* ============================================================
+  /* ----------------------------------------------------------
      YEAR FILTER
-  ============================================================ */
+  ---------------------------------------------------------- */
 
   let showRowsBeforeFilter = toggle.checked;
   let yearFilterWasActive = filter.value !== "all";
 
-
-  // Build year options from the first table column.
-
   const years = [...new Set(
-    rows
-      .map(row => row.querySelector("td:first-child")?.textContent.trim())
+    rows.map(row => row.querySelector("td:first-child")?.textContent.trim())
       .filter(year => /^\d{4}$/.test(year))
   )].sort((a, b) => Number(b) - Number(a));
 
-
   years.forEach(year => {
-
-    if ([...filter.options].some(option => option.value === year)) {
-      return;
-    }
+    if ([...filter.options].some(option => option.value === year)) return;
 
     const option = document.createElement("option");
     option.value = year;
     option.textContent = year;
-
     filter.appendChild(option);
-
   });
 
-
   function updateCheckboxState(hasActiveFilter) {
-
     toggle.indeterminate = hasActiveFilter;
     toggle.disabled = hasActiveFilter;
-
   }
 
-
   function applyFilter() {
-
     const hasActiveFilter = filter.value !== "all";
 
     rows.forEach(row => {
-
-      const rowYear = row
-        .querySelector("td:first-child")
-        ?.textContent.trim();
-
+      const rowYear = row.querySelector("td:first-child")?.textContent.trim();
       const shouldShow = hasActiveFilter
         ? rowYear === filter.value
         : toggle.checked;
-
       row.hidden = !shouldShow;
-
     });
 
     const visible = rows.filter(row => !row.hidden).length;
-
-    if (count) {
-      count.textContent = `${visible}/${rows.length}`;
-    }
+    if (count) count.textContent = `${visible}/${rows.length}`;
 
     updateCheckboxState(hasActiveFilter);
-
   }
 
-
-  // Year filter.
-
   filter.addEventListener("change", () => {
-
     const hasActiveFilter = filter.value !== "all";
 
     if (!yearFilterWasActive && hasActiveFilter) {
@@ -245,47 +175,25 @@ async function fileExists(path) {
     }
 
     yearFilterWasActive = hasActiveFilter;
-
     applyFilter();
-
   });
-
-
-  // Reset year filter.
 
   resetButton?.addEventListener("click", () => {
-
     filter.value = "all";
-
-    filter.dispatchEvent(
-      new Event("change", { bubbles: true })
-    );
-
+    filter.dispatchEvent(new Event("change", { bubbles: true }));
   });
-
-
-  // Show / hide rows.
 
   toggle.addEventListener("change", () => {
-
     if (filter.value !== "all") return;
-
     showRowsBeforeFilter = toggle.checked;
-
     applyFilter();
-
   });
 
-
-  // Initial state: all years, checkbox off, rows hidden.
-
+  // Initial state: all years selected, rows hidden.
   toggle.checked = false;
   toggle.indeterminate = false;
   toggle.disabled = false;
-
-  showRowsBeforeFilter = toggle.checked;
+  showRowsBeforeFilter = false;
   yearFilterWasActive = filter.value !== "all";
-
   applyFilter();
-
 });

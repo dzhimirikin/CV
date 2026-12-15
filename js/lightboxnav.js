@@ -96,6 +96,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* ============================================================
+       TESTING — GALLERY
+       Image paths are read from the button's data-gallery-images.
+       The Testing module controls availability; this handler opens
+       the existing lightbox with the supplied image list.
+    ============================================================ */
+
+    document.addEventListener("click", event => {
+        const button = event.target.closest(
+            "#testing .testing-gallery-btn"
+        );
+
+        if (!button || button.disabled) return;
+
+        const imagePaths = (button.dataset.galleryImages || "")
+            .split(";")
+            .map(path => path.trim())
+            .filter(Boolean);
+
+        if (!imagePaths.length) return;
+
+        galleryLinks = imagePaths.map(path => ({ href: path }));
+        currentIndex = 0;
+
+        const old = document.querySelector(".lightbox-overlay");
+        if (old) old.remove();
+
+        openLightbox(galleryLinks[currentIndex].href);
+    });
+
+
+    /* ============================================================
        ОТКРЫТИЕ ФОТО
     ============================================================ */
 
