@@ -26,6 +26,154 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!rows.length) return;
 
   /* ----------------------------------------------------------
+     VIDEO AND GOOGLE MAP — DATA IS STORED ON EACH HTML ROW
+     data-testing-videos='[{"title":"...","url":"..."}]'
+     data-testing-lat="..." data-testing-lng="..."
+  ---------------------------------------------------------- */
+
+  // Add only the small amount of styling needed for the per-row video menu.
+  if (!document.getElementById("testing-video-menu-styles")) {
+    const style = document.createElement("style");
+    style.id = "testing-video-menu-styles";
+    style.textContent = `
+      .testing-video-dropdown { position: relative; display: inline-block; }
+      .testing-video-menu {
+        display: none; position: absolute; z-index: 1000; left: 0; top: 100%;
+        min-width: 190px; max-width: 280px; padding: 5px;
+        background: var(--card-bg, #fff); border: 1px solid #bbb;
+        border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,.18);
+      }
+      .testing-video-dropdown.open .testing-video-menu { display: block; }
+      .testing-video-menu-item {
+        display: block; width: 100%; padding: 8px 10px; border: 0;
+        background: transparent; color: inherit; text-align: left;
+        cursor: pointer; white-space: normal;
+      }
+      .testing-video-menu-item:hover { background: rgba(0,0,0,.08); }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function openTestingVideo(url) {
+    const absoluteUrl = new URL(url, document.baseURI).href;
+    if (typeof window.openVideoModal === "function") {
+      window.openVideoModal(absoluteUrl);
+    } else {
+      // Fallback if the shared video modal script is unavailable.
+      window.open(absoluteUrl, "_blank", "noopener");
+    }
+  }
+
+  function readRowVideos(row) {
+    const raw = row.dataset.testingVideos?.trim();
+    if (!raw) return [];
+
+    try {
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed
+        .filter(video => video && typeof video.title === "string" &&
+          typeof video.url === "string" && video.url.trim())
+        .slice(0, 4)
+        .map(video => ({ title: video.title.trim() || "Video", url: video.url.trim() }));
+    } catch (error) {
+      console.warn("[TESTING] Invalid data-testing-videos:", row.dataset.testingId, error);
+      return [];
+    }
+  }
+
+  function validCoordinate(value, min, max) {
+    if (value === undefined || value === null || value.trim() === "") return false;
+    const number = Number(value);
+    return Number.isFinite(number) && number >= min && number <= max;
+  }
+
+  rows.forEach(row => {
+    const actions = row.querySelector(".testing-actions");
+    if (!actions) return;
+
+    // VIDEO
+    const videos = readRowVideos(row);
+    const videoDropdown = document.createElement("div");
+    videoDropdown.className = "testing-video-dropdown";
+
+    const videoButton = document.createElement("button");
+    videoButton.type = "button";
+    videoButton.className = "testing-btn testing-video-btn";
+    videoButton.textContent = "Video";
+    videoButton.disabled = videos.length === 0;
+    videoButton.classList.toggle("is-unavailable", videos.length === 0);
+    videoButton.setAttribute("aria-disabled", String(videos.length === 0));
+    videoDropdown.appendChild(videoButton);
+
+    const videoMenu = document.createElement("div");
+    videoMenu.className = "testing-video-menu";
+    videoMenu.setAttribute("role", "menu");
+
+    videos.forEach(video => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "testing-video-menu-item";
+      item.textContent = video.title;
+      item.setAttribute("role", "menuitem");
+      item.addEventListener("click", () => {
+        videoDropdown.classList.remove("open");
+        openTestingVideo(video.url);
+      });
+      videoMenu.appendChild(item);
+    });
+
+    videoDropdown.appendChild(videoMenu);
+    actions.appendChild(videoDropdown);
+
+    videoButton.addEventListener("click", event => {
+      event.stopPropagation();
+      if (!videos.length) return;
+      if (videos.length === 1) {
+        openTestingVideo(videos[0].url);
+        return;
+      }
+      // Close other TESTING video menus before opening this one.
+      section.querySelectorAll(".testing-video-dropdown.open").forEach(menu => {
+        if (menu !== videoDropdown) menu.classList.remove("open");
+      });
+      videoDropdown.classList.toggle("open");
+    });
+
+    // GOOGLE MAP — both coordinates are required; neither is inherited.
+    const lat = row.dataset.testingLat?.trim() || "";
+    const lng = row.dataset.testingLng?.trim() || "";
+    const mapButton = document.createElement("button");
+    mapButton.type = "button";
+    mapButton.className = "testing-btn testing-map-btn";
+    mapButton.textContent = "Google Map";
+
+    const hasCoordinates = validCoordinate(lat, -90, 90) &&
+      validCoordinate(lng, -180, 180);
+    mapButton.disabled = !hasCoordinates;
+    mapButton.classList.toggle("is-unavailable", !hasCoordinates);
+    mapButton.setAttribute("aria-disabled", String(!hasCoordinates));
+
+    if (hasCoordinates) {
+      mapButton.addEventListener("click", () => {
+        const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lat)},${encodeURIComponent(lng)}&zoom=17`;
+        window.open(url, "_blank", "noopener");
+      });
+    }
+
+    actions.appendChild(mapButton);
+  });
+
+  // Close video menus when clicking elsewhere.
+  document.addEventListener("click", event => {
+    if (!event.target.closest(".testing-video-dropdown")) {
+      section.querySelectorAll(".testing-video-dropdown.open").forEach(menu => {
+        menu.classList.remove("open");
+      });
+    }
+  });
+
+  /* ----------------------------------------------------------
      FILE AVAILABILITY
   ---------------------------------------------------------- */
 
