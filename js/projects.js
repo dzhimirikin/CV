@@ -325,14 +325,14 @@ projectCards.forEach(card => {
         "002_KR": [
             {
                 title: "Ingmar Arch video",
-                url: "https://drive.google.com/file/d/1tIqpg_TVqx3Yu2GuTW2yF_Y51ohHp_mb/view?usp=drive_link"
+                url: "https://drive.google.com/file/d/1tIqpg_TVqx3Yu2GuTW2yF_Y51ohHp_mb/view?usp=sharing"
             }
         ],
 
         "003_BY": [
             {
                 title: "Ingmar Arch video",
-                url: "https://drive.google.com/file/d/1GvoF-6E10CFrEojiPkfNwNTajDZVA-FV/view?usp=drive_link"
+                url: "https://drive.google.com/file/d/1GvoF-6E10CFrEojiPkfNwNTajDZVA-FV/view?usp=sharing"
             }
         ],
 
