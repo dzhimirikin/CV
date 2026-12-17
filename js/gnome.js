@@ -178,12 +178,18 @@ const returnHome = async (distance, duration) => {
 
       playFrames(walkingFrames, 125);
 
-      const distance = Math.min(
-        190,
-        Math.max(100, hero.clientWidth * 0.13)
+      // Полная ширина маршрута вдоль нижней границы HERO
+      const overlayRect = overlay.getBoundingClientRect();
+      const actorRect = actor.getBoundingClientRect();
+
+      const leftMargin = 12;
+
+      const distance = Math.max(
+        0,
+        actorRect.left - (overlayRect.left + leftMargin)
       );
 
-      await move(distance, random(3500, 4700));
+      await move(distance, random(21000, 28200));
 
       if (stopped) return;
 
@@ -197,7 +203,7 @@ const returnHome = async (distance, duration) => {
       actor.classList.add('is-walking');
       playFrames(walkingFrames, 125);
 
-      await returnHome(distance, random(3300, 4400));
+      await returnHome(distance, random(19800, 26400));
 
       if (stopped) return;
 
