@@ -208,39 +208,45 @@
       playFrames(sittingFrames, 260);
     };
 
-    // Load all frames before starting
-    const preload = async frames => {
-      await Promise.all(frames.map(src => new Promise(resolve => {
-        const image = new Image();
-        image.onload = resolve;
-        image.onerror = resolve;
-        image.src = src;
-      })));
-    };
 
-    const start = async () => {
-      await preload([...sittingFrames, ...walkingFrames]);
+// Show the first frame immediately.
+// Preload all remaining frames in the background.
 
-      if (stopped) return;
+const preload = frames => {
+  frames.forEach(src => {
+    const image = new Image();
+    image.src = src;
+  });
+};
 
-      playFrames(sittingFrames, 260);
+const start = async () => {
+  // Show the sitting gnome immediately.
+  showFrame(sittingFrames, 0);
 
-      if (reduceMotion || smallScreen) {
-        showFrame(sittingFrames, 0);
-        stopFrames();
-        return;
-      }
+  // Start loading the remaining frames without blocking display.
+  preload([...sittingFrames, ...walkingFrames]);
 
-      while (!stopped) {
-        await waitWhileVisible(random(22000, 42000));
+  if (reduceMotion || smallScreen) {
+    return;
+  }
 
-        if (stopped) break;
+  // Wait briefly before starting the idle animation.
+  await sleep(500);
 
-        if (!document.hidden && isVisible()) {
-          await walkCycle();
-        }
-      }
-    };
+  if (stopped) return;
+
+  playFrames(sittingFrames, 260);
+
+  while (!stopped) {
+    await waitWhileVisible(random(22000, 42000));
+
+    if (stopped) break;
+
+    if (!document.hidden && isVisible()) {
+      await walkCycle();
+    }
+  }
+};
 
     const stop = () => {
       stopped = true;
