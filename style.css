@@ -7376,3 +7376,79 @@ a.hero-cv:focus {
 .project-map-marker .project-map-pin-3d .pin-side-3 {
     transform: translateZ(1.5px);
 }
+
+
+
+
+/* ============================================================
+   GNOME ON HERO
+============================================================ */
+
+.hero-gnome {
+  position: absolute;
+  z-index: 8;
+  right: clamp(18px, 4.5vw, 82px);
+  bottom: clamp(8px, 1.8vh, 22px);
+  width: clamp(110px, 10.5vw, 158px);
+  pointer-events: none;
+  user-select: none;
+  transform: translateX(0);
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.hero-gnome img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center bottom;
+  -webkit-user-drag: none;
+}
+
+.hero-gnome.is-changing {
+  transition: transform 500ms ease;
+  transform: translateY(-8px) scale(.98);
+}
+
+.hero-gnome.is-walking img {
+  animation: gnome-walk-bob 180ms ease-in-out infinite alternate;
+}
+
+.hero-gnome.is-sitting img {
+  animation: gnome-sit-idle 2.8s ease-in-out infinite;
+}
+
+@keyframes gnome-walk-bob {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-3px); }
+}
+
+@keyframes gnome-sit-idle {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2px); }
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .hero-gnome {
+    width: 112px;
+    right: 14px;
+    bottom: 8px;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero-gnome {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-gnome,
+  .hero-gnome * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
