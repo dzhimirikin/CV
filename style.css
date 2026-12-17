@@ -6830,6 +6830,72 @@ small,
 }
 
 
+/* ---------- TESTING — VIDEO DROPDOWN ---------- */
+
+#testing .testing-video-dropdown {
+  position: relative;
+  width: 100%;
+}
+
+#testing .video-arrow {
+  margin-left: 8px;
+  font-size: 10px;
+  transition: transform 0.22s ease;
+}
+
+#testing .testing-video-dropdown.open .video-arrow {
+  transform: rotate(180deg);
+}
+
+#testing .testing-video-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  min-width: 180px;
+  background: rgba(31,41,51,0.96);
+  backdrop-filter: blur(10px);
+  border-radius: 6px;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.22s ease,
+              transform 0.22s ease,
+              visibility 0.22s ease;
+  z-index: 5000;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+}
+
+#testing .testing-video-dropdown.open .testing-video-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#testing .testing-video-menu-item {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: transparent;
+  color: #fff;
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+#testing .testing-video-menu-item:last-child {
+  border-bottom: none;
+}
+
+#testing .testing-video-menu-item:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+
 
 
 
