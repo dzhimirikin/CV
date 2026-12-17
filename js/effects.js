@@ -64,15 +64,7 @@
   ============================================================ */
 
   function getZone(){
-    const zonesEls = document.querySelectorAll("[data-effects]");
-    if(!zonesEls.length){
-      return null;
-    }
-
-    const el = zonesEls[Math.floor(Math.random() * zonesEls.length)];
-    const rect = el.getBoundingClientRect();
-
-    return rect;
+    return document.querySelector(".hero");
   }
 
   /* ============================================================
@@ -130,18 +122,17 @@
 
       const size = minSize + Math.random()*sizeVar;
 
-      img.style.position = "fixed";
+      img.style.position = "absolute";
 
       const zone = getZone();
-      if(!zone){
-        img.remove();
-        return;
-      }
+      if(!zone) return;
 
-      img.style.top = zone.top + "px";
-      img.style.left = (zone.left + Math.random() * zone.width) + "px";
+      const rect = zone.getBoundingClientRect();
 
-      img._zone = zone;
+      img.style.top = "0px";
+      img.style.left = (Math.random() * rect.width) + "px";
+
+      img._zone = rect;
 
       img.style.width = size + "px";
       img.style.height = "auto";
@@ -156,7 +147,7 @@
       img.style.border = "none";
       img.style.boxShadow = "none";
 
-      document.body.appendChild(img);
+      zone.appendChild(img);
       animate(img);
 
       return;
@@ -165,18 +156,17 @@
     /* ===== остальные сезоны ===== */
 
     const el = document.createElement("div");
-    el.style.position = "fixed";
+    el.style.position = "absolute";
 
     const zone = getZone();
-    if(!zone){
-      el.remove();
-      return;
-    }
+    if(!zone) return;
 
-    el.style.top = zone.top + "px";
-    el.style.left = (zone.left + Math.random() * zone.width) + "px";
+    const rect = zone.getBoundingClientRect();
 
-    el._zone = zone;
+    el.style.top = "0px";
+    el.style.left = (Math.random() * rect.width) + "px";
+
+    el._zone = rect;
 
     el.style.pointerEvents = "none";
     el.style.userSelect = "none";
@@ -235,7 +225,7 @@
       el.style.textShadow = "0 0 3px rgba(255,255,255,0.4)";
     }
 
-    document.body.appendChild(el);
+    zone.appendChild(el);
     animate(el);
   }
 
