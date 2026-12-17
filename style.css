@@ -7439,7 +7439,10 @@ a.hero-cv:focus {
 
 @media (max-width: 700px) {
   .hero-gnome {
-    display: none;
+    display: block;
+    width: 100px;
+    right: 75px;
+    bottom: 155px;
   }
 }
 
