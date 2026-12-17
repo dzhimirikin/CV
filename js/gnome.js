@@ -98,65 +98,72 @@
       }
     };
 
-    const move = async (distance, duration) => {
-      if (typeof actor.animate !== 'function') {
-        actor.style.transform = `translateX(${-distance}px)`;
-        await sleep(duration);
-        return;
-      }
 
-      activeAnimation = actor.animate(
-        [
-          { transform: 'translateX(0)' },
-          { transform: `translateX(${-distance}px)` }
-        ],
-        {
-          duration,
-          easing: 'ease-in-out',
-          fill: 'forwards'
-        }
-      );
+const move = async (distance, duration) => {
+  actor.style.transform = 'scaleX(-1)';
 
-      try {
-        await activeAnimation.finished;
-      } catch (_) {}
+  if (typeof actor.animate !== 'function') {
+    actor.style.transform = `translateX(${-distance}px) scaleX(-1)`;
+    await sleep(duration);
+    return;
+  }
 
-      if (stopped) return;
+  activeAnimation = actor.animate(
+    [
+      { transform: 'translateX(0) scaleX(-1)' },
+      { transform: `translateX(${-distance}px) scaleX(-1)` }
+    ],
+    {
+      duration,
+      easing: 'ease-in-out',
+      fill: 'forwards'
+    }
+  );
 
-      actor.style.transform = `translateX(${-distance}px)`;
-      activeAnimation.cancel();
-      activeAnimation = null;
-    };
+  try {
+    await activeAnimation.finished;
+  } catch (_) {}
 
-    const returnHome = async (distance, duration) => {
-      if (typeof actor.animate !== 'function') {
-        actor.style.transform = 'translateX(0)';
-        await sleep(duration);
-        return;
-      }
+  if (stopped) return;
 
-      activeAnimation = actor.animate(
-        [
-          { transform: `translateX(${-distance}px)` },
-          { transform: 'translateX(0)' }
-        ],
-        {
-          duration,
-          easing: 'ease-in-out',
-          fill: 'forwards'
-        }
-      );
+  actor.style.transform = `translateX(${-distance}px) scaleX(-1)`;
+  activeAnimation.cancel();
+  activeAnimation = null;
+};
 
-      try {
-        await activeAnimation.finished;
-      } catch (_) {}
 
-      if (stopped) return;
+const returnHome = async (distance, duration) => {
+  actor.style.transform = `translateX(${-distance}px)`;
 
-      actor.style.transform = 'translateX(0)';
-      activeAnimation.cancel();
-      activeAnimation = null;
-    };
+  if (typeof actor.animate !== 'function') {
+    actor.style.transform = 'translateX(0)';
+    await sleep(duration);
+    return;
+  }
+
+  activeAnimation = actor.animate(
+    [
+      { transform: `translateX(${-distance}px)` },
+      { transform: 'translateX(0)' }
+    ],
+    {
+      duration,
+      easing: 'ease-in-out',
+      fill: 'forwards'
+    }
+  );
+
+  try {
+    await activeAnimation.finished;
+  } catch (_) {}
+
+  if (stopped) return;
+
+  actor.style.transform = 'translateX(0)';
+  activeAnimation.cancel();
+  activeAnimation = null;
+};
+
 
     const walkCycle = async () => {
       if (stopped) return;
