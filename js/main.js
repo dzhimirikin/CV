@@ -208,6 +208,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Если заставка уже завершена или анимация отключена,
+  // разрешаем появление гнома.
+  if (hero && (introAlreadyPlayed || reduceMotion)) {
+    hero.dataset.introComplete = 'true';
+  }
+
   if (hero && heroDesc && heroFlip && !reduceMotion && !introAlreadyPlayed) {
     const TOTAL_REVEAL_TIME = 5400;
     const PHOTO_COLUMNS = 10;
@@ -236,6 +242,10 @@ document.addEventListener('DOMContentLoaded', () => {
           introCompleted = true;
           if (flipFallbackTimer !== null) clearTimeout(flipFallbackTimer);
           heroFlip.removeEventListener('transitionend', onFlipTransitionEnd);
+
+            // Сообщаем другим модулям, что поворот HERO завершён.
+            hero.dataset.introComplete = 'true';
+            window.dispatchEvent(new Event('heroIntroComplete'));
 
           try {
             sessionStorage.setItem(HERO_INTRO_KEY, 'true');

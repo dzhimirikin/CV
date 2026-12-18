@@ -32,6 +32,11 @@
     const overlay = hero.querySelector('.hero-overlay') || hero;
     overlay.appendChild(actor);
 
+    // До завершения заставки гном скрыт.
+    actor.style.opacity = '0';
+    actor.style.visibility = 'hidden';
+    actor.style.transition = 'opacity 700ms ease';
+
     const sittingFrames = Array.from(
       { length: 8 },
       (_, i) =>
@@ -233,17 +238,36 @@ const preload = frames => {
 };
 
 const start = async () => {
-  // Show the sitting gnome immediately.
-  showFrame(sittingFrames, 0);
 
-  // Start loading the remaining frames without blocking display.
+  // Предварительно загружаем все кадры.
   preload([...sittingFrames, ...walkingFrames]);
 
+  // Ждём окончания поворота HERO.
+  if (hero.dataset.introComplete !== 'true') {
+    await new Promise(resolve => {
+      window.addEventListener('heroIntroComplete', resolve, {
+        once: true
+      });
+    });
+  }
+
+  if (stopped) return;
+
+  // Показываем гнома.
+  showFrame(sittingFrames, 0);
+
+  actor.style.visibility = 'visible';
+
+  requestAnimationFrame(() => {
+    actor.style.opacity = '1';
+  });
+
+  // На мобильных и при reduced motion оставляем статичный кадр.
   if (reduceMotion || smallScreen) {
     return;
   }
 
-  // Wait briefly before starting the idle animation.
+  // Небольшая пауза перед анимацией сидения.
   await sleep(500);
 
   if (stopped) return;
