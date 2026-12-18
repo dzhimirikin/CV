@@ -242,12 +242,21 @@ const start = async () => {
   // Предварительно загружаем все кадры.
   preload([...sittingFrames, ...walkingFrames]);
 
-  // Ждём окончания поворота HERO.
+  // Ждём завершения HERO, если вступительная анимация ещё идёт.
   if (hero.dataset.introComplete !== 'true') {
     await new Promise(resolve => {
-      window.addEventListener('heroIntroComplete', resolve, {
+      const onIntroComplete = () => resolve();
+
+      window.addEventListener('heroIntroComplete', onIntroComplete, {
         once: true
       });
+
+      // Повторная проверка исключает ситуацию,
+      // когда HERO завершился между проверкой и подпиской.
+      if (hero.dataset.introComplete === 'true') {
+        window.removeEventListener('heroIntroComplete', onIntroComplete);
+        resolve();
+      }
     });
   }
 

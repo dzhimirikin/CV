@@ -212,6 +212,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // разрешаем появление гнома.
   if (hero && (introAlreadyPlayed || reduceMotion)) {
     hero.dataset.introComplete = 'true';
+
+    // Сообщаем гному, что ждать завершения HERO больше не нужно.
+    window.dispatchEvent(new Event('heroIntroComplete'));
   }
 
   if (hero && heroDesc && heroFlip && !reduceMotion && !introAlreadyPlayed) {
