@@ -7452,4 +7452,174 @@ a.hero-cv:focus {
   }
 }
 
+/* ============================================================
+   CHRISTMAS DECORATION — isolated seasonal overrides
+   Original fixed positions, dimensions and z-index are retained.
+============================================================ */
+
+/* Floating contact buttons become silver baubles. */
+.christmas-mode .christmas-bauble-button {
+  position: fixed;
+  background-color: transparent !important;
+  background-image: url('assets/christmas/Shiny%20Silver%20Christmas%20Bauble.png');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none !important;
+  animation: christmasBaubleFloat 4.8s ease-in-out infinite;
+  transform-origin: 50% 12%;
+  isolation: isolate;
+}
+
+.christmas-mode .christmas-bauble-button:hover {
+  animation: christmasBaubleSwing 1.15s ease-in-out infinite;
+  box-shadow: none !important;
+}
+
+/* Preserve the original button stacking order. */
+.christmas-mode .floating-yandex { z-index: 99997; }
+.christmas-mode .tg-button       { z-index: 99998; }
+.christmas-mode .wa-button       { z-index: 99999; }
+
+/* Existing logos remain on top of the shared ornament image. */
+.christmas-mode .floating-yandex {
+  color: #e31b23;
+  font-size: 29px;
+  font-weight: 800;
+  padding-top: 18px;
+  text-shadow: 0 1px 1px rgba(255,255,255,.55);
+}
+
+.christmas-mode .tg-button .tg-icon,
+.christmas-mode .wa-button .wa-icon {
+  position: relative;
+  top: 9px;
+  z-index: 1;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.18));
+}
+
+/* Tooltips keep their existing position and behaviour. */
+.christmas-mode .yandex-tooltip,
+.christmas-mode .tg-tooltip,
+.christmas-mode .wa-tooltip {
+  z-index: 3;
+}
+
+@keyframes christmasBaubleFloat {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50%      { transform: rotate(1.5deg); }
+}
+
+@keyframes christmasBaubleSwing {
+  0%, 100% { transform: rotate(-7deg) scale(1.035); }
+  50%      { transform: rotate(7deg) scale(1.035); }
+}
+
+/* Branch in the upper-right corner of HERO. */
+.christmas-branch {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: min(34vw, 430px);
+  aspect-ratio: 1.48 / 1;
+  z-index: 4;
+  pointer-events: none;
+  user-select: none;
+}
+
+.christmas-branch-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top right;
+  pointer-events: none;
+}
+
+/* Soft independent glows over the bulbs already present in the PNG. */
+.christmas-branch-lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255,245,170,.95) 0 2px, rgba(255,190,45,.55) 3px, transparent 10px),
+    radial-gradient(circle, rgba(255,245,170,.95) 0 2px, rgba(255,190,45,.55) 3px, transparent 10px),
+    radial-gradient(circle, rgba(255,245,170,.95) 0 2px, rgba(255,190,45,.55) 3px, transparent 10px),
+    radial-gradient(circle, rgba(255,245,170,.95) 0 2px, rgba(255,190,45,.55) 3px, transparent 10px),
+    radial-gradient(circle, rgba(255,245,170,.95) 0 2px, rgba(255,190,45,.55) 3px, transparent 10px);
+  background-size: 18% 18%, 18% 18%, 18% 18%, 18% 18%, 18% 18%;
+  background-position: 14% 38%, 34% 22%, 48% 55%, 72% 33%, 82% 72%;
+  background-repeat: no-repeat;
+  animation: christmasLightsTwinkle 2.8s ease-in-out infinite alternate;
+  opacity: .8;
+}
+
+@keyframes christmasLightsTwinkle {
+  0%   { opacity: .35; filter: brightness(.8); }
+  25%  { opacity: .95; filter: brightness(1.35); }
+  48%  { opacity: .5; filter: brightness(.9); }
+  72%  { opacity: 1; filter: brightness(1.5); }
+  100% { opacity: .45; filter: brightness(.85); }
+}
+
+@media (max-width: 768px) {
+  .christmas-branch {
+    top: 40px;
+    right: 10;
+    width: min(44vw, 230px);
+    opacity: .92;
+  }
+}
+
+  .christmas-mode .christmas-bauble-button {
+    animation-duration: 5.5s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-mode .christmas-bauble-button,
+  .christmas-mode .christmas-bauble-button:hover,
+  .christmas-branch-lights {
+    animation: none !important;
+  }
+}
+
+/* White thread connecting the Christmas branch to the baubles */
+body.christmas-mode::after {
+  content: "";
+  position: fixed;
+  top: 175px;
+  right: 53px;
+  bottom: 86px;
+  width: 1.5px;
+
+background: linear-gradient(
+  to bottom,
+  rgba(190, 195, 200, .75),
+  rgba(145, 150, 155, .55)
+);
+
+box-shadow: 0 0 2px rgba(170, 175, 180, .25);
+  z-index: 99990;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  body.christmas-mode::after {
+    top: 175px;
+    right: 45px;
+    bottom: 74px;
+  }
+}
+
+body.christmas-scrolled::after {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility .25s ease;
+}
+
 
