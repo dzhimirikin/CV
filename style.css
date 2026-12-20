@@ -7464,7 +7464,7 @@ a.hero-cv:focus {
   background-image: url('assets/christmas/Shiny%20Silver%20Christmas%20Bauble.png');
   background-repeat: no-repeat;
   background-position: center center;
-  background-size: 100% 100%;
+  background-size: contain;
   border: 0;
   border-radius: 0;
   box-shadow: none !important;
