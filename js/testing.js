@@ -280,6 +280,38 @@ document.addEventListener("DOMContentLoaded", () => {
     filter.appendChild(option);
   });
 
+  // Update every text variant in the label. Some responsive layouts keep
+  // separate desktop/mobile spans; changing only the first span leaves the
+  // visible mobile "Show cards" text unchanged.
+  const toggleLabel = toggle.closest("label");
+  const toggleLabelTexts = toggleLabel
+    ? [...toggleLabel.querySelectorAll("span")]
+        .filter(span => /\b(show|hide)\b/i.test(span.textContent))
+        .map(span => ({ element: span, template: span.textContent.trim() }))
+    : [];
+  const desktopLayout = window.matchMedia("(min-width: 1025px)");
+
+  function updateCheckboxLabel() {
+    toggleLabelTexts.forEach(({ element, template }) => {
+      let text = toggle.checked
+        ? template.replace(/^\s*show\b/i, "Hide")
+        : template.replace(/^\s*hide\b/i, "Show");
+
+      text = desktopLayout.matches
+        ? text.replace(/\bcards\b/i, "rows")
+        : text.replace(/\brows\b/i, "cards");
+
+      element.textContent = text;
+    });
+  }
+
+  if (desktopLayout.addEventListener) {
+    desktopLayout.addEventListener("change", updateCheckboxLabel);
+  } else {
+    // Compatibility with older mobile browsers.
+    desktopLayout.addListener(updateCheckboxLabel);
+  }
+
   function updateCheckboxState(hasActiveFilter) {
     toggle.indeterminate = hasActiveFilter;
     toggle.disabled = hasActiveFilter;
@@ -300,6 +332,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (count) count.textContent = `${visible}/${rows.length}`;
 
     updateCheckboxState(hasActiveFilter);
+    updateCheckboxLabel();
   }
 
   filter.addEventListener("change", () => {
