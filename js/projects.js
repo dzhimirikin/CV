@@ -1674,6 +1674,10 @@ function updateProjectCardsVisibility() {
         showProjectCardsCheckbox.disabled =
             !mapSelectionActive && hasActiveFilters;
 
+        // Keep map selection interactive, but match the grey filter-locked state.
+        showProjectCardsCheckbox.style.accentColor =
+            mapSelectionActive ? '#c9cdd1' : '';
+
         const checkboxLabel =
             showProjectCardsCheckbox.closest('label');
 
