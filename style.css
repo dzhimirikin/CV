@@ -7759,13 +7759,21 @@ body.travel-map-open {
 .tm-stat-name {
     display: flex;
     flex: 1 1 auto;
+    flex-direction: row;
     align-items: center;
     gap: 9px;
-
     min-width: 0;
-
     font-size: 14px;
     color: #333;
+}
+
+.tm-category-filter {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #1f2933;
+    cursor: pointer;
 }
 
 .tm-stat-color {
@@ -7988,6 +7996,3 @@ body.travel-map-open {
         min-width: 0;
     }
 }
-
-
-
