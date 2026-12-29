@@ -26,6 +26,7 @@
       want: "Want to visit",
       select: "Select a country",
       close: "Close",
+      showAll: "Show all",
       fullscreen: "Full screen",
       exitFullscreen: "Exit full screen",
       note: "Select a country on the globe to see its status.",
@@ -42,6 +43,7 @@
       want: "Хочу посетить",
       select: "Выберите страну",
       close: "Закрыть",
+      showAll: "Показать весь глобус",
       fullscreen: "Полный экран",
       exitFullscreen: "Выйти из полного экрана",
       note: "Выберите страну на глобусе, чтобы увидеть её статус.",
@@ -58,6 +60,7 @@
       want: "Soovin külastada",
       select: "Vali riik",
       close: "Sulge",
+      showAll: "Näita kogu gloobust",
       fullscreen: "Täisekraan",
       exitFullscreen: "Välju täisekraanilt",
       note: "Riigi staatuse nägemiseks vali gloobusel riik.",
@@ -202,6 +205,8 @@
     $("#tm-lived-label").textContent = labels.lived;
     $("#tm-want-label").textContent = labels.want;
     $("#tm-close").setAttribute("aria-label", labels.close);
+    const showAllButton = $("#tm-show-all");
+    if (showAllButton) showAllButton.textContent = labels.showAll;
     updateFullscreenButton();
     $("#tm-country-name").textContent = labels.select;
     $("#tm-country-status").textContent = "";
@@ -296,6 +301,10 @@
                        aria-label="Stop rotation">
                 <span id="tm-stop-rotation-label">Stop rotation</span>
               </label>
+
+              <button id="tm-show-all"
+                      class="cv-link tm-fullscreen-button"
+                      type="button">Show all</button>
 
               <button id="tm-fullscreen"
                       class="cv-link tm-fullscreen-button"
@@ -561,6 +570,13 @@
     }
   }
 
+  function showWholeGlobe() {
+    if (!globe) return;
+
+    // Return to a centered, wide view that shows the complete globe.
+    globe.pointOfView({ lat: 20, lng: 0, altitude: 2.5 }, 900);
+  }
+
   function updateFullscreenButton() {
     const button = $("#tm-fullscreen");
     const windowElement = $(".travel-map-window");
@@ -640,6 +656,11 @@
     });
 
     $("#tm-close").addEventListener("click", closeMap);
+
+    const showAllButton = $("#tm-show-all");
+    if (showAllButton) {
+      showAllButton.addEventListener("click", showWholeGlobe);
+    }
 
     const fullscreenButton = $("#tm-fullscreen");
     if (fullscreenButton) {
