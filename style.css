@@ -7995,4 +7995,8 @@ body.travel-map-open {
     .tm-country-info {
         min-width: 0;
     }
+
+    .tm-category-filter {
+        display: none;
+    }
 }
