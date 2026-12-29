@@ -72,9 +72,20 @@
   let selectedCountryName = null;
   let hoveredCountryName = null;
 
+  const categoryFilters = {
+    visited: true,
+    lived: true,
+    want: true
+  };
+
+  function displayedCountryStatus(name) {
+    const status = countryStatus(name);
+    return status !== "neutral" && categoryFilters[status] ? status : "neutral";
+  }
+
   function countryPolygonAltitude(feature) {
     const name = feature?.properties?.name;
-    const status = countryStatus(name);
+    const status = displayedCountryStatus(name);
 
     if (name && name === selectedCountryName) return 0.035;
     if (name && name === hoveredCountryName) return 0.025;
@@ -245,6 +256,9 @@
               <div class="tm-stats">
                 <div class="tm-stat tm-stat-visited">
                   <span class="tm-stat-name">
+                    <input class="tm-category-filter" id="tm-filter-visited"
+                           type="checkbox" checked
+                           aria-label="Visited filter">
                     <span class="tm-stat-color" aria-hidden="true"></span>
                     <span id="tm-visited-label">Visited</span>
                   </span>
@@ -253,6 +267,9 @@
 
                 <div class="tm-stat tm-stat-lived">
                   <span class="tm-stat-name">
+                    <input class="tm-category-filter" id="tm-filter-lived"
+                           type="checkbox" checked
+                           aria-label="Lived filter">
                     <span class="tm-stat-color" aria-hidden="true"></span>
                     <span id="tm-lived-label">Lived</span>
                   </span>
@@ -261,6 +278,9 @@
 
                 <div class="tm-stat tm-stat-want">
                   <span class="tm-stat-name">
+                    <input class="tm-category-filter" id="tm-filter-want"
+                           type="checkbox" checked
+                           aria-label="Want filter">
                     <span class="tm-stat-color" aria-hidden="true"></span>
                     <span id="tm-want-label">Want to visit</span>
                   </span>
@@ -389,7 +409,7 @@
         // No satellite imagery or terrain texture: country polygons
         // are drawn directly on the plain globe surface.
         .polygonsData(features)
-        .polygonCapColor(feature => COLORS[countryStatus(feature.properties.name)])
+        .polygonCapColor(feature => COLORS[displayedCountryStatus(feature.properties.name)])
         .polygonSideColor(() => "rgba(90,110,130,0.12)")
         .polygonStrokeColor(() => "#65717c")
         .polygonAltitude(countryPolygonAltitude)
@@ -488,6 +508,20 @@
         host.addEventListener("touchend", resetPinch, { passive: true });
         host.addEventListener("touchcancel", resetPinch, { passive: true });
       }
+
+      // Category filters only change map coloring; country statistics remain unchanged.
+      ["visited", "lived", "want"].forEach(category => {
+        const checkbox = $(`#tm-filter-${category}`);
+        if (!checkbox) return;
+
+        checkbox.checked = categoryFilters[category];
+        checkbox.addEventListener("change", () => {
+          categoryFilters[category] = checkbox.checked;
+          globe.polygonCapColor(feature =>
+            COLORS[displayedCountryStatus(feature.properties.name)]
+          );
+        });
+      });
 
       // Checkbox pauses/resumes automatic globe rotation.
       const stopRotationCheckbox = $("#tm-stop-rotation");
