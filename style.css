@@ -6377,6 +6377,13 @@ small,
 }
 
 
+/* TRAVEL MAP — enable click on motorcycle sticker */
+#contacts .contacts-sticker {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+
 /* ============================================================
    TESTING
 ============================================================ */
@@ -7622,5 +7629,365 @@ body.christmas-scrolled::after {
   visibility: hidden;
   transition: opacity .25s ease, visibility .25s ease;
 }
+
+
+
+
+
+/* ============================================================
+   TRAVEL MAP — CSS
+   Layout: Globe + Geography Sidebar
+   Общая рамка и заголовок наследуются от PROJECT MAP
+============================================================ */
+
+/* ---------- MODAL ---------- */
+
+body.travel-map-open {
+    overflow: hidden;
+}
+
+.travel-map-modal:not([hidden]) {
+    display: flex;
+}
+
+.travel-map-window {
+    padding: 0;
+}
+
+/* ---------- HEADER ---------- */
+
+.tm-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+/* ---------- MAIN LAYOUT ---------- */
+
+.tm-main-layout {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* ---------- GLOBE ---------- */
+
+.tm-globe-wrap {
+    position: relative;
+    order: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 300px;
+    overflow: hidden;
+    background: #080d14;
+}
+
+#tm-globe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#tm-globe canvas {
+    display: block;
+}
+
+/* ---------- GEOGRAPHY SIDEBAR ---------- */
+
+.tm-sidebar {
+    order: 2;
+    display: flex;
+    flex: 0 0 300px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+
+    width: 300px;
+    min-width: 300px;
+    min-height: 0;
+
+    padding: 18px;
+    overflow-y: auto;
+
+    background: #f7f8fa;
+    border-left: 1px solid #d9dde1;
+}
+
+.tm-geography {
+    width: 100%;
+    min-width: 0;
+}
+
+.tm-sidebar h3 {
+    margin: 0 0 14px;
+    padding-bottom: 9px;
+
+    font-size: 15px;
+    font-weight: 600;
+    color: #1f2933;
+
+    border-bottom: 1px solid #d9dde1;
+}
+
+/* ---------- STATISTICS ---------- */
+
+.tm-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+}
+
+.tm-stat {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    min-width: 0;
+    padding: 7px 0;
+
+    font-size: 14px;
+    color: #333;
+}
+
+.tm-stat-name {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 9px;
+
+    min-width: 0;
+
+    font-size: 14px;
+    color: #333;
+}
+
+.tm-stat-color {
+    display: inline-block;
+    flex: 0 0 12px;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 2px;
+}
+
+.tm-stat-visited .tm-stat-color {
+    background: #79b84b;
+}
+
+.tm-stat-lived .tm-stat-color {
+    background: #f0a34a;
+}
+
+.tm-stat-want .tm-stat-color {
+    background: #b47ac5;
+}
+
+.tm-stat b {
+    flex: 0 0 36px;
+
+    padding-left: 10px;
+    border-left: 1px solid #c9cdd1;
+
+    color: #1f2933;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: right;
+}
+
+/* ---------- FULLSCREEN BUTTON ---------- */
+
+.tm-fullscreen-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 38px;
+    min-height: 38px;
+    flex: 0 0 auto;
+
+    padding: 0 12px;
+
+    font-size: 14px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* ---------- LOADING ---------- */
+
+.tm-loading {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: #dce8f2;
+    font-size: 14px;
+
+    background: rgba(8, 13, 20, 0.75);
+    pointer-events: none;
+}
+
+.tm-loading[hidden] {
+    display: none;
+}
+
+/* ---------- COUNTRY INFORMATION ---------- */
+
+.tm-footer {
+    flex: 0 0 auto;
+    min-height: 76px;
+    justify-content: flex-start;
+}
+
+.tm-country-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    min-width: 180px;
+}
+
+.tm-country-info strong {
+    font-size: 17px;
+}
+
+.tm-country-info span {
+    color: #666;
+    font-size: 13px;
+}
+
+.tm-country-info small {
+    color: #888;
+    font-size: 11px;
+}
+
+/* ---------- GLOBE TOOLTIP ---------- */
+
+.tm-tooltip {
+    padding: 6px 9px;
+
+    color: #fff;
+    font: 13px Arial, sans-serif;
+
+    background: #17212b;
+    border-radius: 4px;
+}
+
+/* ============================================================
+   RESPONSIVE — TABLETS
+============================================================ */
+
+@media (max-width: 1024px) {
+
+    .tm-main-layout {
+        flex-direction: column;
+    }
+
+    .tm-globe-wrap {
+        flex: 1 1 auto;
+        min-height: 250px;
+    }
+
+    .tm-sidebar {
+        order: 2;
+        flex: 0 0 auto;
+
+        width: 100%;
+        min-width: 0;
+
+        padding: 12px 18px;
+        gap: 12px;
+
+        overflow: visible;
+
+        border-left: 0;
+        border-top: 1px solid #d9dde1;
+    }
+
+    .tm-sidebar h3 {
+        margin-bottom: 8px;
+    }
+
+    .tm-stats {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .tm-stat {
+        flex: 1 1 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        padding: 2px 0;
+    }
+
+    .tm-stat-name {
+        justify-content: center;
+        gap: 5px;
+        font-size: 12px;
+    }
+
+    .tm-stat b {
+        flex: 0 0 auto;
+        padding: 0;
+        border: 0;
+        font-size: 22px;
+        text-align: center;
+    }
+
+    .tm-fullscreen-button {
+        width: 100%;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — MOBILE
+============================================================ */
+
+@media (max-width: 768px) {
+
+    .tm-header-actions {
+        gap: 6px;
+    }
+
+    .tm-sidebar {
+        padding: 10px 14px;
+    }
+
+    .tm-stat-name {
+        flex-direction: column;
+        gap: 3px;
+        text-align: center;
+    }
+
+    .tm-stat-name .tm-stat-color {
+        display: none;
+    }
+
+    .tm-stat-name span:last-child {
+        font-size: 10px;
+    }
+
+    .tm-stat b {
+        font-size: 20px;
+    }
+
+    .tm-country-info {
+        min-width: 0;
+    }
+}
+
 
 
