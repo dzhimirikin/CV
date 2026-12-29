@@ -429,9 +429,65 @@
         })
         .onPolygonClick(selectCountry);
 
-      globe.controls().autoRotate = true;
-      globe.controls().autoRotateSpeed = 0.35;
-      globe.controls().enableDamping = true;
+      const controls = globe.controls();
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 0.35;
+      controls.enableDamping = true;
+
+      // Mobile pinch zoom: spreading fingers zooms in, pinching fingers
+      // together zooms out. Disable OrbitControls' built-in touch zoom
+      // on touch devices to avoid conflicting zoom directions.
+      // Detect the primary input method. Do not classify a desktop/laptop
+      // with a touchscreen as mobile when a mouse is the primary pointer.
+      const isTouchDevice =
+        window.matchMedia("(pointer: coarse)").matches;
+
+      // Keep wheel zoom enabled for mouse users, including touchscreen laptops.
+      // The custom pinch handler is used only when the primary pointer is coarse.
+      controls.enableZoom = true;
+
+      if (isTouchDevice) {
+        host.style.touchAction = "none";
+
+        let pinchStartDistance = 0;
+        let pinchStartAltitude = 0;
+
+        const getTouchDistance = touches => {
+          const dx = touches[0].clientX - touches[1].clientX;
+          const dy = touches[0].clientY - touches[1].clientY;
+          return Math.hypot(dx, dy);
+        };
+
+        host.addEventListener("touchstart", event => {
+          if (event.touches.length === 2) {
+            event.preventDefault();
+            pinchStartDistance = getTouchDistance(event.touches);
+            pinchStartAltitude = globe.pointOfView().altitude;
+          }
+        }, { passive: false });
+
+        host.addEventListener("touchmove", event => {
+          if (event.touches.length !== 2 || !pinchStartDistance) return;
+
+          event.preventDefault();
+          const currentDistance = getTouchDistance(event.touches);
+          const scale = currentDistance / pinchStartDistance;
+          const nextAltitude = Math.max(
+            0.04,
+            Math.min(8, pinchStartAltitude / scale)
+          );
+
+          globe.pointOfView({ altitude: nextAltitude }, 0);
+        }, { passive: false });
+
+        const resetPinch = () => {
+          pinchStartDistance = 0;
+          pinchStartAltitude = 0;
+        };
+
+        host.addEventListener("touchend", resetPinch, { passive: true });
+        host.addEventListener("touchcancel", resetPinch, { passive: true });
+      }
 
       // Checkbox pauses/resumes automatic globe rotation.
       const stopRotationCheckbox = $("#tm-stop-rotation");
