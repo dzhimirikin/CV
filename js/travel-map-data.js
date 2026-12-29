@@ -30,7 +30,8 @@ window.TravelMapData = {
     "Vatican",
     "Poland",
     "Hungary",
-    "Slovakia"
+    "Slovakia",
+    "Azerbaijan"
   ],
 
   // Countries where I have lived
@@ -143,6 +144,10 @@ window.TravelMapData = {
     "Slovakia": {
       lat: 48.8,
       lng: 19.5
+    },
+    "Azerbaijan": {
+      lat: 40.3,
+      lng: 47.7
     }
   }
 };
